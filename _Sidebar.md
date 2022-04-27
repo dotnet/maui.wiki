@@ -22,14 +22,14 @@ Quick Docs
 - [Migrating from Preview 10 to 11](https://github.com/dotnet/maui/wiki/Migrating-from-Preview-10-to-11)
 - [Migrating to Preview 13](https://github.com/dotnet/maui/wiki/Migrating-to-Preview-13)
 - [Migrating to Preview 14](https://github.com/dotnet/maui/wiki/Migrating-to-Preview-14)
-- [Migrating to Release Candidate 1](https://github.com/dotnet/maui/wiki/Migrating-to-RC1)
+- [Migrating to Release Candidate 1 and 2](https://github.com/dotnet/maui/wiki/Migrating-to-RC1)
 
 Publishing
 ========
-- [Android](https://github.com/dotnet/maui/issues/4377)
+- [Android](https://docs.microsoft.com/en-us/dotnet/maui/android/deployment/overview)
 - [iOS](https://github.com/dotnet/maui/issues/4397)
 - [macOS](https://github.com/dotnet/maui/issues/5399)
-- [Windows](https://github.com/dotnet/maui/issues/4329)
+- [Windows](https://docs.microsoft.com/en-us/dotnet/maui/windows/deployment/overview)
 
 Blogs
 ========
