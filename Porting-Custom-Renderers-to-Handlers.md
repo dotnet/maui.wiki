@@ -66,7 +66,8 @@ public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&
 
 Create the `PropertyMapper` dictionary, which handles what actions to take when property changes occur:
 
-<pre><code class="language-csharp">public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText>
+```csharp
+public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText>
 {
     public static PropertyMapper&lt;ICustomEntry, CustomEntryHandler> CustomEntryMapper = new PropertyMapper&lt;ICustomEntry, CustomEntryHandler>(ViewHandler.ViewMapper)
     {
@@ -88,19 +89,23 @@ Create the `PropertyMapper` dictionary, which handles what actions to take when 
     {
         handler.NativeView?.TextColor = entry.TextColor;
     }
-}</code></pre>
+}
+```
 
 Create a custom control by subclassing the `View` class and implementing the control interface:
 
-<pre><code class="language-csharp">public class CustomEntry : View, ICustomEntry
+```csharp
+public class CustomEntry : View, ICustomEntry
 {
     public string Text { get; set; }
     public Color TextColor { get; set; }
-}</code></pre>
+}
+```
 
 Register the handler using the `AddHandler` method in the `MauiProgram` class:
 
-<pre><code class="language-csharp">public static class MauiProgram
+```csharp
+public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
@@ -116,7 +121,8 @@ Register the handler using the `AddHandler` method in the `MauiProgram` class:
 
         return builder.Build();
     }
-}</code></pre>
+}
+```
 
 ### Handlers' Performance Improvements over Custom Renderers
 
@@ -139,7 +145,8 @@ Remember how many tasks `OnElementChanged` handled in Xamarin.Forms? This method
 
 The `ViewHandler` class also has methods like `ConnectHandler` and `DisconnectHandler`. `ConnectHandler` is the ideal place to initialize and subscribe to events. `DisconnectHandler` is great for disposing objects and unsubscribing from events:
 
-<pre><code class="language-csharp">public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&gt;
+```csharp
+public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&gt;
 {
     // ...
 
@@ -161,13 +168,15 @@ The `ViewHandler` class also has methods like `ConnectHandler` and `DisconnectHa
 
         base.DisconnectHandler(nativeView);
     }
-}</code></pre>
+}
+```
 
 ### Property Mappers
 
 The `PropertyMapper` is a new concept introduced by Handlers. It is a `Dictionary` that maps the interface's Properties to their associated Actions. It is defined in the interface of our control and it replaces everything that was done in `OnElementPropertyChanged` in Xamarin.Forms:
 
-<pre><code class="language-csharp">public static PropertyMapper&lt;ICustomEntry, CustomEntryHandler&gt; CustomEntryMapper = new PropertyMapper&lt;ICustomEntry, CustomEntryHandler&gt;(ViewHandler.ViewMapper)
+```csharp
+public static PropertyMapper&lt;ICustomEntry, CustomEntryHandler&gt; CustomEntryMapper = new PropertyMapper&lt;ICustomEntry, CustomEntryHandler&gt;(ViewHandler.ViewMapper)
 {
     [nameof(ICustomEntry.Text)] = MapText,
     [nameof(ICustomEntry.TextColor)] = MapTextColor
@@ -181,11 +190,13 @@ static void MapText(EntryHandler handler, ICustomEntry entry)
 static void MapTextColor(EntryHandler handler, ICustomEntry entry)
 {
     handler.NativeView?.TextColor = entry.TextColor;
-}</code></pre>
+}
+```
 
 The Mapper, in addition to simplifying how .NET MAUI handles `PropertyChanged` events, also provides more extensibility options. For example, we can choose to modify the Mapper anywhere in our code:
 
-<pre><code class="language-csharp">using Microsoft.Maui;
+```csharp
+using Microsoft.Maui;
 using Microsoft.Maui.Controls;
 
 public partial class App : Application
@@ -201,13 +212,15 @@ public partial class App : Application
         });
 #endif
     }
-}</code></pre>
+}
+```
 
 ### Register the Handler
 
 The `MauiProgram` class contains a `CreateMauiApp` method in which the custom handler must be registered:
 
-<pre><code class="language-cs">public static class MauiProgram
+```csharp
+public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
@@ -223,67 +236,14 @@ The `MauiProgram` class contains a `CreateMauiApp` method in which the custom ha
 
         return builder.Build();
     }
-}</code></pre>
+}
+```
 
 The handler is registered with the `AddHandler` method. This allows us to avoid Xamarin.Forms' Assembly Scanning technique, which was slow and expensive.
-
-
 
 ## Other changes
 
 As a general rule, all XAML-related concepts in Xamarin.Forms will work without requiring changes in .NET MAUI, except changes in namespaces. In this way, concepts such as Behaviors, Converters, and Triggers have exactly the same API.
-
-### Converters
-
-Let's see an example using a Converter.
-
-#### IValueConverter in Xamarin.Forms
-
-<pre><code class="language-csharp">using System;
-using System.Globalization;
-using Xamarin.Forms;
-
-namespace Converters
-{
-    public class IntToBoolConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return (int)value != 0;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return (bool)value ? 1 : 0;
-        }
-    }
-}</code></pre>
-
-#### IValueConverter in .NET MAUI
-
-<pre><code class="language-csharp">using System;
-using System.Globalization;
-using Microsoft.Maui.Controls;
-
-namespace Converters
-{
-    public class IntToBoolConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return (int)value != 0;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return (bool)value ? 1 : 0;
-        }
-    }
-}</code></pre>
-
-*What is the difference?*. The code is exactly the same except for one detail, namespaces. Xamarin.Forms namespace changes to **Microsoft.Maui.Controls** namespace.
-
-
 
  [1]: https://github.com/dotnet/maui/wiki/Migrating-from-Xamarin.Forms-(Preview)
  [2]: https://devblogs.microsoft.com/xamarin/wp-content/uploads/sites/44/2021/11/evolve-architecture.png
