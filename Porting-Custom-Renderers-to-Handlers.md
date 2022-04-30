@@ -1,5 +1,7 @@
 In this article we are going to learn and understand the necessary changes to port a custom renderer from a Xamarin.Forms app to a handler in a .NET MAUI app. Alternatively, you can [learn here about using custom renderers in .NET MAUI](https://github.com/dotnet/maui/wiki/Using-Custom-Renderers-in-.NET-MAUI), though there are several benefits to using handlers including improved performance and extensibility.
 
+Let's begin by learning about the .NET MAUI architecture.
+
 ## .NET MAUI Architecture
 
 The new handler architecture in .NET MAUI removes view wrapping, thus reducing the number of UI controls needed to render a view. It also fundamentally decouples the platform controls from the framework itself.
@@ -29,31 +31,36 @@ The process for migrating to a handler class is as follows:
 
 Create an interface, implementing `IView`:
 
-<pre><code class="language-csharp">public interface ICustomEntry : IView
+```csharp
+public interface ICustomEntry : IView
 {
     public string Text { get; }
     public Color TextColor { get; }
-}</code></pre>
+}
+```
 
 Create a subclass of the `ViewHandler` class that renders the native control:
 
-<pre><code class="language-csharp">
+```csharp
 public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&gt;
 {
     
-}</code></pre>
+}
+```
 
 **Note:** This is an example for an Android `EditText`.
 
 In the `CustomEntryHandler` class, override the `CreateNativeView` method that renders the native control:
 
-<pre><code class="language-csharp">public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&gt;
+```csharp
+public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&gt;
 {
     protected override EditText CreateNativeView()
     {
         return new EditText(Context);
     }
-}</code></pre>
+}
+```
 
 **Note:** This is an example for an Android `EditText`.
 
