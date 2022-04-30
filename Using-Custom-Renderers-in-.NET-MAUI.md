@@ -1,4 +1,6 @@
-While there are many benefits to using the new handler-mapper pattern, it's still possible to use the [custom renderer](https://docs.microsoft.com/xamarin/xamarin-forms/app-fundamentals/custom-renderer/) pattern for customizing at the platform level familiar to Xamarin.Forms developers. To demonstrate using custom renderers in .NET MAUI, let's consider this Xamarin.Forms control `PressableView`. The control simply exposes pressed and released events based on the platform-specific gestures. The custom renderer implementation is composed of 3 files:
+While there are many benefits to using the new handler-mapper pattern, it's still possible to use the [custom renderer](https://docs.microsoft.com/xamarin/xamarin-forms/app-fundamentals/custom-renderer/) pattern for customizing at the platform level familiar to Xamarin.Forms developers. 
+
+To demonstrate using custom renderers in .NET MAUI, let's consider this Xamarin.Forms control `PressableView`. The control simply exposes pressed and released events based on the platform-specific gestures. The custom renderer implementation is composed of 3 files:
 
 - `PressableView.cs` - the cross-platform class that extends `ContentView`
 - `PressableViewRenderer.cs` - the Android implementation
@@ -9,6 +11,8 @@ To use this in .NET MAUI you will:
 1. Add the files into the appropriate location in your .NET MAUI project(s)
 2. Modify the "usings" and files
 3. Configure the renderers in `MauiProgram.cs`
+
+[Sample on GitHub](https://github.com/davidortinau/CustomRendererSample)
 
 ## Add the Files
 
