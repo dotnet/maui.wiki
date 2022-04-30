@@ -28,7 +28,7 @@ Any reference to the `Xamarin.Forms.*` namespaces need to be removed, and then y
 
 Remove any `ExportRenderer` directives as they won't be needed in .NET MAUI, such as:
 
-```
+```csharp
 [assembly: ExportRenderer(typeof(PressableView), typeof(PressableViewRenderer))]
 ```
 
