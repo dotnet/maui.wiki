@@ -1,4 +1,4 @@
-In this article we are going to learn and understand the necessary changes to migrate a custom control from a Xamarin.Forms app to a .NET MAUI app!
+In this article we are going to learn and understand the necessary changes to port a custom renderer from a Xamarin.Forms app to a handler in a .NET MAUI app. Alternatively, you can [learn here about using custom renderers in .NET MAUI](https://github.com/dotnet/maui/wiki/Using-Custom-Renderers-in-.NET-MAUI), though there are several benefits to using handlers including improved performance and extensibility.
 
 ## .NET MAUI Architecture
 
