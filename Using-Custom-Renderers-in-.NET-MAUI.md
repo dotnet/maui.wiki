@@ -22,3 +22,69 @@ On the other hand if you're solution has separate projects per-platform, then yo
 
 Any reference to the `Xamarin.Forms.*` namespaces need to be removed, and then you can resolve the related types to `Microsoft.Maui.*`. This needs to be done in all files you've added to the .NET MAUI project(s).
 
+Remove any `ExportRenderer` directives as they won't be needed in .NET MAUI, such as:
+
+```
+[assembly: ExportRenderer(typeof(PressableView), typeof(PressableViewRenderer))]
+```
+
+## Configure Renderers
+
+Open `MauiProgram.cs` in your .NET MAUI project, add `UseMauiCompatibility()` with `using Microsoft.Maui.Controls.Compatibility.Hosting`, and then configure each renderer using conditional compilation for each platform.
+
+```csharp
+public static MauiApp CreateMauiApp()
+{
+	var builder = MauiApp.CreateBuilder();
+	builder
+		.UseMauiApp<App>()
+		.UseMauiCompatibility()
+                .ConfigureMauiHandlers((handlers) =>{
+#if ANDROID
+			handlers.AddCompatibilityRenderer(typeof(PressableView),typeof(XamarinCustomRenderer.Droid.Renderers.PressableViewRenderer));
+#endif
+
+#if IOS
+                        handlers.AddCompatibilityRenderer(typeof(PressableView), typeof(XamarinCustomRenderer.iOS.Renderers.PressableViewRenderer));
+#endif
+        });
+
+	return builder.Build();
+}
+```
+
+## Conclusion
+
+That's it! You can now use your custom renderer in .NET MAUI just like any other custom control.
+
+```xaml
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:XamarinCustomRenderer.Controls"
+             x:Class="MauiCustomRenderer.MainPage">
+
+    <Grid BackgroundColor="#f1f1f1">
+        <c:PressableView Pressed="Handle_Pressed"
+                         Released="Handle_Released"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center">
+            <Frame CornerRadius="20"
+                   BackgroundColor="Transparent"
+                   IsClippedToBounds="true"
+                   Padding="0">
+                <Grid
+                    Background="#202020">
+
+                    <Label Text="Press Me"
+                           FontSize="16"
+                           TextColor="White"
+                           Margin="24,20"
+                           HorizontalTextAlignment="Center" />
+                </Grid>
+            </Frame>
+        </c:PressableView>
+    </Grid>
+
+</ContentPage>
+```
