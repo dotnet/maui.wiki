@@ -258,3 +258,15 @@ builder
 ```
 
 * You can remove the full framework requirement from the Windows TargetFramework now as it can be built with `dotnet` now as well. You can replace `<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows')) and '$(MSBuildRuntimeType)' == 'Full'"><!-- rest of the things here --></TargetFrameworks>` by `<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))"><!-- rest of the things here --></TargetFrameworks>` this also enables you to publish your Windows apps with `dotnet publish` as opposed to using `MSBuild`
+
+### Tizen support
+If you want to use Tizen, make sure to also add the following under your `TargetFrameworks`, and make sure to uncomment:
+
+```xml
+<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+<!-- <TargetFrameworks>$(TargetFrameworks);net6.0-tizen</TargetFrameworks> -->
+```
+
+And add the supported OS version tag for it under the rest of the `SupportedOSPlatformVersion` tags that are already in the template:
+
+`<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>`
