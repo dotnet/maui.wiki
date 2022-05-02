@@ -247,7 +247,7 @@ builder
 	builder.Services.AddMauiBlazorWebView(); // Add this line
 ```
 
-## csproj changes
+## csproj Changes (RC2)
 
 * Add the `ApplicationIdGuid` tag with a new random GUID to the csproj under the `ApplicationId` tag. For example:
 
