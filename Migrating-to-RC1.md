@@ -246,3 +246,15 @@ builder
         // builder.Services.AddBlazorWebView(); // You can remove this line
 	builder.Services.AddMauiBlazorWebView(); // Add this line
 ```
+
+## csproj changes
+
+* Add the `ApplicationIdGuid` tag with a new random GUID to the csproj under the `ApplicationId` tag. For example:
+
+```xml
+	<!-- App Identifier -->
+	<ApplicationId>com.companyname.mauiapp.MyApp</ApplicationId>
+	<ApplicationIdGuid>REPLACE-WITH-YOUR-GUID</ApplicationIdGuid>
+```
+
+* You can remove the full framework requirement from the Windows TargetFramework now as it can be built with `dotnet` now as well. You can replace `<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows')) and '$(MSBuildRuntimeType)' == 'Full'"><!-- rest of the things here --></TargetFrameworks>` by `<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))"><!-- rest of the things here --></TargetFrameworks>` this also enables you to publish your Windows apps with `dotnet publish` as opposed to using `MSBuild`
