@@ -10,7 +10,7 @@
 
 ## Install .NET 6 with .NET MAUI
 
-1. Download and run the latest .NET 6 installer from [dotnet/installer](https://github.com/dotnet/installer/blob/main/README.md#installers-and-binaries). 
+1. Download and run the latest x64 .NET 6 installer from [dotnet/installer](https://github.com/dotnet/installer/blob/main/README.md#installers-and-binaries). 
 2. Open Terminal and check that you're ready to install .NET MAUI.
 
 ```
