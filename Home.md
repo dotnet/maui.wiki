@@ -6,7 +6,7 @@
 * [macOS Install](https://github.com/dotnet/maui/wiki/macOS-Install)
 * [Build your first app](https://docs.microsoft.com/dotnet/maui/get-started/first-app?pivots=windows)
 * [Documentation](https://docs.microsoft.com/dotnet/maui/)
-* [Sample Projects](https://github.com/dotnet/net6-mobile-samples)
+* [Sample Projects](https://github.com/dotnet/maui-samples)
 
 ## Issues, Enhancements
 
