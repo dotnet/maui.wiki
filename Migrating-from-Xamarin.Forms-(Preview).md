@@ -104,7 +104,8 @@ Library and Custom Control migration samples in Javier's repo [here](https://git
 
 - Known API changes, check the Migrating documents per perview version on the right side navigation of this Wiki. Few common ones you will see while migrating: 
    - `Colors` and `Shapes` are in `Microsoft.Maui.Graphics`
-   - `Color.Default` DOES NOT EXIST == use null instead (GitHub [Issue](https://github.com/dotnet/upgrade-assistant/issues/592))
+   - `Color.Default` DOES NOT EXIST == use `ClearValue` if you can instead (GitHub [Issue](https://github.com/dotnet/upgrade-assistant/issues/592))
+      - Copy our default [styles](https://github.com/dotnet/maui/tree/main/src/Templates/src/templates/maui-mobile/Resources/Styles) for the best experience. 
    - `Color` == `Colors` For example: `Colors.Red;`
    - `Frame`: `BorderColor`= "Accent" DOES NOT EXIST
    - `ToolbarItem`: `Icon` == `IconImageSource`
