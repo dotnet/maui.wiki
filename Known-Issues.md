@@ -17,7 +17,30 @@ When installing both Visual Studio 2022 and .NET 7 preview, the .NET MAUI templa
 
 #### Workaround
 
-Either do not install .NET 7, uninstall .NET 7, or install the .NET MAUI templates from the dotnet CLI. Please be aware that installing from the CLI may perpetuate the issue when upgrading Visual Studio in the future, for which the solution would be to uninstall the templates from the CLI before installing the new version of Visual Studio 2022 that is .NET MAUI compatible with both .NET 6 and .NET 7.
+Either uninstall .NET 7, or create new .NET MAUI projects from CLI with .NET 6. 
+
+To pin a directory to .NET 6, create a `global.json` file with the content:
+
+```json
+{
+  "sdk": {
+    "version": "6.0.300",
+    "rollForward": "latestMinor"
+  }
+}
+```
+
+Then from a command prompt within that folder confirm you are using .NET 6, and then create a new .NET MAUI project.
+
+```cli
+$ dotnet --version
+6.0.300
+
+$ dotnet new maui -n HelloMaui
+The template ".NET MAUI App" was created successfully.
+```
+
+Now you can ppen the solution file in Visual Studio and proceed.
 
 ## Some Platform Specifics are not available in .NET MAUI
 
