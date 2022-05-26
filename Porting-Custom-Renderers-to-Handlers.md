@@ -67,9 +67,9 @@ public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>
 Create the `PropertyMapper` dictionary, which handles what actions to take when property changes occur:
 
 ```csharp
-public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText>
+public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>
 {
-    public static PropertyMapper&lt;ICustomEntry, CustomEntryHandler> CustomEntryMapper = new PropertyMapper&lt;ICustomEntry, CustomEntryHandler>(ViewHandler.ViewMapper)
+    public static PropertyMapper<ICustomEntry, CustomEntryHandler> CustomEntryMapper = new PropertyMapper<ICustomEntry, CustomEntryHandler>(ViewHandler.ViewMapper)
     {
         [nameof(ICustomEntry.Text)] = MapText,
         [nameof(ICustomEntry.TextColor)] = MapTextColor,
