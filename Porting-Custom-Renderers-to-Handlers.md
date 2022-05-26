@@ -42,7 +42,7 @@ public interface ICustomEntry : IView
 Create a subclass of the `ViewHandler` class that renders the platform control:
 
 ```csharp
-public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>;
+public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>
 {
     
 }
@@ -53,7 +53,7 @@ public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>;
 In the `CustomEntryHandler` class, override the `CreatePlatformView` method that renders the platform control:
 
 ```csharp
-public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>;
+public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>
 {
     protected override EditText CreatePlatformView()
     {
@@ -146,7 +146,7 @@ Remember how many tasks `OnElementChanged` handled in Xamarin.Forms? This method
 The `ViewHandler` class also has methods like `ConnectHandler` and `DisconnectHandler`. `ConnectHandler` is the ideal place to initialize and subscribe to events. `DisconnectHandler` is great for disposing objects and unsubscribing from events:
 
 ```csharp
-public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>;
+public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>
 {
     // ...
 
