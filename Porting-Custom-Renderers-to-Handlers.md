@@ -12,7 +12,7 @@ With Handlers, the relationship between the framework and the platform is now in
 
 ### .NET MAUI Handlers
 
-.NET MAUI handlers map cross-platform controls to native controls on each platform:
+.NET MAUI handlers map cross-platform controls to platform specific controls:
 
 ![Custom Handler][4]
 
@@ -21,8 +21,8 @@ For example, on iOS a .NET MAUI handler will map a .NET MAUI `Button` to an iOS 
 The process for migrating to a handler class is as follows:
 
 1.  Create an interface, implementing `IView`.
-2.  Create a subclass of the `ViewHandler` class that renders the native control.
-3.  In the `ViewHandler` subclass, override the `CreateNativeView` method that renders the native control.
+2.  Create a subclass of the `ViewHandler` class that renders the platform control.
+3.  In the `ViewHandler` subclass, override the `CreatePlatformView` method that renders the platform control.
 4.  Create the `PropertyMapper` dictionary, which handles what actions to take when property changes occur.
 5.  Create a custom control by subclassing the `View` class and implementing the control interface.
 6.  Register the handler using the `AddHandler` method in the `MauiProgram` class.
@@ -39,10 +39,10 @@ public interface ICustomEntry : IView
 }
 ```
 
-Create a subclass of the `ViewHandler` class that renders the native control:
+Create a subclass of the `ViewHandler` class that renders the platform control:
 
 ```csharp
-public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&gt;
+public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>;
 {
     
 }
@@ -50,12 +50,12 @@ public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&
 
 **Note:** This is an example for an Android `EditText`.
 
-In the `CustomEntryHandler` class, override the `CreateNativeView` method that renders the native control:
+In the `CustomEntryHandler` class, override the `CreatePlatformView` method that renders the platform control:
 
 ```csharp
-public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&gt;
+public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>;
 {
-    protected override EditText CreateNativeView()
+    protected override EditText CreatePlatformView()
     {
         return new EditText(Context);
     }
@@ -75,19 +75,19 @@ public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText>
         [nameof(ICustomEntry.TextColor)] = MapTextColor,
     };
     
-    protected override EditText CreateNativeView()
+    protected override EditText CreatePlatformView()
     {
         return new EditText(Context);
     }
     
     static void MapText(EntryHandler handler, ICustomEntry entry)
     {
-        handler.NativeView?.Text = entry.Text;
+        handler.PlatformView?.Text = entry.Text;
     }
   
     static void MapTextColor(EntryHandler handler, ICustomEntry entry)
     {
-        handler.NativeView?.TextColor = entry.TextColor;
+        handler.PlatformView?.TextColor = entry.TextColor;
     }
 }
 ```
@@ -110,9 +110,9 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
-        builder.UseMauiApp&lt;App&gt;();
+        builder.UseMauiApp<App>();
 
-        builder.ConfigureMauiHandlers(collection =&#62;
+        builder.ConfigureMauiHandlers(collection =>
         {
 //#if __ANDROID__
             handlers.AddHandler(typeof(CustomEntry), typeof(CustomEntryHandler));
@@ -134,7 +134,7 @@ In Xamarin.Forms, `ViewRenderer` creates a parent Element. On Android, for examp
 
 Remember how many tasks `OnElementChanged` handled in Xamarin.Forms? This method:
 
-*   Created the native control
+*   Created the platform specific control
 *   Initialized default values
 *   Subscribed to events
 *   Handled `OldElement` and `NewElement`
@@ -146,27 +146,27 @@ Remember how many tasks `OnElementChanged` handled in Xamarin.Forms? This method
 The `ViewHandler` class also has methods like `ConnectHandler` and `DisconnectHandler`. `ConnectHandler` is the ideal place to initialize and subscribe to events. `DisconnectHandler` is great for disposing objects and unsubscribing from events:
 
 ```csharp
-public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&gt;
+public partial class CustomEntryHandler : ViewHandler<ICustomEntry, EditText>;
 {
     // ...
 
-    protected override void ConnectHandler(EditText nativeView)
+    protected override void ConnectHandler(EditText platformView)
     {
-        _defaultTextColors = nativeView.TextColors;
-        _defaultPlaceholderColors = nativeView.HintTextColors;
+        _defaultTextColors = platformView.TextColors;
+        _defaultPlaceholderColors = platformView.HintTextColors;
 
         _watcher.Handler = this;
-        nativeView.AddTextChangedListener(_watcher);
+        platformView.AddTextChangedListener(_watcher);
 
-        base.ConnectHandler(nativeView);
+        base.ConnectHandler(platformView);
     }
 
-    protected override void DisconnectHandler(EditText nativeView)
+    protected override void DisconnectHandler(EditText platformView)
     {
-        nativeView.RemoveTextChangedListener(_watcher);
+        platformView.RemoveTextChangedListener(_watcher);
         _watcher.Handler = null;
 
-        base.DisconnectHandler(nativeView);
+        base.DisconnectHandler(platformView);
     }
 }
 ```
@@ -176,7 +176,7 @@ public partial class CustomEntryHandler : ViewHandler&lt;ICustomEntry, EditText&
 The `PropertyMapper` is a new concept introduced by Handlers. It is a `Dictionary` that maps the interface's Properties to their associated Actions. It is defined in the interface of our control and it replaces everything that was done in `OnElementPropertyChanged` in Xamarin.Forms:
 
 ```csharp
-public static PropertyMapper&lt;ICustomEntry, CustomEntryHandler&gt; CustomEntryMapper = new PropertyMapper&lt;ICustomEntry, CustomEntryHandler&gt;(ViewHandler.ViewMapper)
+public static PropertyMapper<ICustomEntry, CustomEntryHandler> CustomEntryMapper = new PropertyMapper<ICustomEntry, CustomEntryHandler>(ViewHandler.ViewMapper)
 {
     [nameof(ICustomEntry.Text)] = MapText,
     [nameof(ICustomEntry.TextColor)] = MapTextColor
@@ -184,12 +184,12 @@ public static PropertyMapper&lt;ICustomEntry, CustomEntryHandler&gt; CustomEntry
 
 static void MapText(EntryHandler handler, ICustomEntry entry)
 {
-    handler.NativeView?.Text = entry.Text;
+    handler.PlatformView?.Text = entry.Text;
 }
 
 static void MapTextColor(EntryHandler handler, ICustomEntry entry)
 {
-    handler.NativeView?.TextColor = entry.TextColor;
+    handler.PlatformView?.TextColor = entry.TextColor;
 }
 ```
 
@@ -206,9 +206,9 @@ public partial class App : Application
         InitializeComponent();
 
 #if __ANDROID__
-        CustomEntryMapper.AppendToMapping(nameof(ICustomEntry.Text), (handler, view) =&gt;
+        CustomEntryMapper.AppendToMapping(nameof(ICustomEntry.Text), (handler, view) =>
         {
-            (handler.NativeView as Android.Widget.EditText)?.Text = view.text + "custom";
+            (handler.PlatformView as Android.Widget.EditText)?.Text = view.text + "custom";
         });
 #endif
     }
@@ -225,9 +225,9 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
-        builder.UseMauiApp&lt;App&gt;();
+        builder.UseMauiApp<App>();
 
-        builder.ConfigureMauiHandlers(collection =&gt;
+        builder.ConfigureMauiHandlers(collection =>
         {
 #if __ANDROID__
             handlers.AddHandler(typeof(CustomEntry), typeof(CustomEntryHandler));
