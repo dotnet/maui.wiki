@@ -4,6 +4,7 @@ You may encounter the following known issues in addition to [verified issues](ht
 
 Related known issues:
 * [.NET for iOS](https://github.com/xamarin/xamarin-macios/wiki/Known-issues-in-.NET)
+* [.NET for Android](https://github.com/xamarin/xamarin-android/wiki/Known-issues-in-.NET)
 
 Upcoming services release:
 * [6.0.3xx-sr1](https://github.com/dotnet/maui/issues?q=is%3Aopen+is%3Aissue+milestone%3A6.0.3xx-sr1)
