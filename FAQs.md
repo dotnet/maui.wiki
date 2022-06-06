@@ -4,15 +4,15 @@
 
 ## When will .NET MAUI be available?
 
-See the [.NET MAUI Roadmap](https://github.com/dotnet/maui/wiki/Roadmap) for details.
+.NET MAUI is GA as of May 23rd at Microsoft Build 2022. [Read the announcement](https://devblogs.microsoft.com/dotnet/introducing-dotnet-maui-one-codebase-many-platforms/) for details.
 
-## Will .NET MAUI support XAML and MVVM?
+## Does .NET MAUI support XAML and MVVM?
 
-Absolutely! As an evolution of Xamarin.Forms, you will be able to use all XAML with all its existing features and we will continue to improve XAML to help you be even more productive. .NET MAUI will continue to support MVVM while providing developers options to use RxUI and MVU.
+Absolutely! You can use XAML with markup extensions, data binding, compiled bindings, visual state manager, styles, data templates, native views, and more. You can use the [.NET Community Toolkit](https://docs.microsoft.com/en-us/dotnet/communitytoolkit/introduction) for MVVM help, or leverage a number of MVVM libraries such as Prism or FreshMVVM.
 
-## Should I upgrade my Xamarin.Forms applications to .NET MAUI?
+## When should I upgrade my Xamarin.Forms applications to .NET MAUI?
 
-Initially, we recommend you explore .NET MAUI on new projects. We are working to make the transition from existing projects as seamless as possible as you will enjoy project system improvements, a new .NET, and a new architecture in .NET MAUI.
+We recommend evaluating your projects dependencies today in order to determine what is available today supporting .NET 6. Once you find that your dependencies are available and you have mitigations for anything remaining, then go ahead and upgrade! As of the May 2022 release of .NET MAUI we are already seeing many libraries and services enabling support for .NET 6, and expect to see more in the months to come.
 
 ## Will my Xamarin.Forms projects automatically update to .NET MAUI?
 
@@ -24,15 +24,15 @@ We are unifying the .NET platform! As with all key workloads and runtimes of .NE
 
 ##  Will .NET MAUI allow deployment of one code base across Android, iOS, macOS, and Windows?
 
-Yes, check out [this chart in the README](https://github.com/dotnet/maui#xamarinforms-vs-net-maui) to see the supported platforms.
+Yes, check out [the supported platforms documentation](https://docs.microsoft.com/dotnet/maui/supported-platforms).
 
 ## What "flavor" of XAML will be supported by .NET MAUI?
 
-.NET MAUI uses the same XAML as Xamarin.Forms.
+.NET MAUI uses the 2009 XAML specification, the same as Xamarin.Forms.
 
-## How will .NET MAUI affect existing Xamarin Plugins developed by the community?
+## Do Xamarin NuGets (plugins) work in .NET 6 projects?
 
-To target it, NuGet Packages will need to add a dependency to .NET 6 and reference the new namespaces.
+Any code that references Xamarin namespaces or types (Xamarin.iOS) needs to be updated to target .NET 6 TFMs (target framework monikers) and recompiled. Other .NET Standard libraries will work as-is.
 
 ## Will .NET MAUI allow you to break out into Native UI when needed?
 
