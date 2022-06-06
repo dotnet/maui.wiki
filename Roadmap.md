@@ -2,7 +2,7 @@ For a current status on the progress of porting controls, features, and layouts 
 
 # Upcoming Milestones
 
-## **.NET MAUI 6 Servicing updates **
+## **.NET MAUI 6 Servicing updates**
 
 .NET MAUI will be serviced on the [.NET 6 monthly cadence](https://docs.microsoft.com/en-us/dotnet/core/releases-and-support).
 
