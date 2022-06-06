@@ -22,11 +22,11 @@ See our [migration guide here](https://docs.microsoft.com/en-us/dotnet/maui/get-
 
 We are unifying the .NET platform! As with all key workloads and runtimes of .NET, we are closely integrating Xamarin.Forms and Xamarin.Essentials, and the Android, iOS, and macOS bindings into .NET. This is clearly illustrated by the namespace changes: `Xamarin.Forms` becomes `Microsoft.Maui` and `Xamarin.Essentials` becomes `Microsoft.Maui.Essentials`. 
 
-##  Will .NET MAUI allow deployment of one code base across Android, iOS, macOS, and Windows?
+##  Does .NET MAUI allow deployment of one code base across Android, iOS, macOS, and Windows?
 
 Yes, check out [the supported platforms documentation](https://docs.microsoft.com/dotnet/maui/supported-platforms).
 
-## What "flavor" of XAML will be supported by .NET MAUI?
+## What "flavor" of XAML is supported by .NET MAUI?
 
 .NET MAUI uses the 2009 XAML specification, the same as Xamarin.Forms.
 
@@ -34,7 +34,7 @@ Yes, check out [the supported platforms documentation](https://docs.microsoft.co
 
 Any code that references Xamarin namespaces or types (Xamarin.iOS) needs to be updated to target .NET 6 TFMs (target framework monikers) and recompiled. Other .NET Standard libraries will work as-is.
 
-## Will .NET MAUI allow you to break out into Native UI when needed?
+## Does .NET MAUI allow you to break out into Native UI when needed?
 
 Yes, it leverages [Multitargeting](https://docs.microsoft.com/visualstudio/mac/project-multitargeting?WT.mc_id=maui-github-bramin) which allows you to reference platform-specific APIs in a unified .NET MAUI project
 
