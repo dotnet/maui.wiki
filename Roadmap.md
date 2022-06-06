@@ -1,6 +1,3 @@
-For a current status on the progress of porting controls, features, and layouts from Xamarin.Forms to .NET MAUI, visit the [status report](https://github.com/dotnet/maui/wiki/status).
-
-# Upcoming Milestones
 
 ## **.NET MAUI 6 Servicing updates**
 
