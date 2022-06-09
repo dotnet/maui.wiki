@@ -6,6 +6,12 @@
 
 .NET MAUI is GA as of May 23rd at Microsoft Build 2022. [Read the announcement](https://devblogs.microsoft.com/dotnet/introducing-dotnet-maui-one-codebase-many-platforms/) for details.
 
+### Why do I still need Visual Studio preview to use .NET MAUI?
+
+While .NET MAUI is GA (see above), the tooling to use .NET MAUI is not ready yet. Because you need the tooling for .NET MAUI to work, and we don't want to have preview bits in a stable Visual Studio version, you still need to use Visual Studio preview to use .NET MAUI for now.
+
+We're aiming to have full support for the tooling and .NET MAUI in Visual Studio stable later this year.
+
 ## Does .NET MAUI support XAML and MVVM?
 
 Absolutely! You can use XAML with markup extensions, data binding, compiled bindings, visual state manager, styles, data templates, native views, and more. You can use the [.NET Community Toolkit](https://docs.microsoft.com/en-us/dotnet/communitytoolkit/introduction) for MVVM help, or leverage a number of MVVM libraries such as Prism or FreshMVVM.
