@@ -57,6 +57,64 @@ This commands forwards port `9000` from the device to port `9001` on the host ma
 
 The same run command can be used for emulators, except that the `IsEmulator` property should be set to `false`.
 
+## Measuring Startup Times
+
+### Android
+
+We have a few different useful links & documentation on this subject.
+
+* [Android Documentation on Startup](https://developer.android.com/topic/performance/vitals/launch-time)
+* [Xamarin.Android Profiling Overall Startup](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/profiling.md#overall-startup)
+* [maui-profiling repo](https://github.com/jonathanpeppers/maui-profiling): has an example powershell script
+
+### iOS, Mac, etc.
+
+* [Apple Documentation](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time)
+* Further .NET-specific documentation coming soon
+
+### Windows
+
+We can use [PerfView][perfview] to capture specific [ETW][etw] events related to startup in WindowsAppSdk (and .NET MAUI) applications on Windows. We recommend using a `Release` build with [ReadyToRun][readytorun] enabled. See our [Windows Publishing Documentation][publish] for details about building a `Release` version of your app.
+
+Using **Collect** > **Collect** menu, as mentioned above, we also need the **Advanced Options**:
+
+![PerfView Collect Startup](images/PerfView-Collect-Startup.png)
+
+Only record two event types, for measuring the fewest events needed:
+
+* **Kernel Base**
+* `Microsoft-Windows-XAML:0x44:Informational` in `Additional Properties`
+
+Each additional event measured will slow down the startup time of your app -- resulting in less-accurate timing.
+
+When collecting, manually launch and close your app 3-5 times before stopping the collection session.
+
+Next, open the **Events** report, and we'll need to do some math!
+
+![PerfView Events](images/PerfView-Events.png)
+
+Review the `Windows Kernel/Process/Start` events and start a Microsoft Excel document. Save the `Time MSec` and process ID values. for the next step:
+
+![PerfView Process Start](images/PerfView-Process-Start.png)
+
+Review the `Microsoft-Windows-XAML/Frame/Stop` events, and find the first instance of each matching each process ID from before:
+
+![PerfView XAML Frame Stop](images/PerfView-XAML-Frame-Stop.png)
+
+Here I filtered on an app named `bar` (instead of `hellowmaui`), which matches my project name.
+
+Subtract the value of the *first* `Microsoft-Windows-XAML/Frame/Stop` event with a matching process ID of a `Windows Kernel/Process/Start` event.
+
+So, for example:
+
+* 8,773.041: bar (53164)
+* 7,696.075: bar (53164)
+
+8,773.041 - 7,696.075 = 1,076.966 is roughly a 1 second 76 millisecond startup time.
+
+Do this calculation for each run (which is why Excel is nice!) and get an overall average. You might consider throwing out the first time from the average as well.
+
 [perfview]: https://github.com/microsoft/perfview
 [readytorun]: https://docs.microsoft.com/dotnet/core/deploying/ready-to-run
 [publish]: https://docs.microsoft.com/dotnet/maui/windows/deployment/overview
+[etw]: https://docs.microsoft.com/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-
