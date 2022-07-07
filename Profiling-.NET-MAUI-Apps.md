@@ -101,7 +101,7 @@ Review the `Microsoft-Windows-XAML/Frame/Stop` events, and find the first instan
 
 ![PerfView XAML Frame Stop](images/PerfView-XAML-Frame-Stop.png)
 
-Here I filtered on an app named `bar` (instead of `hellowmaui`), which matches my project name.
+Here I filtered on an app named `bar` (instead of `hellomaui`), which matches my project name.
 
 Subtract the value of the *first* `Microsoft-Windows-XAML/Frame/Stop` event with a matching process ID of a `Windows Kernel/Process/Start` event.
 
