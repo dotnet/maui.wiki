@@ -41,7 +41,7 @@ $ dotnet new maui -n HelloMaui
 The template ".NET MAUI App" was created successfully.
 ```
 
-Now you can ppen the solution file in Visual Studio and proceed.
+Now you can open the solution file in Visual Studio and proceed.
 
 ## Some Platform Specifics are not available in .NET MAUI
 
