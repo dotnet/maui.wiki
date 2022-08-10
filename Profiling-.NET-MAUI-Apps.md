@@ -27,6 +27,24 @@ Use the **Flame Graph** tab for a graphical view:
 
 You can also do **File** > **Save View As** to save the file in SpeedScope format. This allows you to open the file in https://speedscope.app/ as we recommend for iOS/Android projects.
 
+## Windows & `dotnet-trace`
+
+You can get a `.nettrace` or `.speedscope` file by publishing your app
+"unpackaged":
+
+```cmd
+dotnet publish -f net6.0-windows10.0.19041.0 -c Release -p:PublishReadyToRun=true -p:WindowsPackageType=None
+```
+
+Then run `dotnet-trace` against the published `.exe`:
+
+```cmd
+dotnet trace collect -- bin\Release\net6.0-windows10.0.19041.0\win10-x64\publish\YourApp.exe
+```
+
+This will place a `.nettrace` file in the current directory. You can
+also use `--format speedscope` to open the file in https://speedscope.app/.
+
 ## Controls.Sample.Profiling Sample
 
 To build the profiling app from source, use the local dotnet instance:
