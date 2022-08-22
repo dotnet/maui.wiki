@@ -92,7 +92,9 @@ We have a few different useful links & documentation on this subject.
 
 ### Windows
 
-We can use [PerfView][perfview] to capture specific [ETW][etw] events related to startup in WindowsAppSdk (and .NET MAUI) applications on Windows. We recommend using a `Release` build with [ReadyToRun][readytorun] enabled. See our [Windows Publishing Documentation][publish] for details about building a `Release` version of your app.
+One approach is to log a message on startup while measuring the time. See the [measure-startup](https://github.com/jonathanpeppers/measure-startup) sample for an example of this.
+
+We can also use [PerfView][perfview] to capture specific [ETW][etw] events related to startup in WindowsAppSdk (and .NET MAUI) applications on Windows. We recommend using a `Release` build with [ReadyToRun][readytorun] enabled. See our [Windows Publishing Documentation][publish] for details about building a `Release` version of your app.
 
 Using **Collect** > **Collect** menu, as mentioned above, we also need the **Advanced Options**:
 
