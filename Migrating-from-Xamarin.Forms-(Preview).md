@@ -98,12 +98,14 @@ Library and Custom Control migration samples in Javier's repo [here](https://git
     | `xmlns="http://xamarin.com/schemas/2014/forms"` | `xmlns="http://schemas.microsoft.com/dotnet/2021/maui"` |
     | `using Xamarin.Forms` | `using Microsoft.Maui` **AND** `using Microsoft.Maui.Controls` |
     | `using Xamarin.Forms.Xaml` | `using Microsoft.Maui.Controls.Xaml` |
-    | `using Xamarin.Essentials` | `using Microsoft.Maui.Essentials` |
+
+- `Xamarin.Essentials` namespace has been distributed to various new namespaces. Remove the namespace and resolve each type individually.
 
 - New spacing defaults for layouts can be found here: https://github.com/dotnet/maui/issues/4594
 
-- Known API changes, check the Migrating documents per perview version on the right side navigation of this Wiki. Few common ones you will see while migrating: 
-   - `Colors` and `Shapes` are in `Microsoft.Maui.Graphics`
+- Known API changes, check the Migrating documents per preview version on the right side navigation of this Wiki. Few common ones you will see while migrating: 
+   - `Colors` is in `Microsoft.Maui.Graphics`
+   - `Shapes` is in `Microsoft.Maui.Controls`
    - `Color.Default` DOES NOT EXIST == use `ClearValue` if you can instead (GitHub [Issue](https://github.com/dotnet/upgrade-assistant/issues/592))
       - Copy our default [styles](https://github.com/dotnet/maui/tree/main/src/Templates/src/templates/maui-mobile/Resources/Styles) for the best experience. 
    - `Color` == `Colors` For example: `Colors.Red;`
