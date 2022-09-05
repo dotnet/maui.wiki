@@ -87,8 +87,8 @@ We have a few different useful links & documentation on this subject.
 
 ### iOS, Mac, etc.
 
+* [Profiling App Launch](https://github.com/xamarin/xamarin-macios/wiki/Profiling-App-Launch)
 * [Apple Documentation](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time)
-* Further .NET-specific documentation coming soon
 
 ### Windows
 
