@@ -113,6 +113,7 @@ Library and Custom Control migration samples in Javier's repo [here](https://git
    - `ToolbarItem`: `Icon` == `IconImageSource`
    - `Button`: `Image` == `ImageSource`
    - `Span` `ForegroundColor` DOES NOT EXIST
+   - `OSTheme` == `AppTheme`
 
 - XAML updates for Layouts, check the [documentation](https://docs.microsoft.com/en-us/dotnet/maui/user-interface/layouts/relativelayout#:~:text=The.NET%20Multi-platform%20App%20UI%20%28.NET%20MAUI%29%20RelativeLayout%2C%20which,be%20created%20that%20scale%20proportionally%20across%20device%20sizes).
 
