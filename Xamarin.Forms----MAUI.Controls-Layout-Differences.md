@@ -4,6 +4,7 @@
 | All | In certain cases sizing requests would not be honored | Sizing requests are honored | |
 | Grid | Columns and Rows can be inferred from the markup | Columns and Rows must be explicitly declared | Add `ColumnDefinitions` and `RowDefinitions` |
 | HorizontalStackLayout  |   | "AndExpand" has no effect  | |
+| RelativeLayout | | Requires the compatibility namespace | Use `Grid` instead, or add the xmlns and update tags (see below) |
 | StackLayout  | Children can fill space in the stacking direction  | Children are stacked and will go beyond available space | If you need child views to fill space, change to a `Grid` |
 | VerticalStackLayout  |   | "AndExpand" has no effect  | |
 
@@ -28,6 +29,16 @@ The biggest change in Grid behavior between Xamarin.Forms and MAUI.Controls is t
 And even though you didn't declare that there were two rows in the Grid, Forms would guess that's what you wanted and add the second row for you. MAUI.Controls doesn't do that; you have to explicitly say you want `RowDefinitions="Auto,Auto"`. This was changed for performance reasons. 
 
 However, MAUI.Controls _does_ still assume the zeroth row/column for you. That is, if you don't declare any `RowDefinitions` or `ColumnDefinitions`, then the default is `RowDefinitions="*"` and `ColumnDefinitions="*"`
+
+## RelativeLayout
+
+We advise using `Grid` instead of `RelativeLayout` whenever possible. To continue with `RelativeLayout`, you'll need to add the compatibility namespace and update your XAML tags if using XAML.
+
+```
+xmlns:cmp="clr-namespace:Microsoft.Maui.Controls.Compatibility;assembly=Microsoft.Maui.Controls"
+
+<cmp:RelativeLayout></cmp:RelativeLayout>
+```
 
 ## StackLayout
  
