@@ -199,13 +199,6 @@ At this time the .NET Upgrade Assistant will do the first few steps for you. Be 
 > Use source control! The assistant will try to make a backup for you, but please take care.
 
 Install the .NET Upgrade Assistant dotnet tool: 
-.com/dotnet/upgrade-assistant/issues) so we can improve the tool for everyone!
-
-## Get Started
-
-> Use source control! The assistant will try to make a backup for you, but please take care.
-
-Install the .NET Upgrade Assistant dotnet tool: 
 
 ```
 dotnet tool install --global upgrade-assistant --version 0.2.241603
