@@ -201,7 +201,7 @@ At this time the .NET Upgrade Assistant will do the first few steps for you. Be 
 Install the .NET Upgrade Assistant dotnet tool: 
 
 ```
-dotnet tool install --global upgrade-assistant --version 0.2.241603
+dotnet tool update --global upgrade-assistant
 ```
 
 Start the upgrade process and follow the interactive instructions:
