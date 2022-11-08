@@ -33,4 +33,4 @@ Publishing
 
 Blogs
 ========
-- [.NET MAUI GA](https://devblogs.microsoft.com/dotnet/introducing-dotnet-maui-one-codebase-many-platforms/)
+- [.NET MAUI 7 GA](https://devblogs.microsoft.com/dotnet/dotnet-maui-dotnet-7/)
