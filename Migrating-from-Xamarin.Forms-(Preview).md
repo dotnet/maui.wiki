@@ -220,7 +220,8 @@ This command runs the tool in non-interactive mode and will update all eligible 
 
 ### Features coming soon
 
-1. Nuget Package analysis
+1. Update to date Nuget Package analysis
+1. API changes
 
 ### Known issues
 
