@@ -207,8 +207,10 @@ dotnet tool update --global upgrade-assistant
 Start the upgrade process and follow the interactive instructions:
 
 ```
-upgrade-assistant upgrade <Path to csproj or sln to upgrade>
+upgrade-assistant upgrade <path to sln or csproj> --non-interactive --entry-point *
 ```
+
+This command runs the tool in non-interactive mode and will update all eligible projects in the solution or update all eligible projects and dependent projects.
 
 ### Limitations
 -	Must be on Xamarin.Forms 4.8 or higher
@@ -219,7 +221,6 @@ upgrade-assistant upgrade <Path to csproj or sln to upgrade>
 ### Features coming soon
 
 1. Nuget Package analysis
-2. XAML source code updates
 
 ### Known issues
 
