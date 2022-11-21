@@ -16,3 +16,7 @@
 * Improve native library interop
 
 View [themesof.net](https://themesof.net/) for details about the .NET MAUI plans for .NET 7.
+
+## .NET 7 Servicing
+
+You can check out the issues we're working on for service releases in the [.NET MAUI SDK Ongoing](https://github.com/orgs/dotnet/projects/194/views/2) project.
