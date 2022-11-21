@@ -1,3 +1,6 @@
+November 8, 2022 - [Announcing .NET MAUI for .NET 7 General Availability
+](https://devblogs.microsoft.com/dotnet/dotnet-maui-dotnet-7/)
+
 May 23, 2022 - [.NET MAUI GA](https://devblogs.microsoft.com/dotnet/introducing-dotnet-maui-one-codebase-many-platforms/)
 
 May 10, 2022 - [.NET MAUI Release Candidate 3](https://devblogs.microsoft.com/dotnet/dotnet-maui-rc-3/)
