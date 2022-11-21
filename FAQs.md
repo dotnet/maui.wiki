@@ -4,13 +4,11 @@
 
 ## When will .NET MAUI be available?
 
-.NET MAUI is GA as of May 23rd at Microsoft Build 2022. [Read the announcement](https://devblogs.microsoft.com/dotnet/introducing-dotnet-maui-one-codebase-many-platforms/) for details.
+.NET MAUI is GA as of May 23rd at Microsoft Build 2022. [Read the announcement](https://devblogs.microsoft.com/dotnet/introducing-dotnet-maui-one-codebase-many-platforms/) for details. 
 
-### Why do I still need Visual Studio preview to use .NET MAUI?
+### Do I still need Visual Studio preview to use .NET MAUI?
 
-While .NET MAUI is GA (see above), the tooling to use .NET MAUI is not ready yet. Because you need the tooling for .NET MAUI to work, and we don't want to have preview bits in a stable Visual Studio version, you still need to use Visual Studio preview to use .NET MAUI for now.
-
-We're aiming to have full support for the tooling and .NET MAUI in Visual Studio stable later this year.
+Nope. .NET MAUI is available with stable Visual Studio and [.NET 7](https://devblogs.microsoft.com/dotnet/dotnet-maui-dotnet-7/).
 
 ## Does .NET MAUI support XAML and MVVM?
 
@@ -28,7 +26,7 @@ See our [migration guide here](https://docs.microsoft.com/en-us/dotnet/maui/get-
 
 We are unifying the .NET platform! As with all key workloads and runtimes of .NET, we are closely integrating Xamarin.Forms and Xamarin.Essentials, and the Android, iOS, and macOS bindings into .NET. This is clearly illustrated by the namespace changes: `Xamarin.Forms` becomes `Microsoft.Maui` and `Xamarin.Essentials` becomes `Microsoft.Maui.Essentials`. 
 
-##  Does .NET MAUI allow deployment of one code base across Android, iOS, macOS, and Windows?
+## Does .NET MAUI allow deployment of one code base across Android, iOS, macOS, and Windows?
 
 Yes, check out [the supported platforms documentation](https://docs.microsoft.com/dotnet/maui/supported-platforms).
 
