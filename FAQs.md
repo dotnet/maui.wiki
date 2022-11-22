@@ -22,10 +22,6 @@ We recommend evaluating your projects dependencies today in order to determine w
 
 See our [migration guide here](https://docs.microsoft.com/en-us/dotnet/maui/get-started/migrate).
 
-## Why is Xamarin.Forms becoming .NET MAUI?
-
-We are unifying the .NET platform! As with all key workloads and runtimes of .NET, we are closely integrating Xamarin.Forms and Xamarin.Essentials, and the Android, iOS, and macOS bindings into .NET. This is clearly illustrated by the namespace changes: `Xamarin.Forms` becomes `Microsoft.Maui` and `Xamarin.Essentials` becomes `Microsoft.Maui.Essentials`. 
-
 ## Does .NET MAUI allow deployment of one code base across Android, iOS, macOS, and Windows?
 
 Yes, check out [the supported platforms documentation](https://docs.microsoft.com/dotnet/maui/supported-platforms).
@@ -33,6 +29,10 @@ Yes, check out [the supported platforms documentation](https://docs.microsoft.co
 ## What "flavor" of XAML is supported by .NET MAUI?
 
 .NET MAUI uses the 2009 XAML specification, the same as Xamarin.Forms.
+
+## Do I have to use XAML in .NET MAUI?
+
+Not at all, XAML is optional. Since Xamarin.Forms supported XAML Hot Reload, it has long been the most productive way to build UI. With the introduction of .NET Hot Reload in .NET 6, you can now also benefit from the same productivity when building your applications entirely in C#. For a better experience declaring UI in C#, check out the [.NET MAUI Community Toolkit's Markup extensions package](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/maui/markup/markup).
 
 ## Do Xamarin NuGets (plugins) work in .NET 6 projects?
 
