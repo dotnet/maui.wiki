@@ -9,8 +9,8 @@ General Info
 
 Getting Started
 ========
-- [Windows Install](https://docs.microsoft.com/en-us/dotnet/maui/get-started/installation)
-- [macOS Install](https://github.com/dotnet/maui/wiki/macOS-Install)
+- [Windows Install](https://docs.microsoft.com/dotnet/maui/get-started/installation)
+- [macOS Install](https://learn.microsoft.com/dotnet/maui/get-started/installation?tabs=vsmac)
 
 Quick Docs
 ========
@@ -26,10 +26,10 @@ Quick Docs
 
 Publishing
 ========
-- [Android](https://docs.microsoft.com/en-us/dotnet/maui/android/deployment/overview)
+- [Android](https://docs.microsoft.com/dotnet/maui/android/deployment/overview)
 - [iOS](https://github.com/dotnet/maui/issues/4397)
 - [macOS](https://github.com/dotnet/maui/issues/5399)
-- [Windows](https://docs.microsoft.com/en-us/dotnet/maui/windows/deployment/overview)
+- [Windows](https://docs.microsoft.com/dotnet/maui/windows/deployment/overview)
 
 Blogs
 ========
