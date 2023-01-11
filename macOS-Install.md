@@ -1,1 +1,0 @@
-Plese refer to the official [docs](https://learn.microsoft.com/dotnet/maui/get-started/installation?view=net-maui-7.0&tabs=vsmac). 
