@@ -3,45 +3,32 @@
 You may encounter the following known issues in addition to [verified issues](https://github.com/dotnet/maui/issues?q=is%3Aopen+is%3Aissue+label%3As%2Fverified+label%3At%2Fbug). Each may include workarounds, mitigations, or expected resolution timeframes.
 
 Related known issues:
-* [.NET for iOS](https://github.com/xamarin/xamarin-macios/wiki/Known-issues-in-.NET)
+* [.NET for iOS](https://github.com/xamarin/xamarin-macios/wiki/Known-issues-in-.NET8)
 * [.NET for Android](https://github.com/xamarin/xamarin-android/wiki/Known-issues-in-.NET)
 
-Upcoming services release:
-* [6.0.3xx-sr1](https://github.com/dotnet/maui/issues?q=is%3Aopen+is%3Aissue+milestone%3A6.0.3xx-sr1)
-* [6.0.3xx-sr2](https://github.com/dotnet/maui/issues?q=is%3Aopen+is%3Aissue+milestone%3A6.0.3xx-sr2)
+## .NET 8 Preview 1
 
-## .NET MAUI templates do not appear in Visual Studio
+When installing .NET MAUI on win-arm64 machines, you might get the error:
 
-When installing both Visual Studio 2022 and .NET 7 preview, the .NET MAUI templates may not appear in Visual Studio 2022. To build .NET MAUI projects you must use the latest stable release of .NET 6.
-
-.NET MAUI will be included in a future preview of .NET 7, at which time you could use .NET MAUI side by side from both stable and preview versions. 
-
-#### Workaround
-
-Either uninstall .NET 7, or create new .NET MAUI projects from CLI with .NET 6. 
-
-To pin a directory to .NET 6, create a `global.json` file with the content:
-
-```json
-{
-  "sdk": {
-    "version": "6.0.300",
-    "rollForward": "latestMinor"
-  }
-}
+```log
+Workload ID maui isn't supported on this platform.
 ```
 
-Then from a command prompt within that folder confirm you are using .NET 6, and then create a new .NET MAUI project.
+To work around this, manually patch the `WorkloadManifest.json` files as mentioned [here](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/WindowsOnArm64.md).
 
-```cli
-$ dotnet --version
-6.0.300
+On macOS, if you encounter a build error related to `mono-aot-cross`:
 
-$ dotnet new maui -n HelloMaui
-The template ".NET MAUI App" was created successfully.
+```log
+An error occurred trying to start process '/usr/local/share/dotnet/packs/Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-x64/8.0.0-preview.1.23115.2/Sdk/../tools/mono-aot-cross'. Permission denied
 ```
 
-Now you can open the solution file in Visual Studio and proceed.
+To work around the issue, by making the file executable:
+
+```bash
+chmod +x /usr/local/share/dotnet/packs/Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-x64/8.0.0-preview.1.23115.2/tools/mono-aot-cross
+```
+
+This is tracked in [dotnet/runtime#82201](https://github.com/dotnet/runtime/issues/82201).
 
 ## Some Platform Specifics are not available in .NET MAUI
 
