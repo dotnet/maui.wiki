@@ -70,14 +70,3 @@ Platform specifics are APIs built into .NET MAUI for exercising features specifi
 #### Workaround
 
 Use handlers to exercise these APIs at the platform level. See [Customize .NET MAUI controls with handlers](https://docs.microsoft.com/en-us/dotnet/maui/user-interface/handlers/customize) and [Invoke platform code](https://docs.microsoft.com/en-us/dotnet/maui/platform-integration/invoke-platform-code).
-
-## Maps control is unavailable
-
-The [`Xamarin.Forms.Maps`](https://docs.microsoft.com/xamarin/xamarin-forms/user-interface/map/) NuGet or an alternative control from .NET MAUI is not available in .NET 6.
-
-#### Workaround
-
-For platforms such as Android, iOS, and Mac Catalyst that provide maps controls, you can create a handler to surface those controls in .NET MAUI. See [Customize .NET MAUI controls with handlers](https://docs.microsoft.com/en-us/dotnet/maui/user-interface/handlers/customize) and [Creating a .NET MAUI Maps Control](https://www.cayas.de/blog/dotnet-maui-custom-map-handler) blog post.
-
-For platforms without a native control, you can use a web based map and host that within a `WebView`.
-
