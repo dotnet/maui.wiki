@@ -2,8 +2,7 @@ General Info
 ========
 - [How to Contribute](https://github.com/dotnet/maui/blob/main/.github/CONTRIBUTING.md)
 - [Handler Property PR Guidelines](https://github.com/dotnet/maui/wiki/Handler-Property-PR-Guidelines)
-- [Official Documentation](https://docs.microsoft.com/dotnet/maui/)
-- [Status](https://github.com/dotnet/maui/wiki/Status)
+- [Official Documentation](https://learn.microsoft.com/dotnet/maui/)
 - [Roadmap](https://github.com/dotnet/maui/wiki/Roadmap)
 - [FAQs](https://github.com/dotnet/maui/wiki/faqs)
 
