@@ -15,19 +15,12 @@ Quick Docs
 ========
 - [Profiling .NET MAUI Apps](https://github.com/dotnet/maui/wiki/Profiling-.NET-MAUI-Apps)
 - [Migrating from Xamarin.Forms to .NET MAUI](https://learn.microsoft.com/dotnet/maui/migration/)
-- [Migrating from Preview 7 to 8](https://github.com/dotnet/maui/wiki/Migrating-from-Preview-7-to-8)
-- [Migrating from Preview 8 to 9](https://github.com/dotnet/maui/wiki/Migrating-from-Preview-8-to-9)
-- [Migrating from Preview 9 to 10](https://github.com/dotnet/maui/wiki/Migrating-from-Preview-9-to-10)
-- [Migrating from Preview 10 to 11](https://github.com/dotnet/maui/wiki/Migrating-from-Preview-10-to-11)
-- [Migrating to Preview 13](https://github.com/dotnet/maui/wiki/Migrating-to-Preview-13)
-- [Migrating to Preview 14](https://github.com/dotnet/maui/wiki/Migrating-to-Preview-14)
-- [Migrating to Release Candidate 1 and 2](https://github.com/dotnet/maui/wiki/Migrating-to-RC1)
 
 Publishing
 ========
 - [Android](https://docs.microsoft.com/dotnet/maui/android/deployment/overview)
-- [iOS](https://github.com/dotnet/maui/issues/4397)
-- [macOS](https://github.com/dotnet/maui/issues/5399)
+- [iOS](https://learn.microsoft.com/dotnet/maui/deployment#ios)
+- [macOS](https://learn.microsoft.com/dotnet/maui/macos/deployment/overview)
 - [Windows](https://docs.microsoft.com/dotnet/maui/windows/deployment/overview)
 
 Blogs
