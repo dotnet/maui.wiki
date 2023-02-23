@@ -1,12 +1,15 @@
 ## Getting Started
 
-.NET MAUI ships with each .NET 6 preview on a monthly cadence. For instructions to setup your environment and review .NET MAUI progress, check the links below:
+.NET MAUI ships with each .NET release on a monthly cadence. For instructions to setup your environment and review .NET MAUI progress, check the links below:
 
 * [Windows Install](https://docs.microsoft.com/dotnet/maui/get-started/installation)
 * [macOS Install](https://github.com/dotnet/maui/wiki/macOS-Install)
 * [Build your first app](https://docs.microsoft.com/dotnet/maui/get-started/first-app?pivots=windows)
 * [Documentation](https://docs.microsoft.com/dotnet/maui/)
 * [Sample Projects](https://github.com/dotnet/maui-samples)
+
+> **Upgrading from Xamarin** <br/>
+> We have [upgrade documentation guides](https://learn.microsoft.com/dotnet/maui/migration/?view=net-maui-7.0) to help you through the process, including the .NET Upgrade Assistant.
 
 ## Issues, Enhancements
 
