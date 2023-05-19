@@ -1,15 +1,15 @@
-### Prerequisites
+## Prerequisites
 
-- For Windows 
-> Make sure DeveloperMode is turned on
-> Install nodejs https://nodejs.org/dist/v18.13.0/node-v18.13.0-x64.msi
-> Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
-> Validate you have on your path %USERPROFILE%\AppData\Roaming\npm
-> To install Appium run the following as Administrator https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
+### Windows 
+- Make sure DeveloperMode is turned on
+- Install nodejs https://nodejs.org/dist/v18.13.0/node-v18.13.0-x64.msi
+- Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
+- Validate you have on your path %USERPROFILE%\AppData\Roaming\npm
+- To install Appium run the following as Administrator https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 
-- For Mac
-> Install nodejs https://nodejs.org/dist/v18.16.0/node-v18.16.0.pkg
-> To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
+### For Mac
+- Install nodejs https://nodejs.org/dist/v18.16.0/node-v18.16.0.pkg
+- To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 
 
 ### Android prerequisites
@@ -18,7 +18,7 @@ Ensure that you have the Android API 30 SDK installed, with the emulator image f
 
 ![image](https://github.com/dotnet/maui/assets/245892/155cfc0e-1cde-4773-a08c-680468b42ed5)
 
-### Running from the command line (you can replace ./build.ps1 by `dotnet cake`)
+## Running from the command line (you can replace ./build.ps1 by `dotnet cake`)
 ```
 ./build.ps1 --target=dotnet-buildtasks --configuration="Release" --workloads=global
 ```
@@ -47,7 +47,7 @@ Catalyst
 ./build.ps1 -Script eng/devices/catalyst.cake --target=uitest --project="/Users/ruimarinho/dotnet/maui/src/Controls/tests/UITests/Controls.AppiumTests.csproj" --appproject="/Users/ruimarinho/dotnet/maui/src/Controls/samples/Controls.Sample.UITests/Controls.Sample.UITests.csproj" --apiversion="10.13" --configuration="Release" --device=mac
 ```
 
-### Running from the IDE
+## Running from the IDE
 
 - Deploy the app Control.Sample.UITests to your simulator, device or on your desktop.
 - Build the Controls.AppiumTests.csproj so the tests show up on the Test Explorer
