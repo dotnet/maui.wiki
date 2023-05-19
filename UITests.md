@@ -1,4 +1,4 @@
-### Prerequisites:
+### Prerequisites
 
 - For Windows - Make sure DeveloperMode is turned on
 - Install nodejs 
@@ -9,7 +9,7 @@
 - To install Appium run the following as Administrator https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 
 
-### Android prerequisites:
+### Android prerequisites
 
 Ensure that you have the Android API 30 SDK installed, with emulator support for Google APIs and Play store on x86/x64. By default, the tests use that. If you want to use other image you can specify the `--device` argument where you can use something like `--device="android-emulator-64_33"` where the 64 is for using image x86_x64 and 33 is for the api level
 
