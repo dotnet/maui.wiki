@@ -18,7 +18,7 @@ Requisites:
 Android
 ```
 ./build.ps1 --target=dotnet-samples --configuration="Release" --workloads=global --android --usenuget=false
-./build.ps1 -Script eng/devices/android.cake --target=uitest --project="/Users/ruimarinho/dotnet/maui/src/Controls/tests/UITests/Controls.AppiumTests.csproj" --appproject="/Users/ruimarinho/dotnet/maui/src/Controls/samples/Controls.Sample.UITests/Controls.Sample.UITests.csproj"--device="android-emulator-32_30" --apiversion="30" --configuration="Release"
+./build.ps1 -Script eng/devices/android.cake --target=uitest --project="/Users/ruimarinho/dotnet/maui/src/Controls/tests/UITests/Controls.AppiumTests.csproj" --appproject="/Users/ruimarinho/dotnet/maui/src/Controls/samples/Controls.Sample.UITests/Controls.Sample.UITests.csproj" --device="android-emulator-32_30" --apiversion="30" --configuration="Release"
 ```
 
 Windows
