@@ -11,9 +11,9 @@
 
 ### Android prerequisites
 
-Ensure that you have the Android API 30 SDK installed, with emulator support for Google APIs and Play store on x86/x64. By default, the tests use that. If you want to use other image you can specify the `--device` argument where you can use something like `--device="android-emulator-64_33"` where the 64 is for using image x86_x64 and 33 is for the api level
+Ensure that you have the Android API 30 SDK installed, with the emulator image for Play store on x86/x64. By default, the tests use that. See screenshot below. If you want to use another image you can specify the `--device` argument, with something like `--device="android-emulator-64_33"` where the 64 means image x86_x64 and 33 indicates the API level.
 
-![image](https://github.com/dotnet/maui/assets/245892/7a262110-cc7d-48e3-a2b9-d9c9e0dd25d1)
+![image](https://github.com/dotnet/maui/assets/245892/155cfc0e-1cde-4773-a08c-680468b42ed5)
 
 ### Running from the command line (you can replace ./build.ps1 by `dotnet cake`)
 ```
