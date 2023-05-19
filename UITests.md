@@ -7,6 +7,8 @@ Requisites:
 - Validate you have on your path %USERPROFILE%\AppData\Roaming\npm 
 - On Windows machine install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
 - To install Appium run the following as Administrator https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
+- Make sure you have the default image for the android emulator, by default it will need Google Apis Playstore, API 30, x86
+- If you want to use other image you can specify the `--device` argument where you can use something like `--device="android-emulator-64_33"` where the 64 is for using image x86_x64 and 33 is for the api level
 
 ### Running from the command line (you can replace ./build.ps1 by `dotnet cake`)
 ```
