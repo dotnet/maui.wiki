@@ -1,12 +1,15 @@
 ### Prerequisites
 
-- For Windows - Make sure DeveloperMode is turned on
-- Install nodejs 
-   - Windows https://nodejs.org/dist/v18.13.0/node-v18.13.0-x64.msi 
-   - mac https://nodejs.org/dist/v18.16.0/node-v18.16.0.pkg
-- Validate you have on your path %USERPROFILE%\AppData\Roaming\npm 
-- On Windows machine install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
-- To install Appium run the following as Administrator https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
+- For Windows 
+> Make sure DeveloperMode is turned on
+> Install nodejs https://nodejs.org/dist/v18.13.0/node-v18.13.0-x64.msi
+> Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
+> Validate you have on your path %USERPROFILE%\AppData\Roaming\npm
+> To install Appium run the following as Administrator https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
+
+- For Mac
+> Install nodejs https://nodejs.org/dist/v18.16.0/node-v18.16.0.pkg
+> To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 
 
 ### Android prerequisites
