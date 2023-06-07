@@ -52,3 +52,12 @@ Catalyst
 - Deploy the app Control.Sample.UITests to your simulator, device or on your desktop.
 - Build the Controls.AppiumTests.csproj so the tests show up on the Test Explorer
 - Run the tests
+
+
+## Running Xamarin.UITests on Compatibility Gallery
+
+Android
+```
+./build.ps1 --target=dotnet-legacy-controlgallery --configuration="Release" --android --verbosity=diagnostic --workloads=global
+./build.ps1 -Script eng/devices/android.cake --target=cg-uitest --project="/Users/ruimarinho/dotnet/maui/src/Compatibility/ControlGallery/test/Android.UITests/Compatibility.ControlGallery.Android.UITests.csproj" --appproject="/Users/ruimarinho/dotnet/maui/src/Compatibility/ControlGallery/src/Android/Compatibility.ControlGallery.Android.csproj" --configuration="Release"
+```
