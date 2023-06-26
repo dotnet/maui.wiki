@@ -7,6 +7,7 @@
 * [Build your first app](https://docs.microsoft.com/dotnet/maui/get-started/first-app?pivots=windows)
 * [Documentation](https://docs.microsoft.com/dotnet/maui/)
 * [Sample Projects](https://github.com/dotnet/maui-samples)
+* [Nightly Builds](https://github.com/dotnet/maui/wiki/Nightly-Builds)
 
 > **Upgrading from Xamarin** <br/>
 > We have [upgrade documentation guides](https://learn.microsoft.com/dotnet/maui/migration/?view=net-maui-7.0) to help you through the process, including the .NET Upgrade Assistant.
