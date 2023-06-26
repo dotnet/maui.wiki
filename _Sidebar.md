@@ -5,6 +5,7 @@ General Info
 - [Official Documentation](https://learn.microsoft.com/dotnet/maui/)
 - [Roadmap](https://github.com/dotnet/maui/wiki/Roadmap)
 - [FAQs](https://github.com/dotnet/maui/wiki/faqs)
+- [Nightly Builds](https://github.com/dotnet/maui/wiki/Nightly-Builds)
 
 Getting Started
 ========
