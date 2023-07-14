@@ -78,7 +78,7 @@ $ dotnet-trace collect --diagnostic-port ~/my-dev-port --providers Microsoft-Dot
 ```
 
 This allows the app to fully launch, while `dotnet-trace` saves a `*.nettrace`
-file with object allocation from the Mono runtime information inside.
+file containing object allocation information from the Mono runtime.
 
 When trying to record a precise snapshot, I normally Ctrl+C `dotnet-trace` to
 cancel the first recording. Then I navigate to the appropriate place in the app
@@ -206,3 +206,10 @@ To raise the event, we can call in the appropriate place:
 ```csharp
 _weakEventManager.HandleEvent(this, e, nameof(ItemSizeChanged));
 ```
+
+`WeakEventManager` holds each subscriber as a [`WeakReference`][weakreference].
+A `WeakReference` is a special type that allows the subscriber to be collected
+by the GC. You can access `WeakReference.IsAlive` or `WeakReference.Target` will
+return `null` if the object is gone.
+
+[weakreference]: https://learn.microsoft.com/dotnet/standard/garbage-collection/weak-references
