@@ -324,3 +324,55 @@ by the GC. You can access `WeakReference.IsAlive` or `WeakReference.Target` will
 return `null` if the object is gone.
 
 [weakreference]: https://learn.microsoft.com/dotnet/standard/garbage-collection/weak-references
+
+### Writing tests
+
+If we fix a leak in .NET MAUI, what prevents someone from coming along and
+introducing a new one? This is a tough problem to solve, but for now we can at
+least write a unit test for individual situations. This way we can catch a
+regression, if something leaks in a similar way in the future.
+
+In the case of `Grid.ColumnDefinition` above, we could write a test such as:
+
+```csharp
+[Fact]
+public async Task ColumnDefinitionDoesNotLeak()
+{
+    // Long-lived column, like from a Style in App.Resources
+    var column = new ColumnDefinition();
+    WeakReference reference;
+
+    {
+        var grid = new Grid();
+        grid.ColumnDefinitions.Add(column);
+        reference = new(grid);
+    }
+
+    await Task.Yield();
+    GC.Collect();
+    GC.WaitForPendingFinalizers();
+
+    Assert.False(reference.IsAlive, "Grid should not be alive!");
+}
+```
+
+Here we use `WeakReference` to merely determine if `Grid` leaks or not. We use a
+scope, `{ }`, so the `grid` local can no longer be accessed after the closing brace.
+
+At this point, we want to force the GC to run in a deterministic way -- but the
+GC is explicitly *not* deterministic... Through trial and error, I've found a
+way to run the GC in a unit test that seems to work well on .NET 6+:
+
+* `await Task.Yield()` - a simple way to get the second half of the test on a
+  different thread.
+
+* `GC.Collect()` - runs the GC, but it's not 100% what it decides actually clean up.
+
+* `GC.WaitForPendingFinalizers()`, waits on any finalizers. It's possible we
+  could remove this call and the test still pass.
+
+Then the last assertion should actually pass if the `Grid` is indeed gone:
+
+```csharp
+Assert.False(reference.IsAlive, "Grid should not be alive!");
+```
