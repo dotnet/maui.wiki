@@ -35,8 +35,8 @@ be opened in [PerfView][perfview], but as of writing there is no way to open
 these files on non-Windows platforms.
 
 > **Note**
-> Although taking memory snaphots while debugging can be quite convenient, note
-> that you need to disable XAML hot reload for them to be accurate. In recent
+> Although taking memory snaphots while debugging can be quite convenient, you
+> will need to disable XAML hot reload for them to be accurate. In recent
 > versions of Visual Studio, the `Managed Memory` window will display a warning
 > if you forget this step.
 
