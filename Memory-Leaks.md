@@ -111,6 +111,86 @@ together for specific platforms at:
 [dsrouter]: https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-dsrouter
 [mono-gcdump]: https://github.com/filipnavara/mono-gcdump
 
+### Determining if there is a leak (or not?)
+
+The symptom of a memory leak in a .NET MAUI application, could be something
+like:
+
+* Navigate from the landing page to a sub page
+* Go back
+* Navigate to the sub page again
+* Memory grows consistently until the OS closes the application due to lack of memory
+
+In the case of Android, you may see log messages such as:
+
+```
+07-07 18:51:39.090 17079 17079 D Mono : GC_MAJOR: (user request) time 137.21ms, stw 140.60ms los size: 10984K in use: 3434K
+07-07 18:51:39.090 17079 17079 D Mono : GC_MAJOR_SWEEP: major size: 116192K in use: 108493K
+07-07 18:51:39.092 17079 17079 I monodroid-gc: 46204 outstanding GREFs. Performing a full GC!
+```
+
+In this example, a 116MB heap is quite large for a mobile application, as well
+as over 46,000 C# objects that wrap Java objects (GREF).
+
+To truly determine if the sub page is leaking, make a couple modifications to
+the app:
+
+1. Add logging in a finalizer. For example:
+
+```csharp
+~MyPage() => Console.WriteLine("Finalizer for ~MyPage()");
+```
+
+While navigating through your app, you can find out if entire pages are leaking:
+living forever. This is a common symptom of a leak, because any `View` holds
+`.Parent.Parent.Parent`, etc. all the way up to the `Page` object.
+
+2. Call `GC.Collect()` somewhere in the app, such as the sub page's constructor:
+
+```csharp
+public MyPage()
+{
+    GC.Collect(); // For debugging purposes only, remove later
+    InitializeComponent();
+}
+```
+
+This makes the GC more deterministic, in that we are forcing it to run more
+frequently. Each time we navigate to the sub page, we are more likely causing
+the old sub page's to go away. If things are working properly, we should see the
+log message from the finalizer.
+
+> **Note**
+> `GC.Collect()` is for debugging purposes only. You should not need this in
+> your app after investigation is complete, so be sure to remove it afterward.
+
+3. With these changes in place, test a `Release` build of your app.
+
+On iOS, Android, macOS, etc. you can watch console output of your app to
+determine what is actually happening at runtime. [`adb logcat`][adb-logcat], for
+example, is a way to view these logs on Android.
+
+If running on Windows, you can also use `Debug` > `Windows` > `Diagnostic Tools`
+inside Visual Studio to take memory snapshots as mentioned above.
+
+[adb-logcat]: https://learn.microsoft.com/xamarin/android/deploy-test/debugging/android-debug-log?tabs=windows#accessing-from-the-command-line
+
+### Narrowing down the leak
+
+Once you've determined a finalizer isn't running for a certain `Page` in your
+.NET MAUI application, we can further narrow down what is wrong:
+
+1. Comment out all the XAML, does the problem still occur?
+
+2. Comment out all the C#, does the problem still occur?
+
+3. Does the problem only happen on a certain platform?
+
+Generally, navigating to an empty `ContentPage`, for example, should not leak.
+Narrowing down the lines of code causing the problem might point us to which
+control in .NET MAUI is the culprit -- or if there is an issue in your
+application.
+
 ## Patterns that cause leaks
 
 ### C# events in cross-platform code
