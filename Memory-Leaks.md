@@ -256,6 +256,37 @@ This situation could cause entire `Page`'s to live forever!
 > [dotnet/maui#16145](https://github.com/dotnet/maui/pull/16145), but is an
 > excellent example of illustrating how C# events can go wrong.
 
+### Beyond C# events, what about delegates?
+
+Note that the situation with C# events is not limited to just events, consider a
+property that holds a `Func<int>`:
+
+```csharp
+public Func<int>? GetValue { get; set; }
+
+// Somewhere inside the class, the Func<int> is used
+int x = GetValue?.Invoke() ?? 0;
+```
+
+Outside the class, a "parent" type might do:
+
+```csharp
+public class Parent
+{
+    public Child TheChild { get; set; } = new Child();
+    //...
+
+// Somewhere in the class
+TheChild.GetValue = OnGetValue;
+
+// OnValue is defined as a member function of Parent:
+private int OnGetValue() => 42;
+```
+
+Just as if this was a C# event, `Child.GetValue` will hold a `Func<int>` where
+the `Target` points to the `Parent`. This situation is slightly less common than
+a C# event, but we have the exact same result.
+
 ## Techniques to fix leaks
 
 ### When to use `WeakEventManager`
