@@ -13,6 +13,8 @@ We've tried to tag various PRs and Issues related to memory issues at:
 
 ## Tooling to find leaks
 
+### Collecting `*.gcdump` files
+
 The best way to understand memory usage is to take a "snapshot" of all C#
 objects in memory at a given time. The [`dotnet-gcdump`][gcdump] tool is one way
 you can do this for programs running on the CoreCLR runtime.
@@ -97,9 +99,9 @@ This should output a `my-dev-port.gcdump` file in the same directory the
 `*.nettrace` file was located.
 
 To attach `dotnet-trace` to a running app on iOS & Android, the
-[`dotnet-dsrouter`][dsrouter] tool is used to  See further information about
-using `dotnet-trace` and [`dotnet-dsrouter`][dsrouter] together for specific
-platforms at:
+[`dotnet-dsrouter`][dsrouter] tool is used to connect to mobile devices. See
+further information about using `dotnet-trace` and [`dotnet-dsrouter`][dsrouter]
+together for specific platforms at:
 
 * [Android Documentation](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/tracing.md)
 * [iOS/Mac Documentation](https://github.com/xamarin/xamarin-macios/wiki/Profiling)
@@ -111,8 +113,96 @@ platforms at:
 
 ## Patterns that cause leaks
 
-TBD
+### C# events in cross-platform code
+
+Take for example, the cross-platform `Grid.ColumnDefinitions` property:
+
+```csharp
+public class Grid : Layout, IGridLayout
+{
+    public static readonly BindableProperty ColumnDefinitionsProperty = BindableProperty.Create("ColumnDefinitions",
+        typeof(ColumnDefinitionCollection), typeof(Grid), null, validateValue: (bindable, value) => value != null,
+        propertyChanged: UpdateSizeChangedHandlers, defaultValueCreator: bindable =>
+        {
+            var colDef = new ColumnDefinitionCollection();
+            colDef.ItemSizeChanged += ((Grid)bindable).DefinitionsChanged;
+            return colDef;
+        });
+
+    public ColumnDefinitionCollection ColumnDefinitions
+    {
+        get { return (ColumnDefinitionCollection)GetValue(ColumnDefinitionsProperty); }
+        set { SetValue(ColumnDefinitionsProperty, value); }
+    }
+```
+
+* `Grid` has a strong reference to its `ColumnDefinitionCollection` via the
+  `BindableProperty`.
+
+* `ColumnDefinitionCollection` has a strong reference to `Grid`
+
+If you put a breakpoint on the line with `ItemSizeChanged +=`, you can see the
+event has an `EventHandler` object where the `Target` is a strong reference back
+to the `Grid`.
+
+In some cases, circular references like this are completely OK. The .NET
+runtime(s)' garbage collectors know how to collect cycles of objects that point
+each other. When there is no "root" object holding them both, they can both go
+away.
+
+The problem comes in with object lifetimes: what happens if the
+`ColumnDefinitionCollection` lives for the life of the entire application?
+
+Consider the following `Style` in `Application.Resources` or
+`Resources/Styles/Styles.xaml`:
+
+```xml
+<Style TargetType="Grid" x:Key="GridStyleWithColumnDefinitions">
+    <Setter Property="ColumnDefinitions" Value="18,*"/>
+</Style>
+```
+
+If you applied this `Style` to a `Grid` on a random `Page`:
+
+* `Application`'s main `ResourceDictionary` holds the `Style`.
+* The `Style` holds a `ColumnDefinitionCollection`.
+* The `ColumnDefinitionCollection` holds the `Grid`.
+* `Grid` unfortunately holds the `Page` via `.Parent.Parent.Parent`, etc.
+
+This situation could cause entire `Page`'s to live forever!
+
+> **Note**
+> The issue with `Grid` is fixed in
+> [dotnet/maui#16145](https://github.com/dotnet/maui/pull/16145), but is an
+> excellent example of illustrating how C# events can go wrong.
 
 ## Techniques to fix leaks
 
-TBD
+### When to use `WeakEventManager`
+
+Considering the `Grid.ColumnDefinition` situation above:
+
+```csharp
+var colDef = new ColumnDefinitionCollection();
+colDef.ItemSizeChanged += ((Grid)bindable).DefinitionsChanged;
+return colDef;
+```
+
+Since the `ItemSizeChanged` event is part of .NET MAUI, and the event is
+non-virtual, we can use `WeakEventManager`:
+
+```csharp
+readonly WeakEventManager _weakEventManager = new WeakEventManager();
+
+public event EventHandler ItemSizeChanged
+{
+    add => _weakEventManager.AddEventHandler(value);
+    remove => _weakEventManager.RemoveEventHandler(value);
+}
+```
+
+To raise the event, we can call in the appropriate place:
+
+```csharp
+_weakEventManager.HandleEvent(this, e, nameof(ItemSizeChanged));
+```
