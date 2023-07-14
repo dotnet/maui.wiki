@@ -15,6 +15,7 @@ Getting Started
 Quick Docs
 ========
 - [Profiling .NET MAUI Apps](https://github.com/dotnet/maui/wiki/Profiling-.NET-MAUI-Apps)
+- [Diagnosing Memory Leaks](https://github.com/dotnet/maui/wiki/Memory-Leaks)
 - [Migrating from Xamarin.Forms to .NET MAUI](https://learn.microsoft.com/dotnet/maui/migration/)
 
 Publishing
