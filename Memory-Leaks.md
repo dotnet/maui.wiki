@@ -325,6 +325,115 @@ return `null` if the object is gone.
 
 [weakreference]: https://learn.microsoft.com/dotnet/standard/garbage-collection/weak-references
 
+### When we can't use `WeakEventManager`
+
+In the case of `Grid.ColumnDefinition`, .NET MAUI controls the implementation of
+the event. But what if we *don't*? Take, for example, interfaces like
+`INotifyPropertyChanged`, `INotifyCollectionChanged`, or `ICommand`, developers
+can implement these interfaces themselves so there is no guarantee their events
+will use `WeakEventManager`.
+
+To solve this, .NET MAUI has an internal type named `WeakEventProxy`:
+
+```csharp
+abstract class WeakEventProxy<TSource, TEventHandler>
+    where TSource : class
+    where TEventHandler : Delegate
+{
+    WeakReference<TSource>? _source;
+    WeakReference<TEventHandler>? _handler;
+
+    public bool TryGetSource([MaybeNullWhen(false)] out TSource source);
+
+    public bool TryGetHandler([MaybeNullWhen(false)] out TEventHandler handler);
+
+    public virtual void Subscribe(TSource source, TEventHandler handler);
+
+    public virtual void Unsubscribe();
+}
+```
+
+So, if we wanted to create a version of this for `INotifyPropertyChanged`:
+
+```csharp
+class WeakNotifyCollectionChangedProxy : WeakEventProxy<INotifyCollectionChanged, NotifyCollectionChangedEventHandler>
+{
+    public override void Subscribe(INotifyCollectionChanged source, NotifyCollectionChangedEventHandler handler)
+    {
+        if (TryGetSource(out var s))
+        {
+            s.CollectionChanged -= OnCollectionChanged;
+        }
+
+        source.CollectionChanged += OnCollectionChanged;
+        base.Subscribe(source, handler);
+    }
+
+    public override void Unsubscribe()
+    {
+        if (TryGetSource(out var s))
+        {
+            s.CollectionChanged -= OnCollectionChanged;
+        }
+        base.Unsubscribe();
+    }
+
+    void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (TryGetHandler(out var handler))
+        {
+            handler(sender, e);
+        }
+        else
+        {
+            Unsubscribe();
+        }
+    }
+}
+```
+
+Then in the class that needs to subscribe, you would do:
+
+```csharp
+// Member variables
+WeakNotifyPropertyChangedProxy? _proxy = null;
+PropertyChangedEventHandler? _propertyChanged;
+
+// For subscribing
+// Instead of: theChild.PropertyChanged += OnChildPropertyChanged;
+_propertyChanged ??= OnChildPropertyChanged;
+_proxy ??= new();
+_proxy.Subscribe(theChild, _propertyChanged);
+
+// For unsubscribing
+// Instead of: theChild.PropertyChanged -= OnChildPropertyChanged;
+_proxy?.Unsubscribe();
+
+// Also unsubscribe in finalizer
+~Parent() => _proxy?.Unsubscribe();
+```
+
+In this case:
+
+* `Parent` holds a reference to the `Child` through a regular property, field, etc.
+
+* `Parent` holds a reference to `PropertyChangedEventHandler`, so the delegate
+  itself could get collected otherwise!
+
+* `Child` holds a reference to a `WeakNotifyPropertyChangedProxy` object.
+
+* If the `Parent` is GC'd, its finalizer will unsubscribe. Otherwise we would
+  just leak a `WeakNotifyPropertyChangedProxy` instance instead!
+
+With all this machinery, it is quite tricky to get right. I recommend writing
+two unit tests: one to check the leak, and one to check the event still fires
+after a GC. (see below for details on tests)
+
+This is also just one solution for now. We might have a different option in the
+future, such as the proposal:
+
+* [[API Proposal]: Add weak event listener helper class](https://github.com/dotnet/runtime/issues/61517)
+
 ### Writing tests
 
 If we fix a leak in .NET MAUI, what prevents someone from coming along and
@@ -376,3 +485,8 @@ Then the last assertion should actually pass if the `Grid` is indeed gone:
 ```csharp
 Assert.False(reference.IsAlive, "Grid should not be alive!");
 ```
+
+In the Xamarin days, we had to do more complicated gymnastics to write a test
+like this. Take for example
+[xamarin/java.interop@220b87f](https://github.com/xamarin/java.interop/commit/220b87fbbb8d986c2c8951757aa3ea45d8e7e7eb),
+which required a deeply nested call stack to ensure the GC would run.
