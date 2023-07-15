@@ -20,7 +20,7 @@ objects in memory at a given time. The [`dotnet-gcdump`][gcdump] tool is one way
 you can do this for programs running on the CoreCLR runtime.
 
 You can also use Visual Studio while debugging via `Debug` > `Windows` >
-`Diagnostic Tools`. On the `Memory Usage` tab, you can take snapshots
+`Diagnostic Tools`. On the `Memory Usage` tab, you can take snapshots:
 
 ![Screenshot of Memory Usage Tab](images/Memory-Snapshot.png)
 
@@ -417,7 +417,7 @@ In this case:
 
 * `Parent` holds a reference to the `Child` through a regular property, field, etc.
 
-* `Parent` holds a reference to `PropertyChangedEventHandler`, so the delegate
+* `Parent` holds a reference to `PropertyChangedEventHandler`; note the delegate
   itself could get collected otherwise!
 
 * `Child` holds a reference to a `WeakNotifyPropertyChangedProxy` object.
