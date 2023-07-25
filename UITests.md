@@ -8,6 +8,7 @@ To run the tests on iOS or Catalyst, you'll need a Mac. To run the tests on Wind
 - Install nodejs https://nodejs.org/dist/v18.13.0/node-v18.13.0-x64.msi
 - Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
 - Validate you have on your path %USERPROFILE%\AppData\Roaming\npm
+    - Note: you may need to restart your machine for this to take effect
 - To install Appium run the following as Administrator https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 
 ### For Mac
