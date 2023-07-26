@@ -31,7 +31,7 @@ Ensure that you have the Android API 30 SDK installed, with the emulator image f
 Android
 ```
 ./build.ps1 --target=dotnet-samples --configuration="Release" --workloads=global --android --usenuget=false
-./build.ps1 -Script eng/devices/android.cake --target=uitest --project="src/Controls/tests/UITests/Controls.AppiumTests.csproj" --appproject="src/Controls/samples/Controls.Sample.UITests/Controls.Sample.UITests.csproj" --configuration="Release"
+./build.ps1 -Script eng/devices/android.cake --target=uitest --project="/Users/ruimarinho/dotnet/maui/src/Controls/tests/UITests/Controls.AppiumTests.csproj" --appproject="/Users/ruimarinho/dotnet/maui/src/Controls/samples/Controls.Sample.UITests/Controls.Sample.UITests.csproj" --configuration="Release"
 ```
 
 Windows
