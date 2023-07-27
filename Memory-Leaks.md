@@ -369,7 +369,7 @@ class MyView : UIView
 
     class Proxy
     {
-        void OnValueChanged(object? sender, EventArgs e) { }
+        public void OnValueChanged(object? sender, EventArgs e) { }
     }
 }
 ```
