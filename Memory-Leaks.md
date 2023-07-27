@@ -586,3 +586,43 @@ In the Xamarin days, we had to do more complicated gymnastics to write a test
 like this. Take for example
 [xamarin/java.interop@220b87f](https://github.com/xamarin/java.interop/commit/220b87fbbb8d986c2c8951757aa3ea45d8e7e7eb),
 which required a deeply nested call stack to ensure the GC would run.
+
+If you are writing a "device test", a good pattern to follow is something like:
+
+```csharp
+[Theory("Handler Does Not Leak")]
+[InlineData(typeof(Entry))]
+[InlineData(typeof(Image))]
+[InlineData(typeof(Label))]
+public async Task HandlerDoesNotLeak(Type type)
+{
+    SetupBuilder();
+
+    WeakReference viewReference = null;
+    WeakReference platformViewReference = null;
+    WeakReference handlerReference = null;
+
+    await InvokeOnMainThreadAsync(() =>
+    {
+        var layout = new Grid();
+        var view = (View)Activator.CreateInstance(type);
+        layout.Add(view);
+        var handler = CreateHandler<LayoutHandler>(layout);
+        viewReference = new WeakReference(view);
+        handlerReference = new WeakReference(view.Handler);
+        platformViewReference = new WeakReference(view.Handler.PlatformView);
+    });
+
+    await AssertionExtensions.WaitForGC(viewReference, handlerReference, platformViewReference);
+    Assert.False(viewReference.IsAlive, $"{type} should not be alive!");
+    Assert.False(handlerReference.IsAlive, "Handler should not be alive!");
+    Assert.False(platformViewReference.IsAlive, "PlatformView should not be alive!");
+}
+```
+
+`AssertionExtensions.WaitForGC()` calls `GC.Collect()` in a way that has been
+found reliable on all platforms. If `WeakReference.IsAlive` is `true` afterward,
+the test has found a real memory leak.
+
+For future changes to .NET MAUI, you might consider simply adding more
+`[InlineData]` to this test -- or use it as a starting point for a new test.
