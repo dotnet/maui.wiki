@@ -15,6 +15,7 @@ To run the tests on iOS or Catalyst, you'll need a Mac. To run the tests on Wind
 - make sure a `dotnet tool restore` on the repo home
 - Install nodejs https://nodejs.org/dist/v18.16.0/node-v18.16.0.pkg
 - To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
+- `sudo pwsh /path/to/scripts/appium-install.ps1`
 
 
 ### Android prerequisites
