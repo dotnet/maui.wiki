@@ -67,3 +67,9 @@ Android
 ./build.ps1 --target=dotnet-legacy-controlgallery --configuration="Release" --android --verbosity=diagnostic --workloads=global
 ./build.ps1 -Script eng/devices/android.cake --target=cg-uitest --project="/Users/ruimarinho/dotnet/maui/src/Compatibility/ControlGallery/test/Android.UITests/Compatibility.ControlGallery.Android.UITests.csproj" --appproject="/Users/ruimarinho/dotnet/maui/src/Compatibility/ControlGallery/src/Android/Compatibility.ControlGallery.Android.csproj" --configuration="Release"
 ```
+
+## Issues
+
+### The local appium server has not been started
+- Try starting `appium` from the command line to get a better error message
+`node /usr/local/lib/node_modules/appium/build/lib/main.js`
