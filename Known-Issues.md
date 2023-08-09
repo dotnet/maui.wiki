@@ -70,3 +70,11 @@ Platform specifics are APIs built into .NET MAUI for exercising features specifi
 #### Workaround
 
 Use handlers to exercise these APIs at the platform level. See [Customize .NET MAUI controls with handlers](https://docs.microsoft.com/en-us/dotnet/maui/user-interface/handlers/customize) and [Invoke platform code](https://docs.microsoft.com/en-us/dotnet/maui/platform-integration/invoke-platform-code).
+
+## .NET 8 Preview 7
+
+Blazor Hybrid applications do not respond to clicks and/or cause JavaScript errors such as `No interop methods are registered for renderer`.
+
+Follow these instructions for a workaround: https://github.com/dotnet/maui/issues/16609#issuecomment-1672166849
+
+A fix for this issue will ship in the subsequent pre-release.
