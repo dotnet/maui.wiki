@@ -12,11 +12,18 @@ To run the tests on iOS or Catalyst, you'll need a Mac. To run the tests on Wind
 - To install Appium run the following as Administrator https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 
 ### For Mac
-- make sure a `dotnet tool restore` on the repo home
+
+- make sure to run `dotnet tool restore` on the repo home
+
+#### Option 1
 - Install nodejs https://nodejs.org/dist/v18.16.0/node-v18.16.0.pkg
 - To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 - `sudo dotnet pwsh /path/to/scripts/appium-install.ps1`
 
+#### Option 2 (HomeBrew)
+- brew install node
+- To install Appium run the following script https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
+- `dotnet pwsh /path/to/scripts/appium-install.ps1`
 
 ### Android prerequisites
 
@@ -68,7 +75,7 @@ Android
 ./build.ps1 -Script eng/devices/android.cake --target=cg-uitest --project="/Users/ruimarinho/dotnet/maui/src/Compatibility/ControlGallery/test/Android.UITests/Compatibility.ControlGallery.Android.UITests.csproj" --appproject="/Users/ruimarinho/dotnet/maui/src/Compatibility/ControlGallery/src/Android/Compatibility.ControlGallery.Android.csproj" --configuration="Release"
 ```
 
-## Issues
+## Troubleshooting
 
 ### The local appium server has not been started
 - Try starting `appium` from the command line to get a better error message
