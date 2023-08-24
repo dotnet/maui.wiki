@@ -69,7 +69,7 @@ can be converted to
 <Grid RowDefinitions="Auto, *">
 	<Label Text="howdy"/>
 	<Image Grid.Row="1" src="dotnetbot.png"/>
-</StackLayout>
+</Grid>
 ```
  
 Anything that was marked "AndExpand" should go in its own row or column with a size of "*".
