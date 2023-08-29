@@ -51,7 +51,7 @@ Windows
 iOS
 ```
 ./build.ps1 --target=dotnet-samples --configuration="Release" --workloads=global --ios --usenuget=false
-./build.ps1 -Script  eng/devices/ios.cake --target=uitest --device=ios-simulator-64 --apiversion="16.2" --configuration="Release"
+./build.ps1 -Script eng/devices/ios.cake --target=uitest --device=ios-simulator-64 --apiversion="16.2" --configuration="Release"
 ```
 
 Catalyst
