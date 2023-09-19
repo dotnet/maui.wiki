@@ -1,5 +1,13 @@
-November 8, 2022 - [Announcing .NET MAUI for .NET 7 General Availability
-](https://devblogs.microsoft.com/dotnet/dotnet-maui-dotnet-7/)
+
+September 12, 2023 - [Announcing .NET MAUI in .NET 8 Release Candidate 1: Quality](https://devblogs.microsoft.com/dotnet/announcing-dotnet-maui-in-dotnet-8-rc-1)
+
+August 8, 2023 - [Announcing .NET MAUI in .NET 8 Preview 7: Keyboard Accelerators](https://devblogs.microsoft.com/dotnet/announcing-dotnet-maui-in-dotnet-8-preview-7/)
+
+February 21, 2023 - [Announcing .NET 8 Preview 1](https://devblogs.microsoft.com/dotnet/announcing-dotnet-8-preview-1/)
+
+November 8, 2022 - [Announcing .NET MAUI for .NET 7 General Availability](https://devblogs.microsoft.com/dotnet/dotnet-maui-dotnet-7/)
+
+November 8, 2022 - [Announcing .NET MAUI for .NET 7 General Availability](https://devblogs.microsoft.com/dotnet/dotnet-maui-dotnet-7/)
 
 May 23, 2022 - [.NET MAUI GA](https://devblogs.microsoft.com/dotnet/introducing-dotnet-maui-one-codebase-many-platforms/)
 
@@ -53,7 +61,7 @@ April 6, 2021 - [On .NET with guest Maddy Leger - A Journey to .NET MAUI](https:
 
 April 1, 2021 - [Xamarin Community Standup with Guest Jonathan Peppers discussing .NET 6 Project System updates](https://www.youtube.com/watch?v=su3ntRjEN1I)
 
-Additional live streams and presentations:
+Live streams and presentations:
 
 * March 11, 2021 - [Announcing .NET 6 Preview 2](https://devblogs.microsoft.com/dotnet/announcing-net-6-preview-2/)
 * March 2021 - [.NET Community Standup report](https://youtu.be/NEbRo0ltniM?t=1242) 
