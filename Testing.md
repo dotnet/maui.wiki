@@ -61,28 +61,43 @@ Framework
 
 # Test count
 
-|  | 25/01/2022 |  |  |
+|  | 25/01/2022 | 20/09/2023 |  |
 |--|--|--|--|
-| Controls.Core.UnitTests | 4670 |  |  |
-| Controls.Core.XamlUnitTests | 989 |  |  |
-| Controls.DeviceTests.ios | 198 |  |  |
-| Controls.DeviceTests.android | 214 |  |  |
-| Controls.DeviceTests.maccatalyst | 199 |  |  |
-| Controls.DeviceTests.windows| 230 |  |  |
-| Core.UnitTests | 475 |  |  |
-| Core.DeviceTests.ios | 2782 |  |  |
-| Core.DeviceTests.android | 599 |  |  |
-| Core.DeviceTests.maccatalyst | 592 |  |  |
-| Core.DeviceTests.windows| 440 |  |  |
-| Essentials.UnitTests | 989 |  |  |
-| Essentials.DeviceTests.ios | 280 |  |  |
-| Essentials.DeviceTests.android | 278 |  |  |
-| Essentials.DeviceTests.maccatalyst | 280 |  |  |
-| Essentials.DeviceTests.windows| 287 |  |  |
-| MauiBlazorWebView.DeviceTests | 1|  |  |
-| Graphics.Tests | 84 |  |  |
-| Graphics.DeviceTests | 3 |  |  |
-| **Total** | **13572** |  |  |
+| Controls.Core.UnitTests | 4670 | 5498 |  |
+| Controls.Core.XamlUnitTests | 989 | 1037 |  |
+| Controls.DeviceTests.ios | 198 | 257 |  |
+| Controls.DeviceTests.android | 214 | 305 |  |
+| Controls.DeviceTests.maccatalyst | 199 | 212 |  |
+| Controls.DeviceTests.windows| 230 |0   |  |
+| Controls.UITests.ios| 0 | 38 | |
+| Controls.UITests.android| 0 | 38 |  |
+| Controls.UITests.maccatalyst| 0 | 28 |  |
+| Controls.UITests.windows | 0 | 25 |  |
+| Core.UnitTests | 475 | 655 |  |
+| Core.DeviceTests.ios | 2782 | 1034 |  |
+| Core.DeviceTests.android | 599 | 1193 |  |
+| Core.DeviceTests.maccatalyst | 592 | 956 |  |
+| Core.DeviceTests.windows| 440 | 810 |  |
+| Essentials.UnitTests | 989 | 283  |  |
+| Essentials.DeviceTests.ios | 280 | 120 |  |
+| Essentials.DeviceTests.android | 278 | 134 |  |
+| Essentials.DeviceTests.maccatalyst | 280 | 123 |  |
+| Essentials.DeviceTests.windows| 287 | 133 |  |
+| MauiBlazorWebView.DeviceTests | 1| 0 |  |
+| MauiBlazorWebView.DeviceTests.ios |  0| 3 |  |
+| MauiBlazorWebView.DeviceTests.android | 0| 3 |  |
+| MauiBlazorWebView.DeviceTests.maccatalyst | 0| 3 |  |
+| MauiBlazorWebView.DeviceTests.windows| 0| 3 |  |
+| Graphics.UnitTests | 84 | 316 |   |
+| Graphics.DeviceTests| 3| 0 |  |
+| Graphics.DeviceTests.ios | 0 | 8 |  |
+| Graphics.DeviceTests.android | 0| 8 |  |
+| Graphics.DeviceTests.maccatalyst | 0| 8 |  |
+| Graphics.DeviceTests.windows| 0| 8 |  |
+| Resizetizer.UnitTests | 0 | 543 |  |
+| Integration.UnitTests | 0 | 36 |  |
+| **Total** | **13572** | **16661** |  |
+
 
 
 # Running Tests
