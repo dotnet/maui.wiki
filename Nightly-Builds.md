@@ -3,6 +3,9 @@ Starting with .NET 8, it is possible to test out nightly builds, builds from Pul
 [Nightly NuGet Package Feed](https://dev.azure.com/dnceng/public/_artifacts/feed/dotnet8) 
 `https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet8/nuget/v3/index.json`
 
+>[!NOTE]
+> The versions on the nightly feed are ordered by version number, not date. Make sure that you check the "Include prereleases" checkbox in your NuGet explorer and select the version that mentions "nightly" in the version.
+
 New .NET MAUI projects contain the following package references:
  - `<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />`
  - `<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />`
