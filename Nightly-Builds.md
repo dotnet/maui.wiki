@@ -1,7 +1,7 @@
 Starting with .NET 8, it is possible to test out nightly builds, builds from Pull Requests, or any other set of .NET MAUI NuGet packages.
 
 [Nightly NuGet Package Feed](https://dev.azure.com/xamarin/public/_artifacts/feed/maui-nightly) 
-`https://pkgs.dev.azure.com/xamarin/public/_packaging/maui-nightly/nuget/v3/index.json"`
+`"https://pkgs.dev.azure.com/xamarin/public/_packaging/maui-nightly/nuget/v3/index.json"`
 
 > **Note:** the versions on the nightly feed are ordered by version number, not date. Make sure that you check the "Include prereleases" checkbox in your NuGet explorer and select the version that mentions "nightly" in the version.
 
