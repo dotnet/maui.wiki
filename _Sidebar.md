@@ -19,7 +19,7 @@ Quick Docs
 
 Migration
 ========
-- [Migrating from Xamarin.Forms to .NET MAUI](https://learn.microsoft.com/dotnet/maui/migration/)
+- [Migrating from Xamarin.Forms to .NET MAUI](Migrating-from-Xamarin.Forms-to-.NET-MAUI)
 - [Upgrade .NET 7 to .NET 8](https://github.com/dotnet/maui/wiki/Upgrading-.NET-MAUI-from-.NET-7-to-.NET-8)
 
 Publishing
