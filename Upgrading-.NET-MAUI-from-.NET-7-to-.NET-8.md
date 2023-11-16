@@ -1,8 +1,9 @@
 To upgrade from .NET 7 to 8:
 
+- First, read the [release notes)(https://github.com/dotnet/maui/releases/tag/8.0.3) and [What's New in .NET 8]()
 - Install .NET 8 and the .NET MAUI workload with [Visual Studio 17.8+](https://visualstudio.microsoft.com/vs/preview/), or with the [standalone installer](https://dotnet.microsoft.com/download/dotnet/8.0) and `dotnet workload install maui` command.
-- Change your target framework references from `net7.0-*` to `net8.0-*`
-
+- Change your target framework (TFM) references from `net7.0-*` to `net8.0-*`. If you are using a TFM like `net7.0-ios13.6`, be sure to match the shipping version of that platform or just remove the platform version (i.e. `13.6`). 
+- delete your `bin` and `obj` folders
 
 We recommend also adding explicit package references to .NET MAUI NuGet packages:
 
@@ -20,7 +21,7 @@ The `$(MauiVersion)` variable is referenced from the version of .NET MAUI you ha
   <PropertyGroup>
     <TargetFrameworks>net8.0-android;net8.0-ios</TargetFrameworks>
     <UseMaui>True</UseMaui>
-    <MauiVersion>8.0.0-preview.6.23329.7</MauiVersion>
+    <MauiVersion>8.0.3</MauiVersion>
 ...
 ```
 
