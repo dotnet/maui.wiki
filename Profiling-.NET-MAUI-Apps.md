@@ -1,4 +1,35 @@
-## Other Platforms
+## Feature XYZ was faster in Xamarin.Forms
+
+First, verify you are comparing `Release` builds of *both* the Xamarin.Forms and
+.NET MAUI applications. The default settings in `Debug` builds will results in
+drastically different performance characteristics.
+
+* .NET MAUI, `Debug`: has `UseInterpreter=true` by default. This enables C# hot
+  reload, which is a very useful feature in `Debug` mode.
+
+* Xamarin.Forms, `Debug`: does *not* have `UseInterpreter=true` by default.
+
+When comparing `Debug` builds, you are comparing a JIT-compiled Xamarin.Forms
+application versus an *interpreted* .NET MAUI application. If you are not using
+C# hot reload, and it is impacting the development experience of your app, you
+could consider disabling the interpeter in `Debug` mode:
+
+```xml
+<PropertyGroup>
+  <UseInterpreter>false</UseInterpreter>
+</PropertyGroup>
+```
+
+This could be useful when debugging math-intensive code, for example.
+
+If you are still experiencing poor performance with a .NET MAUI application in
+`Release` mode:
+
+* Record a `.nettrace` or `.speedscope` file using the instructions below.
+
+* File an issue: sharing either the trace or a sample application.
+
+## Profiling on Mono Platforms
 
 For details about using `dotnet trace` on specific platforms, see:
 
