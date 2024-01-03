@@ -1,3 +1,5 @@
+[.NET MAUI Version Pinning & Nightly Build Integration (youtube.com)](https://www.youtube.com/watch?v=3EoAGNsYSDk)
+
 Starting with .NET 8, it is possible to test out nightly builds, builds from Pull Requests, or any other set of .NET MAUI NuGet packages.
 
 [Nightly NuGet Package Feed](https://dev.azure.com/xamarin/public/_artifacts/feed/maui-nightly) 
