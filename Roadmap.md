@@ -5,11 +5,10 @@
 
 ## **.NET 9 (November 2023 - November 2024)**
 
-Planning for .NET 9 is underway. The foundational theme will be product quality across layout, control features, and reliability of tooling experiences such as setup, build, deploy, hot reload, debug, and diagnostics. 
+The .NET MAUI theme for the .NET 9 release is improved product quality across layout, control features, and reliability of tooling experiences such as setup, build, deploy, hot reload, debug, and diagnostics. 
 
-Among proposed work under consideration:
+In addition to resolving high-impact bugs, these work items are under consideration:
 
 - [Swift Interop](https://github.com/dotnet/designs/blob/main/proposed/swift-interop.md)
-- [Deep linking for .NET MAUI and Blazor hybrid](https://github.com/dotnet/maui/issues/3788)
 - [Custom cursors](https://github.com/dotnet/maui/issues/4552)
 - Move remainder of controls into Maui.Core layer for performance and stability
