@@ -182,6 +182,7 @@ public partial class AutoMergedResourceDictionaries : ContentPage
 ## Controls UI tests
 
 First, add your sample page in Controls.Sample.UITests. Then, include a test in Controls.AppiumTests. The tests on this project are written using XUnit and Appium. Add your class and use `_IssuesUITest` as your base class.
+
 ```
 [Issue(IssueTracker.Github, 14257, "VerticalStackLayout inside Scrollview: Button at the bottom not clickable on IOS", PlatformAffected.iOS)]
 public class Issue14257 : TestContentPage
@@ -242,4 +243,6 @@ public class Issue14257 : _IssuesUITest
 		Assert.IsTrue(App.WaitForTextToBePresentInElement("Result", "Success"));
 	}
 }
-``` 
+```
+
+To run the tests on iOS or Catalyst, you'll need a Mac. To run the tests on Windows, you'll need a Windows machine. Android tests can be run from either platform. You can review the prerequisites and how to run the tests [here](https://github.com/dotnet/maui/wiki/UITests). 
