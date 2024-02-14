@@ -9,6 +9,7 @@ Here are the steps for either scenario:
 
 Any `dotnet build` command can have the `-bl` flag appended to the command to capture the output to a `.binlog` file which by default is called `msbuild.binlog` and is created in your current working directory where you issued the build command from.  More binary log into and command options can be found in the [MSBuild Binary Log Docs](https://github.com/dotnet/msbuild/blob/main/documentation/wiki/Binary-Log.md).
 
+eg: `dotnet build MauiApp1.csproj -bl`
 
 # Binary Logs from Visual Studio
 
