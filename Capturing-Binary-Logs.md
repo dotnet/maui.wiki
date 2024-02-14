@@ -24,6 +24,7 @@ eg: `dotnet build MauiApp1.csproj -bl`
 ![image](https://github.com/dotnet/maui/assets/271950/9fd6ea2e-3fd6-4cd3-9f32-7d3570876ac0)
 
 4. Run the step(s) / build command(s) to reproduce your issue - you should see a number of entries start to appear in the Build Logging pane.
+![image](https://github.com/dotnet/maui/assets/271950/5f5ff8d3-07b7-4a62-a40a-3267e1463c0e)
 
 5. Select all of the entries, and right click and select `Save Logs...` which will prompt you to select a folder to save them to.
 
