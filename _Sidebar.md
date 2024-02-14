@@ -16,6 +16,7 @@ Quick Docs
 ========
 - [Profiling .NET MAUI Apps](https://github.com/dotnet/maui/wiki/Profiling-.NET-MAUI-Apps)
 - [Diagnosing Memory Leaks](https://github.com/dotnet/maui/wiki/Memory-Leaks)
+- [Capturing Binary Logs](https://github.com/dotnet/maui/wiki/Capturing-Binary-Logs)
 
 Migration
 ========
