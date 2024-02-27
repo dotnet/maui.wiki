@@ -32,4 +32,4 @@ Publishing
 
 Blogs
 ========
-- [.NET MAUI 7 GA](https://devblogs.microsoft.com/dotnet/dotnet-maui-dotnet-7/)
+- [Announcing .NET MAUI in .NET 8](https://devblogs.microsoft.com/dotnet/announcing-dotnet-maui-in-dotnet-8/)
