@@ -1,7 +1,19 @@
 
 ## **.NET MAUI 7 and 8 Servicing updates**
 
-.NET MAUI will be serviced on the [.NET monthly cadence](https://docs.microsoft.com/en-us/dotnet/core/releases-and-support). You can check out the issues we're working on for service releases in the [.NET MAUI SDK Ongoing](https://github.com/orgs/dotnet/projects/194/views/2) project.
+.NET MAUI is serviced on the [.NET monthly cadence](https://docs.microsoft.com/en-us/dotnet/core/releases-and-support). The focus areas for these releases is:
+
+- Issues impacting Xamarin.Forms upgrades to .NET MAUI
+- `CollectionView`
+- Layout
+
+Issues are prioritized by usage across feature areas and platforms, by severity, and by opportunity.
+
+For more information:
+- [.NET MAUI SDK Ongoing](https://github.com/orgs/dotnet/projects/194/views/2) project
+- [Service releases - early access and general availability](https://github.com/dotnet/maui/issues/20159)
+- [.NET Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) - .NET 7 support ends May 14, 2024
+- [.NET MAUI Support Policy](https://dotnet.microsoft.com/platform/support/policy/maui)
 
 ## **.NET 9 (November 2023 - November 2024)**
 
