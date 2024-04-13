@@ -46,11 +46,12 @@ Ensure that you have the Android API 30 SDK installed, with the emulator image f
 ![image](https://github.com/dotnet/maui/assets/245892/155cfc0e-1cde-4773-a08c-680468b42ed5)
 
 ## Running device tests from the IDE by launching the {Project}.DeviceTests app
-- Build the project and open VS
-> ```
-> dotnet cake --target=vs --workloads=global
-> ```
-- Deploy project to iOS or Android device or simulator.
+
+Unfortunately, there is no IDE integration with the Device Tests. These tests run on the actual device via a test runner that's packaged with the app. The only way to run these tests is from the device itself. Each of the Device Test projects are full .NET MAUI apps that you can deploy to the platform you are testing.
+
+- Follow the instructions on the [Development.md](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md) doc to get the .NET MAUI sln up and running.
+- Deploy The project Device Test project to the platform you are testing.
+- At this point you will be able to navigate to the test you want to run or run your full set of tests.
 
 ## Running device tests from the command line (you can replace ./build.ps1 by `dotnet cake`)
 ```
