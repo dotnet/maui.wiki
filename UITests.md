@@ -65,7 +65,6 @@ Catalyst
 
 ## Running from the IDE
 
-- First, start the Appium Server: `appium server --base-path /wd/hub`
 - Deploy the app `Control.Sample.UITests` to your simulator, device or on your desktop.
 - Build the `Controls.AppiumTests.csproj` so the tests show up on the Test Explorer
 - Run the tests
