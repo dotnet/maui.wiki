@@ -1,5 +1,6 @@
-The tests on these projects are written using XUnit. They are deployed to a device and can be run either visually our with a headless testrunner. The Device tests projects are built for all platforms, so when you write a test it will appear for all different frameworks net7.0-android net7.0-ios net7.0-windows net7.0-maccatalyst . You can include or exclude a test from a particular platform by wrapping your test method on a compile directive e.g. #if !WINDOWS.
-On device tests what we want to test normally is if we changed something on the cross platform layer the native representation has the value we expect.
+Unfortunately, there is no IDE integration with the Device Tests. These tests run on the actual device via a test runner that's packaged with the app. The only way to run these tests is from the device itself. Each of the Device Test projects are full .NET MAUI apps that you can deploy to the platform you are testing.
+
+The tests on these projects are written using XUnit. They are deployed to a device and can be run visually or with a headless test runner.
 
 ### Writing a Device Test
 ```cs
@@ -46,8 +47,6 @@ Ensure that you have the Android API 30 SDK installed, with the emulator image f
 ![image](https://github.com/dotnet/maui/assets/245892/155cfc0e-1cde-4773-a08c-680468b42ed5)
 
 ## Running device tests from the IDE by launching the {Project}.DeviceTests app
-
-Unfortunately, there is no IDE integration with the Device Tests. These tests run on the actual device via a test runner that's packaged with the app. The only way to run these tests is from the device itself. Each of the Device Test projects are full .NET MAUI apps that you can deploy to the platform you are testing.
 
 - Follow the instructions on the [Development.md](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md) doc to get the .NET MAUI sln up and running.
 - Deploy The project Device Test project to the platform you are testing.
