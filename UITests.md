@@ -2,6 +2,9 @@
 
 To run the tests on iOS or Catalyst, you'll need a Mac. To run the tests on Windows, you'll need a Windows machine. Android tests can be run from either platform.
 
+### Writing Tests
+https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
+
 ### Windows 
 - make sure a `dotnet tool restore` on the repo home
 - Make sure DeveloperMode is turned on
