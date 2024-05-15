@@ -6,7 +6,7 @@
 
 # Issue tracking
 
-The `area/blazor 🕸️` label is used to track Blazor items: https://github.com/dotnet/maui/issues?q=is%3Aissue+is%3Aopen+label%3A%22area%2Fblazor+%F0%9F%95%B8%EF%B8%8F%22
+The `area-blazor` label is used to track Blazor items: https://github.com/dotnet/maui/issues?q=is%3Aissue+is%3Aopen+label%3Aarea-blazor
 
 This private project is used for triaging/prioritization: https://github.com/orgs/dotnet/projects/81/views/1
 
