@@ -17,3 +17,4 @@
 
 - ✅ tested
 - ⚠️ untested, may work
+- SR - Service Release
