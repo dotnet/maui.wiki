@@ -27,8 +27,15 @@ Additions:
 - [Multi-target versions of .NET for iOS bindings](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview3/dotnetmaui.md#net-for-ios)
 - [Android Asset Packs](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview3/dotnetmaui.md#asset-packs)
 
-In addition to resolving high-impact bugs, these work items are under consideration:
+Work items under consideration:
 
 - [Swift Interop](https://github.com/dotnet/designs/blob/main/proposed/swift-interop.md)
 - [Custom cursors](https://github.com/dotnet/maui/issues/4552)
 - Move remainder of controls into Maui.Core layer for performance and stability
+- Shell improvements
+  * https://github.com/dotnet/maui/issues/21816
+  * https://github.com/dotnet/maui/issues/20588
+  * https://github.com/dotnet/maui/issues/6389
+  * https://github.com/dotnet/maui/issues/5666
+  * https://github.com/dotnet/maui/issues/5063
+- [more](https://github.com/dotnet/maui/milestone/44)
