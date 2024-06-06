@@ -19,6 +19,14 @@ For more information:
 
 The .NET MAUI theme for the .NET 9 release is improved product quality across layout, control features, and reliability of tooling experiences such as setup, build, deploy, hot reload, debug, and diagnostics. 
 
+Additions:
+
+- [New Input Keyboards](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview4/dotnetmaui.md#new-input-keyboards)
+- [Android 15 Beta 1 Support](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview4/dotnetmaui.md#android-15-beta-1-support)
+- [Native AOT for iOS & Mac Catalyst](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview4/dotnetmaui.md#native-aot-for-ios--mac-catalyst)
+- [Multi-target versions of .NET for iOS bindings](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview3/dotnetmaui.md#net-for-ios)
+- [Android Asset Packs](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview3/dotnetmaui.md#asset-packs)
+
 In addition to resolving high-impact bugs, these work items are under consideration:
 
 - [Swift Interop](https://github.com/dotnet/designs/blob/main/proposed/swift-interop.md)
