@@ -12,7 +12,7 @@ Issues are prioritized by usage across feature areas and platforms, by severity,
 For more information:
 - [.NET MAUI SDK Ongoing](https://github.com/orgs/dotnet/projects/194/views/2) project
 - [Service releases - early access and general availability](https://github.com/dotnet/maui/issues/20159)
-- [.NET Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) - .NET 7 support ends May 14, 2024
+- [.NET Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
 - [.NET MAUI Support Policy](https://dotnet.microsoft.com/platform/support/policy/maui)
 
 ## **.NET 9 (November 2023 - November 2024)**
