@@ -1,5 +1,5 @@
 
-## **.NET MAUI 7 and 8 Servicing updates**
+## **.NET MAUI 8 Servicing updates**
 
 .NET MAUI is serviced on the [.NET monthly cadence](https://docs.microsoft.com/en-us/dotnet/core/releases-and-support). The focus areas for these releases is:
 
