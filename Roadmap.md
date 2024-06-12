@@ -21,8 +21,11 @@ The .NET MAUI theme for the .NET 9 release is improved product quality across la
 
 Additions:
 
-- [Android 15 Beta 1 Support](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview4/dotnetmaui.md#android-15-beta-1-support)
+- [Android API 35 Beta 2 Support](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview5/dotnetmaui.md#android-api-35-beta-2)
 - [Android Asset Packs](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview3/dotnetmaui.md#asset-packs)
+- [Android - LLVM Marshalled Methods](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview5/dotnetmaui.md#llvm-marshalled-methods)
+- [Android - Trimming Enhancements](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview5/dotnetmaui.md#trimming-enhancements)
+- [Blazor Hybrid Templates](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview5/dotnetmaui.md#blazor-hybrid-updated-templates)
 - [HybridWebView](https://github.com/dotnet/maui/pull/22880)
 - [Multi-target versions of .NET for iOS bindings](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview3/dotnetmaui.md#net-for-ios)
 - [Native AOT for iOS & Mac Catalyst](https://github.com/dotnet/core/blob/main/release-notes/9.0/preview/preview4/dotnetmaui.md#native-aot-for-ios--mac-catalyst)
