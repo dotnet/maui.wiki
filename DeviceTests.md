@@ -1,3 +1,20 @@
+These are tests that will run on an actual device
+
+ ```
+├── Controls 
+│   ├── test
+│   │   ├── Controls.DeviceTests
+├── Core 
+│   ├── test
+│   │   ├── Core.DeviceTests
+├── Essentials 
+│   ├── test
+│   │   ├── Essentials.DeviceTests
+├── BlazorWebView 
+│   ├── test
+│   │   ├── MauiBlazorWebView.DeviceTests
+```
+
 Unfortunately, there is no IDE integration with the Device Tests. These tests run on the actual device via a test runner that's packaged with the app. The only way to run these tests is from the device itself. Each of the Device Test projects are full .NET MAUI apps that you can deploy to the platform you are testing.
 
 The tests on these projects are written using XUnit. They are deployed to a device and can be run visually or with a headless test runner.
