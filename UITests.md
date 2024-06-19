@@ -2,6 +2,28 @@
 
 To run the tests on iOS or Catalyst, you'll need a Mac. To run the tests on Windows, you'll need a Windows machine. Android tests can be run from either platform.
 
+### Structure
+```
+├──  Controls
+│    ├── tests
+│    ├── ├── Controls.TestCases.App
+│    │   ├── Controls.TestCases.Shared.Tests
+```
+
+- *Controls.TestCases.App*: .NET MAUI Sample used for the automated UI tests
+- *Controls.TestCases.Shared.Tests*: .NET MAUI library used to define the UI tests
+
+Each platform has a specific UI tests library project where it is possible to add specific tests per platform.
+
+```
+├──  Controls
+│    ├── tests
+│    │   ├── Controls.TestCases.Android.Tests
+│    │   ├── Controls.TestCases.iOS.Tests
+│    │   ├── Controls.TestCases.Mac.Tests
+│    │   ├── Controls.TestCases.WinUI.Tests
+```
+
 ### Writing Tests
 https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 
