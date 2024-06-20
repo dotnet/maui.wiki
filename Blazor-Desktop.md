@@ -2,13 +2,10 @@
 
 1. Install required .NET MAUI dependencies described in the [.NET MAUI Development Guide](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md).
 1. Follow the other instructions on that guide for how to build, open the solution, etc.
-1. On VS Windows use the `Microsoft.Maui-net6.sln` solution, and on VS Mac use the `Microsoft.Maui-mac.slnf` solution filter
 
 # Issue tracking
 
-The `area-blazor` label is used to track Blazor items: https://github.com/dotnet/maui/issues?q=is%3Aissue+is%3Aopen+label%3Aarea-blazor
-
-This private project is used for triaging/prioritization: https://github.com/orgs/dotnet/projects/81/views/1
+The `area-blazor` label is used to track Blazor Hybrid items: https://github.com/dotnet/maui/issues?q=is%3Aissue+is%3Aopen+label%3Aarea-blazor
 
 # Sources, samples, and tests
 
@@ -17,8 +14,8 @@ The Blazor-related projects in the repo are mostly located in the [src/BlazorWeb
 |  WinForms | WPF  | .NET MAUI  |
 |---|---|---|
 | [source](https://github.com/dotnet/maui/tree/main/src/BlazorWebView/src/WindowsForms) | [source](https://github.com/dotnet/maui/tree/main/src/BlazorWebView/src/Wpf) | [source](https://github.com/dotnet/maui/tree/main/src/BlazorWebView/src/Maui) |
-| - | - | [templates](https://github.com/dotnet/maui/tree/main/src/Templates/src/templates/maui-blazor) |
-| [sample](https://github.com/dotnet/maui/tree/main/src/BlazorWebView/samples/BlazorWinFormsApp) | [sample](https://github.com/dotnet/maui/tree/main/src/BlazorWebView/samples/BlazorWpfApp) | [sample code](https://github.com/dotnet/maui/tree/main/src/Controls/samples/Controls.Sample), and [sample app](https://github.com/dotnet/maui/tree/main/src/Controls/samples/Controls.Sample.SingleProject) |
+| - | - | [templates](https://github.com/dotnet/maui/tree/main/src/Templates/src/templates/maui-blazor) [net9 solution template](https://github.com/dotnet/maui/tree/net9.0/src/Templates/src/templates/maui-blazor-solution) |
+| [sample](https://github.com/dotnet/maui/tree/main/src/BlazorWebView/samples/BlazorWinFormsApp) | [sample](https://github.com/dotnet/maui/tree/main/src/BlazorWebView/samples/BlazorWpfApp) | [sample](https://github.com/dotnet/maui/tree/main/src/Controls/samples/Controls.Sample) |
 | - | - | [tests](https://github.com/dotnet/maui/tree/main/src/BlazorWebView/tests/MauiDeviceTests) |
 
 ## BlazorWebView
