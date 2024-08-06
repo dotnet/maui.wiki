@@ -60,14 +60,14 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 
 ![image](https://github.com/dotnet/maui/assets/245892/155cfc0e-1cde-4773-a08c-680468b42ed5)
 
-## Running from the IDE
+## Running from Visual Studio
 
 - Deploy the app `Control.Sample.UITests` to your simulator, device or on your desktop.
 - Build the `Controls.AppiumTests.csproj` so the tests show up on the Test Explorer
 - Run the tests
 
 ## Running from Visual Studio Code (requires C# Dev Kit with .NET MAUI Extension installed)
-
+- If you don't have your development environment already setup, please consult the [development guide](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md).
 - You'll want to deploy the app first. Go to the Run and Debug window and select the correct project:
  
 <img width="418" alt="C# Controls TestCases HostApp" src="https://github.com/user-attachments/assets/9917068f-2908-498c-92c5-8a74726f2973">
