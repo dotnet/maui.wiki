@@ -60,6 +60,32 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 
 ![image](https://github.com/dotnet/maui/assets/245892/155cfc0e-1cde-4773-a08c-680468b42ed5)
 
+## Running from the IDE
+
+- Deploy the app `Control.Sample.UITests` to your simulator, device or on your desktop.
+- Build the `Controls.AppiumTests.csproj` so the tests show up on the Test Explorer
+- Run the tests
+
+## Running from Visual Studio Code (requires C# Dev Kit with .NET MAUI Extension installed)
+
+- You'll want to deploy the app first. Go to the Run and Debug window and select the correct project:
+ 
+<img width="418" alt="C# Controls TestCases HostApp" src="https://github.com/user-attachments/assets/9917068f-2908-498c-92c5-8a74726f2973">
+
+However, this will just load the test in the app. To have Appium drive the test, you’ll need to run them in the Testing pane in VS Code. Before that, make sure to build the project where your test is located:
+
+1. Ensure that you are in Explorer.
+2. Expand the Solution Explorer 
+3. Find the project that your test is located in.
+4. Right click and select build.
+
+<img width="585" alt="Pasted Graphic 2" src="https://github.com/user-attachments/assets/4f3883d9-708d-4362-a094-8d3db9d84d47">
+
+Now if you click on the Testing icon, you will see the test that you were working on. Click the play icon to launch your test:
+
+<img width="526" alt="• GestureRecognizerUlTests(Android)" src="https://github.com/user-attachments/assets/dcf93c53-4af7-469b-9959-a93524706fe8">
+
+
 ## Running from the command line (you can replace ./build.ps1 by `dotnet cake`)
 ```
 ./build.ps1 --target=dotnet-buildtasks --configuration="Release" --workloads=global
@@ -89,30 +115,6 @@ Catalyst
 ./build.ps1 -Script eng/devices/catalyst.cake --target=uitest --apiversion="10.13" --configuration="Release" --device=mac
 ```
 
-## Running from the IDE
-
-- Deploy the app `Control.Sample.UITests` to your simulator, device or on your desktop.
-- Build the `Controls.AppiumTests.csproj` so the tests show up on the Test Explorer
-- Run the tests
-
-## Running from Visual Studio Code (requires C# Dev Kit with .NET MAUI Extension installed)
-
-- You'll want to deploy the app first. Go to the Run and Debug window and select the correct project:
- 
-<img width="418" alt="C# Controls TestCases HostApp" src="https://github.com/user-attachments/assets/9917068f-2908-498c-92c5-8a74726f2973">
-
-However, this will just load the test in the app. To have Appium drive the test, you’ll need to run them in the Testing pane in VS Code. Before that, make sure to build the project where your test is located:
-
-1. Ensure that you are in Explorer.
-2. Expand the Solution Explorer 
-3. Find the project that your test is located in.
-4. Right click and select build.
-
-<img width="585" alt="Pasted Graphic 2" src="https://github.com/user-attachments/assets/4f3883d9-708d-4362-a094-8d3db9d84d47">
-
-Now if you click on the Testing icon, you will see the test that you were working on. Click the play icon to launch your test:
-
-<img width="526" alt="• GestureRecognizerUlTests(Android)" src="https://github.com/user-attachments/assets/dcf93c53-4af7-469b-9959-a93524706fe8">
 
 
 
