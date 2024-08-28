@@ -52,7 +52,7 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 
 ### Android prerequisites
 
-- You will need to setup your `ANDROID_HOME` environment variable so that Appium is able to find it. 
+- You will need to setup the `ANDROID_HOME` and `JAVA_HOME` environment variables so that Appium and `android.cake` can find them.
   - https://developer.android.com/tools/variables
   - [Development guide](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md) has instructions for setting these variables on a MAC.
 
