@@ -4,13 +4,13 @@
 
 * [Windows Install](https://docs.microsoft.com/dotnet/maui/get-started/installation)
 * [macOS Install](https://github.com/dotnet/maui/wiki/macOS-Install)
-* [Build your first app](https://docs.microsoft.com/dotnet/maui/get-started/first-app?pivots=windows)
+* [Build your first app](https://docs.microsoft.com/dotnet/maui/get-started/first-app)
 * [Documentation](https://docs.microsoft.com/dotnet/maui/)
 * [Sample Projects](https://github.com/dotnet/maui-samples)
 * [Nightly Builds](https://github.com/dotnet/maui/wiki/Nightly-Builds)
 
 > **Upgrading from Xamarin** <br/>
-> We have [upgrade documentation guides](https://learn.microsoft.com/dotnet/maui/migration/?view=net-maui-7.0) to help you through the process, including the .NET Upgrade Assistant.
+> We have [upgrade documentation guides](https://learn.microsoft.com/dotnet/maui/migration/) to help you through the process, including the .NET Upgrade Assistant.
 
 ## Issues, Enhancements
 
@@ -27,4 +27,4 @@ Do you have questions? Do not worry, we have prepared a complete [FAQ](https://g
 
 ## Feedback
 
-We'd love to hear from you about .NET MAUI, as well as where you'd like to see the platform improve! Please send feedback to [David Ortinau](mailto:david.ortinau@microsoft.com), Principal Program Manager for Xamarin Mobile SDKs.
+We'd love to hear from you about .NET MAUI, as well as where you'd like to see the platform improve! Please send feedback to [.NET MAUI PM](mailto:mauipm@microsoft.com)s.
