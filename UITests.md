@@ -30,7 +30,7 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 ### Windows 
 - make sure a `dotnet tool restore` on the repo home
 - Make sure DeveloperMode is turned on
-- Install LTS version of nodejs https://nodejs.org/en
+- Install LTS version of nodejs https://nodejs.org
 - Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
 - Validate you have on your path %USERPROFILE%\AppData\Roaming\npm
     - Note: you may need to restart your machine for this to take effect
@@ -41,7 +41,7 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 - make sure to run `dotnet tool restore` on the repo home
 
 #### Option 1
-- Install LTS version of nodejs https://nodejs.org/en
+- Install LTS version of nodejs https://nodejs.org
 - To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 - `sudo dotnet pwsh /path/to/scripts/appium-install.ps1`
 
