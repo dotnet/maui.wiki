@@ -41,7 +41,7 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 - make sure to run `dotnet tool restore` on the repo home
 
 #### Option 1
-- Install nodejs https://nodejs.org/dist/v18.16.0/node-v18.16.0.pkg
+- Install LTS version of nodejs https://nodejs.org/en
 - To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 - `sudo dotnet pwsh /path/to/scripts/appium-install.ps1`
 
