@@ -116,6 +116,15 @@ Catalyst
 ./build.ps1 -Script eng/devices/catalyst.cake --target=uitest --apiversion="10.13" --configuration="Release" --device=mac
 ```
 
+### Additional Parameters
+
+#### Filter by specific tests
+
+[You can pass any of the filters that are compatible with `dotnet test`](https://learn.microsoft.com/dotnet/core/testing/selective-unit-tests?pivots=mstest)
+```
+dotnet cake eng/devices/android.cake --target=uitest --test-filter="TestCategory=Border"
+```
+
 ## Troubleshooting
 
 ### The local appium server has not been started
