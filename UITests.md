@@ -94,20 +94,20 @@ Now if you click on the Testing icon, you will see the test that you were workin
 
 Android
 ```
-./build.ps1 --target=dotnet-samples --configuration="Release" --workloads=global --android --usenuget=false
-./build.ps1 -Script eng/devices/android.cake --target=uitest --configuration="Release"
-```
-
-Windows
-```
-./build.ps1 --target=dotnet-samples --configuration="Release" --windows --verbosity=diagnostic --workloads=global --usenuget=false
-./build.ps1 -Script eng/devices/windows.cake --target=uitest --device="windows10" --apiversion="10.0.20348" --configuration="Release"
+./build.ps1 --target=uitest-build --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/android.cake --target=uitest --workloads=global
 ```
 
 iOS
 ```
-./build.ps1 --target=dotnet-samples --configuration="Release" --workloads=global --ios --usenuget=false
-./build.ps1 -Script eng/devices/ios.cake --target=uitest --device=ios-simulator-64 --apiversion="16.2" --configuration="Release"
+./build.ps1 --target=uitest-build --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/ios.cake --target=uitest --workloads=global
+```
+
+Windows
+```
+./build.ps1 --target=uitest-build --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/windows.cake --target=uitest --workloads=global
 ```
 
 Catalyst
@@ -116,22 +116,6 @@ Catalyst
 ./build.ps1 -Script eng/devices/catalyst.cake --target=uitest --apiversion="10.13" --configuration="Release" --device=mac
 ```
 
-
-
-
-
-## Running Xamarin.UITests on Compatibility Gallery
-
-Android
-```
-./build.ps1 --target=dotnet-legacy-controlgallery --configuration="Release" --android --verbosity=diagnostic --workloads=global
-./build.ps1 -Script eng/devices/android.cake --target=cg-uitest --project="/Users/ruimarinho/dotnet/maui/src/Compatibility/ControlGallery/test/Android.UITests/Compatibility.ControlGallery.Android.UITests.csproj" --appproject="/Users/ruimarinho/dotnet/maui/src/Compatibility/ControlGallery/src/Android/Compatibility.ControlGallery.Android.csproj" --configuration="Release"
-```
-
-iOS
-```
-dotnet cake eng/devices/ios.cake --target=cg-uitest --project="./maui/src/Compatibility/ControlGallery/test/iOS.UITests/Compatibility.ControlGallery.iOS.UITests.csproj" --appproject="./maui/src/Compatibility/ControlGallery/src/iOS/Compatibility.ControlGallery.iOS.csproj" --where="cat=FailsOnMauiiOS" --workloads=global
-```
 ## Troubleshooting
 
 ### The local appium server has not been started
