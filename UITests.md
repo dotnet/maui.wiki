@@ -94,25 +94,25 @@ Now if you click on the Testing icon, you will see the test that you were workin
 
 Android
 ```
-./build.ps1 --target=uitest-build --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/android.cake --target=uitest-build --configuration="Release" --workloads=global
 ./build.ps1 -Script eng/devices/android.cake --target=uitest --workloads=global
 ```
 
 iOS
 ```
-./build.ps1 --target=uitest-build --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/ios.cake --target=uitest-build --configuration="Release" --workloads=global
 ./build.ps1 -Script eng/devices/ios.cake --target=uitest --workloads=global
 ```
 
 Windows
 ```
-./build.ps1 --target=uitest-build --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/windows.cake --target=uitest-build --configuration="Release" --workloads=global
 ./build.ps1 -Script eng/devices/windows.cake --target=uitest --workloads=global
 ```
 
 Catalyst
 ```
-./build.ps1 --target=dotnet-samples --configuration="Release" --catalyst --verbosity=diagnostic --workloads=global --usenuget=false
+./build.ps1 -Script eng/devices/catalyst.cake --target=dotnet-samples --configuration="Release" --catalyst --verbosity=diagnostic --workloads=global --usenuget=false
 ./build.ps1 -Script eng/devices/catalyst.cake --target=uitest --apiversion="10.13" --configuration="Release" --device=mac
 ```
 
