@@ -31,7 +31,7 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 
 ### Windows 
 - make sure a `dotnet tool restore` on the repo home
-- Make sure DeveloperMode is turned on
+- Make sure Developer Mode is turned on in Windows Settings
 - Install LTS version of nodejs https://nodejs.org
 - Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
 - Validate you have on your path %USERPROFILE%\AppData\Roaming\npm
