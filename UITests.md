@@ -24,8 +24,10 @@ Each platform has a specific UI tests library project where it is possible to ad
 │    │   ├── Controls.TestCases.WinUI.Tests
 ```
 
-### Writing Tests
+## Writing Tests
 https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
+
+## Running Tests
 
 ### Windows 
 - make sure a `dotnet tool restore` on the repo home
