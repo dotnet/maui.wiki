@@ -97,19 +97,19 @@ Now if you click on the Testing icon, you will see the test that you were workin
 Android
 ```
 ./build.ps1 -Script eng/devices/android.cake --target=uitest-build --configuration="Release" --workloads=global
-./build.ps1 -Script eng/devices/android.cake --target=uitest --workloads=global
+./build.ps1 -Script eng/devices/android.cake --target=uitest --configuration="Release" --workloads=global
 ```
 
 iOS
 ```
 ./build.ps1 -Script eng/devices/ios.cake --target=uitest-build --configuration="Release" --workloads=global
-./build.ps1 -Script eng/devices/ios.cake --target=uitest --workloads=global
+./build.ps1 -Script eng/devices/ios.cake --target=uitest --configuration="Release" --workloads=global
 ```
 
 Windows
 ```
 ./build.ps1 -Script eng/devices/windows.cake --target=uitest-build --configuration="Release" --workloads=global
-./build.ps1 -Script eng/devices/windows.cake --target=uitest --workloads=global
+./build.ps1 -Script eng/devices/windows.cake --target=uitest --configuration="Release" --workloads=global
 ```
 
 Catalyst
