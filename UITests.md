@@ -29,7 +29,7 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 
 ## Running Tests
 
-### Windows 
+### Windows prerequisites
 - make sure a `dotnet tool restore` on the repo home
 - Make sure Developer Mode is turned on in Windows Settings
 - Install LTS version of nodejs https://nodejs.org
@@ -39,7 +39,7 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 - dotnet pwsh .\eng\scripts\appium-install.ps1
     - Ignore "apkanalyzer.bat could NOT be found" error from appium-doctor
 
-### For Mac
+### Mac prerequisites
 
 - make sure to run `dotnet tool restore` on the repo home
 
@@ -63,15 +63,36 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 
 ![image](https://github.com/dotnet/maui/assets/245892/155cfc0e-1cde-4773-a08c-680468b42ed5)
 
-## Running from Visual Studio
+## Running from an IDE
 
-- Deploy the app `Control.Sample.UITests` to your simulator, device or on your desktop.
+### Launch the host app
+
+Build and run the host app. For Android & iOS, the proper emulator/simulator image is launched.
+
+Android:
+```
+./build.ps1 -Script eng/devices/android.cake --target=uitest-build
+./build.ps1 -Script eng/devices/android.cake --target=uitest-prepare
+```
+
+iOS:
+```
+./build.ps1 -Script eng/devices/ios.cake --target=uitest-build
+./build.ps1 -Script eng/devices/ios.cake --target=uitest-prepare
+```
+
+Windows: Launch `Controls.TestCases.HostApp` from the IDE
+
+Catalyst: Launch `Controls.TestCases.HostApp` from the IDE
+
+### Running from Visual Studio
+
 - Build the `Controls.AppiumTests.csproj` so the tests show up on the Test Explorer
 - Run the tests
 
-## Running from Visual Studio Code (requires C# Dev Kit with .NET MAUI Extension installed)
+### Running from Visual Studio Code (requires C# Dev Kit with .NET MAUI Extension installed)
 - If you don't have your development environment already setup, please consult the [development guide](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md).
-- You'll want to deploy the app first. Go to the Run and Debug window and select the correct project:
+- For Windows & Catalyst, you'll want to deploy the host app first. Go to the Run and Debug window and select the correct project:
  
 <img width="418" alt="C# Controls TestCases HostApp" src="https://github.com/user-attachments/assets/9917068f-2908-498c-92c5-8a74726f2973">
 
