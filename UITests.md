@@ -88,33 +88,29 @@ Now if you click on the Testing icon, you will see the test that you were workin
 
 <img width="526" alt="• GestureRecognizerUlTests(Android)" src="https://github.com/user-attachments/assets/dcf93c53-4af7-469b-9959-a93524706fe8">
 
-
 ## Running from the command line (you can replace ./build.ps1 by `dotnet cake`)
-```
-./build.ps1 --target=dotnet-buildtasks --configuration="Release" --workloads=global
-```
 
 Android
 ```
-./build.ps1 -Script eng/devices/android.cake --target=uitest-build --configuration="Release" --workloads=global
-./build.ps1 -Script eng/devices/android.cake --target=uitest --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/android.cake --target=uitest-build
+./build.ps1 -Script eng/devices/android.cake --target=uitest
 ```
 
 iOS
 ```
-./build.ps1 -Script eng/devices/ios.cake --target=uitest-build --configuration="Release" --workloads=global
-./build.ps1 -Script eng/devices/ios.cake --target=uitest --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/ios.cake --target=uitest-build
+./build.ps1 -Script eng/devices/ios.cake --target=uitest
 ```
 
 Windows
 ```
-./build.ps1 -Script eng/devices/windows.cake --target=uitest-build --configuration="Release" --workloads=global
-./build.ps1 -Script eng/devices/windows.cake --target=uitest --configuration="Release" --workloads=global
+./build.ps1 -Script eng/devices/windows.cake --target=uitest-build
+./build.ps1 -Script eng/devices/windows.cake --target=uitest
 ```
 
 Catalyst
 ```
-./build.ps1 -Script eng/devices/catalyst.cake --target=dotnet-samples --configuration="Release" --catalyst --verbosity=diagnostic --workloads=global --usenuget=false
+./build.ps1 -Script eng/devices/catalyst.cake --target=dotnet-samples --catalyst --verbosity=diagnostic --usenuget=false
 ./build.ps1 -Script eng/devices/catalyst.cake --target=uitest --apiversion="10.13" --configuration="Release" --device=mac
 ```
 
