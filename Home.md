@@ -3,7 +3,7 @@
 .NET MAUI ships with each .NET release on a monthly cadence. For instructions to setup your environment and review .NET MAUI progress, check the links below:
 
 * [Windows Install](https://docs.microsoft.com/dotnet/maui/get-started/installation)
-* [macOS Install](https://github.com/dotnet/maui/wiki/macOS-Install)
+* [macOS Install](https://learn.microsoft.com/dotnet/maui/get-started/installation?view=net-maui-8.0&tabs=visual-studio-code)
 * [Build your first app](https://docs.microsoft.com/dotnet/maui/get-started/first-app)
 * [Documentation](https://docs.microsoft.com/dotnet/maui/)
 * [Sample Projects](https://github.com/dotnet/maui-samples)
