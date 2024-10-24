@@ -1,3 +1,7 @@
+## .NET Performance Investigation
+
+https://youtu.be/hIYwz5dsZ6M
+
 ## Feature XYZ was faster in Xamarin.Forms
 
 First, verify you are comparing `Release` builds of *both* the Xamarin.Forms and
