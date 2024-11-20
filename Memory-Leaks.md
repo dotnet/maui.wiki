@@ -57,8 +57,10 @@ these files on non-Windows platforms.
 
 ### Running dotnet-dsrouter on the Host
 
+#### If you run `dotnet-dsrouter` without any args it will give you all the options
+
 ```bash
-dotnet-dsrouter client-server -ipcc ~/mylocalport -tcps 127.0.0.1:9000
+dotnet-dsrouter ios-sim
 ```
 
 ### Launching application
@@ -71,7 +73,7 @@ ls Microsoft.iOS.Sdk.net*
 # alias the most recent version
 alias mlaunch=/usr/local/share/dotnet/packs/Microsoft.iOS.Sdk.net9.0_18.0/18.0.9617/tools/bin/mlaunch
 # use `mlaunch --listsim=simulators.xml` to get a list of all the simulators on your system
-mlaunch --launchsim=YourApplication.app --device :v2:runtime=com.apple.CoreSimulator.SimRuntime.iOS-18-0,devicetype=com.apple.CoreSimulator.SimDeviceType.iPhone-XS --wait-for-exit --stdout=$(tty) --stderr=$(tty) --argument --connection-mode --argument none '--setenv:DOTNET_DiagnosticPorts=127.0.0.1:9000,nosuspend'
+mlaunch --launchsim=YourApplication.app --device :v2:runtime=com.apple.CoreSimulator.SimRuntime.iOS-18-0,devicetype=com.apple.CoreSimulator.SimDeviceType.iPhone-XS --wait-for-exit --stdout=$(tty) --stderr=$(tty) --argument --connection-mode --argument none '--setenv:DOTNET_DiagnosticPorts=127.0.0.1:9000,nosuspend,listen'
 ```
 
 ### Creating the Dump
