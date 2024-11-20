@@ -33,4 +33,4 @@ Publishing
 
 Blogs
 ========
-- [Announcing .NET MAUI in .NET 8](https://devblogs.microsoft.com/dotnet/announcing-dotnet-maui-in-dotnet-8/)
+- [Announcing .NET 9](https://devblogs.microsoft.com/dotnet/announcing-dotnet-9/)
