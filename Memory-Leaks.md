@@ -45,10 +45,54 @@ these files on non-Windows platforms.
 > paths can be significantly different in configurations where XAML compilation,
 > AOT compilation, and trimming are enabled.
 
-## Android/iOS
+## Android
 
 * [Android Documentation](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/tracing.md)
-* [iOS/Mac Documentation](https://github.com/xamarin/xamarin-macios/wiki/Profiling)
+
+## iOS
+
+### Install Tooling
+
+* [Install .NET Global Tools](https://github.com/dotnet/android/blob/main/Documentation/guides/tracing.md#install-net-global-tools)
+
+### Running dotnet-dsrouter on the Host
+
+```bash
+dotnet-dsrouter client-server -ipcc ~/mylocalport -tcps 127.0.0.1:9000
+```
+
+### Launching application
+
+You'll need to locate the most recent version of `mlaunch`
+
+```bash
+cd /usr/local/share/dotnet/packs/
+ls Microsoft.iOS.Sdk.net*
+# alias the most recent version
+alias mlaunch=/usr/local/share/dotnet/packs/Microsoft.iOS.Sdk.net9.0_18.0/18.0.9617/tools/bin/mlaunch
+# use `mlaunch --listsim=simulators.xml` to get a list of all the simulators on your system
+mlaunch --launchsim=YourApplication.app --device :v2:runtime=com.apple.CoreSimulator.SimRuntime.iOS-18-0,devicetype=com.apple.CoreSimulator.SimDeviceType.iPhone-XS --wait-for-exit --stdout=$(tty) --stderr=$(tty) --argument --connection-mode --argument none '--setenv:DOTNET_DiagnosticPorts=127.0.0.1:9000,nosuspend'
+```
+
+### Creating the Dump
+
+#### Locate the process id for the dsrouter
+
+```bash
+dotnet-gcdump ps
+```
+
+```
+84322  dotnet-dsrouter  /Users/<user>/.dotnet/tools/dotnet-dsrouter 
+```
+
+```bash
+dotnet-gcdump collect -p 84322
+```   
+
+### Helpful Links
+
+<!-- * [iOS/Mac Documentation](https://github.com/xamarin/xamarin-macios/wiki/Profiling) -->
 
 [gcdump]: https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-gcdump
 [perfview]: https://github.com/microsoft/perfview
