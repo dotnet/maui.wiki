@@ -11,7 +11,7 @@ For more information:
 - [.NET Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
 - [.NET MAUI Support Policy](https://dotnet.microsoft.com/platform/support/policy/maui)
 
-## **.NET 10 **
+## **.NET 10**
 
 Planning for the next major release is underway. Work items under consideration:
 
