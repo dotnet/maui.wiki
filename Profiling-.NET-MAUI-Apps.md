@@ -134,7 +134,7 @@ We have a few different useful links & documentation on this subject.
 
 ### Running dotnet-dsrouter on the Host
 
-#### If you run `dotnet-dsrouter` without any args it will give you all the options
+#### If you run `dotnet-dsrouter` without any `args` it will give you all available options.
 
 ```bash
 dotnet-dsrouter ios-sim
