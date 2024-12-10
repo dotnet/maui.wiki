@@ -38,7 +38,7 @@ If you are still experiencing poor performance with a .NET MAUI application in
 For details about using `dotnet trace` on specific platforms, see:
 
 * [Android Profiling Documentation](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/tracing.md)
-* [iOS/Mac Profiling Documentation](https://github.com/xamarin/xamarin-macios/wiki/Profiling)
+* [iOS/Mac Profiling Documentation](https://github.com/dotnet/maui/wiki/Profiling-.NET-MAUI-Apps#ios-mac-etc)
 
 ## Windows & PerfView
 
