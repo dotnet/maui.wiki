@@ -1,6 +1,6 @@
 ## Latest Releases
 
-_The versions listed are the combinations that we have tested, but they are not the only versions it will work on. Unless otherwise noted, it should still work with .NET SDK versions in the same major release and the next major release._
+_The versions listed are the combinations that we have tested, but they are not the only versions it will work on. Unless otherwise noted, it should still work with .NET SDK (and workload) versions in the same major release and the next major release._
 
 | .NET&nbsp;MAUI | .NET&nbsp;SDK | .NET&nbsp;for&nbsp;Android | Android&nbsp;Tools | .NET&nbsp;for&nbsp;iOS | .NET&nbsp;for&nbsp;Mac&nbsp;Catalyst | Apple&nbsp;Tools | Windows&nbsp;App&nbsp;SDK | Visual&nbsp;Studio&nbsp;2022 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
