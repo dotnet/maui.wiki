@@ -85,6 +85,11 @@ dotnet cake -script eng/devices/ios.cake --project="/Users/ruimarinho/dotnet/mau
 dotnet cake -script eng/devices/ios.cake --project="/Users/ruimarinho/dotnet/maui/src/BlazorWebView/tests/MauiDeviceTests/MauiBlazorWebView.DeviceTests.csproj" --device=ios-simulator-64 --workloads=global
 ```
 
+Android
+```
+dotnet cake -script eng/devices/android.cake --project="/Users/ruimarinho/dotnet/maui/src/Core/tests/DeviceTests/Core.DeviceTests.csproj" --device=android-emulator-64_34 --apiversion=34 --configuration=Release --workloads=local
+```
+
 Windows
 ```
 dotnet cake -script eng/devices/windows.cake --project="C:\repos\dotnet\maui\src\Core\tests\DeviceTests\Core.DeviceTests.csproj" --device="unpackaged" --packageid=com.microsoft.maui.core.devicetests --workloads=global
