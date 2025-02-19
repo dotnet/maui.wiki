@@ -1,7 +1,7 @@
 General Info
 ========
 - [How to Contribute](https://github.com/dotnet/maui/blob/main/.github/CONTRIBUTING.md)
-- [Handler Property PR Guidelines](https://github.com/dotnet/maui/wiki/Handler-Property-PR-Guidelines)
+- [Git Workflow Examples](https://github.com/dotnet/maui/wiki/Git-Workflow-Examples)
 - [Official Documentation](https://learn.microsoft.com/dotnet/maui/)
 - [Roadmap](https://github.com/dotnet/maui/wiki/Roadmap)
 - [FAQs](https://github.com/dotnet/maui/wiki/faqs)
