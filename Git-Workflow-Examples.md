@@ -50,3 +50,11 @@ git reset --hard origin/your-branch
 ```
 
 Be cautious: `--hard` discards any local changes.
+
+## 4. Optional Git GUI Tools
+
+For those who prefer a graphical interface, consider using these Git clients:
+
+- **Fork**: A fast and intuitive Git client that offers a rich set of features for visualizing your repositories. [Learn more](https://fork.dev/).
+- **GitKraken**: Provides a modern, visually appealing interface with advanced features to simplify your workflow. [Learn more](https://www.gitkraken.com/).
+- **GitHub Desktop**: A straightforward, GitHub-integrated tool ideal for managing repositories without the command line. [Learn more](https://desktop.github.com/).
