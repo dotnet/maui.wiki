@@ -6,6 +6,7 @@ General Info
 - [Roadmap](https://github.com/dotnet/maui/wiki/Roadmap)
 - [FAQs](https://github.com/dotnet/maui/wiki/faqs)
 - [Nightly Builds](https://github.com/dotnet/maui/wiki/Nightly-Builds)
+- [Testing PR Builds](https://github.com/dotnet/maui/wiki/Testing-PR-Builds)
 - [Releases](https://github.com/dotnet/maui/wiki/Release-Versions)
 
 Getting Started
