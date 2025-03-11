@@ -103,6 +103,7 @@ If a user reports an issue that worked in a previous version of .NET MAUI, deter
   4. If the bug is present in the latest GA release:
      - Test with the previous major version (e.g., switch from .NET 8 to .NET 7).
      - If it worked in the previous major version, label it as a **regression**.
+  5. Once you've identified what version regressed the issue add the "regressed-in-XXX" label to indicate what version regressed. 
 
 ---
 
