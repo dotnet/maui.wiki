@@ -2,6 +2,10 @@
 
 https://youtu.be/hIYwz5dsZ6M
 
+### Video Highlight(s)
+- [Generate files for specific problem area](https://youtu.be/hIYwz5dsZ6M?t=1219)
+  - It’s crucial to generate gcdump or speedscope files specifically for the scenario you’re troubleshooting. If your file contains a lot of extra data before and after the issue, it becomes much harder to pinpoint the root cause.
+
 ## Feature XYZ was faster in Xamarin.Forms
 
 First, verify you are comparing `Release` builds of *both* the Xamarin.Forms and
