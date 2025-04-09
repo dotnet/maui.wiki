@@ -12,7 +12,8 @@ We are implementing this process because too many PRs get lost in the shuffle wh
 
 ### What Branch Should my PR target?
 - For the most part, all PRs should still just target main. We will just handle retargeting your PR and merging it into the inflight/current branch
-- If a PR is fixing something that was only merged into one of the inflight branches, then the PR can target that specific inflight branch. For example, once we have a candidate branch, the goal is to get it green before merging it into main. So, we will merge these PRs into the candidate branch until it is green. At this point, Syncfusion is managing most of this process. They will monitor the candidate branch and resolve any issues to ensure it becomes green.
+- If a PR is fixing something that was only merged into one of the inflight branches, then the PR can target that specific inflight branch. For example, once we have a candidate branch, the goal is to get it green before merging it into main. So, we will merge these PRs into the candidate branch until it is green. 
+  - At this point, Syncfusion is managing most of this process. They will monitor the candidate branch and resolve any issues to ensure it becomes green.
 
 ### PR Review process
 - A member of the core team still reviews every single PR
