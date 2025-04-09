@@ -8,6 +8,7 @@ General Info
 - [Nightly Builds](https://github.com/dotnet/maui/wiki/Nightly-Builds)
 - [Testing PR Builds](https://github.com/dotnet/maui/wiki/Testing-PR-Builds)
 - [Releases](https://github.com/dotnet/maui/wiki/Release-Versions)
+- [Inflight Branch Process](https://github.com/dotnet/maui/wiki/Inflight-Branch-Process)
 
 Getting Started
 ========
