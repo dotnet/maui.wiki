@@ -19,6 +19,10 @@ We are implementing this process because too many PRs get lost in the shuffle wh
 - A member of the core team still reviews every single PR
 - Once a PR has been approved, we will retarget it ourselves to the inflight branch and the inflight PR will run all the tests.
 
+### Process for fixing inflight/candidate branch
+- If a PR broke "inflight/candidate" branch and it's going to take longer then a few hours to fix just revert the breaking PR and we will fix it on "inflight/candidate"
+- When fixing a flakey test that doesn't exist on main, check to see how it works against main. The main thing we're trying to catch here is if the behavior is going to change from merging "candidate" up to "main". If the behavior isn't going to change then we can defer fixing the issue to the "inflight/current" branch. 
+
 ### Workflow
 - PRs are still all reviewed by a .NET MAUI Engineer before they are merged into the in-flight branch.
 - Once they are merged into the in-flight branch, this allows the PR to run on CI alongside all the other PRs and for the changes to be validated by internal testing earlier in the process.
