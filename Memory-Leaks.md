@@ -132,8 +132,7 @@ the app:
 ```
 
 While navigating through your app, you can find out if entire pages are leaking:
-living forever. This is a common symptom of a leak, because any `View` holds
-`.Parent.Parent.Parent`, etc. all the way up to the `Page` object.
+living forever. 
 
 2. Call `GC.Collect()` somewhere in the app, such as the sub page's constructor:
 
