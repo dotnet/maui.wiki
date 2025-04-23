@@ -69,7 +69,7 @@ You'll need to locate the most recent version of `mlaunch`
 
 ```bash
 cd /usr/local/share/dotnet/packs/
-ls Microsoft.iOS.Sdk.net*
+ls "$(pwd)"/Microsoft.iOS.Sdk.net*
 # alias the most recent version
 alias mlaunch=/usr/local/share/dotnet/packs/Microsoft.iOS.Sdk.net9.0_18.0/18.0.9617/tools/bin/mlaunch
 # use `mlaunch --listsim=simulators.xml` to get a list of all the simulators on your system
