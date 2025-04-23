@@ -82,7 +82,8 @@ alias mlaunch=/usr/local/share/dotnet/packs/Microsoft.iOS.Sdk.net9.0_18.0/18.0.9
 
 #### Simulator
 
-*To get the UUID of the device connected to your system*
+* To get the UUID of the device connected to your system *
+
 ```bash
 mlaunch --listdev 
 ```
@@ -101,7 +102,7 @@ mlaunch --launchdev=YourApplication.app --devname=XXXXXXXXX-XXXXXXXXXXXXXX --wai
 dotnet-gcdump ps
 ```
 
-```
+```bash
 84322  dotnet-dsrouter  /Users/<user>/.dotnet/tools/dotnet-dsrouter 
 ```
 
