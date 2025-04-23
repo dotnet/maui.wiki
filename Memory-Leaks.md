@@ -79,6 +79,7 @@ cd /usr/local/share/dotnet/packs/
 ls "$(pwd)"/Microsoft.iOS.Sdk.net*
 # alias the most recent version
 alias mlaunch=/usr/local/share/dotnet/packs/Microsoft.iOS.Sdk.net9.0_18.0/18.0.9617/tools/bin/mlaunch
+```
 
 #### Simulator
 
