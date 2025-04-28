@@ -19,8 +19,12 @@ We are implementing this process because too many PRs get lost in the shuffle wh
 - A member of the core team still reviews every single PR
 - Once a PR has been approved, we will retarget it ourselves to the inflight branch and the inflight PR will run all the tests.
 
+### Process for fixing inflight/current branch
+- Currently we are generating our [nightly feed](https://github.com/dotnet/maui/wiki/Nightly-Builds) from `main` and the `inflight/current` branch. So, the most important thing to fix on `inflight/current` branch are build errors Internal testers also need to use these feeds in order to validate fixes. 
+- If there's no work to be done on the `inflight/candidate` branch than work on fixing in flakey or broken tests on the `inflight/current` branch. 
+
 ### Process for fixing inflight/candidate branch
-- If a PR broke "inflight/candidate" branch and it's going to take longer then a few hours to fix just revert the breaking PR and we will fix it on "inflight/candidate"
+- If a PR broke "inflight/candidate" branch and it's going to take longer than a few hours to fix just revert the breaking PR and we will fix it on "inflight/candidate"
 - When fixing a flakey test that doesn't exist on main, check to see how it works against main. The main thing we're trying to catch here is if the behavior is going to change from merging "candidate" up to "main". If the behavior isn't going to change then we can defer fixing the issue to the "inflight/current" branch. 
 
 ### Workflow
