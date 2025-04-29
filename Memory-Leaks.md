@@ -55,6 +55,15 @@ these files on non-Windows platforms.
 
 * [Install .NET Global Tools](https://github.com/dotnet/android/blob/main/Documentation/guides/tracing.md#install-net-global-tools)
 
+### Preparing your app
+
+`$(_BundlerDebug)` must be set to `true` as it includes the Mono diagnostic component in the application. This component is the
+`libmono-component-diagnostics_tracing.so` native library.
+
+```sh
+$ dotnet build  -t:Run -f net9.0-ios -c Release -p:_BundlerDebug=true
+```
+
 ### Running dotnet-dsrouter on the Host
 
 * If you run `dotnet-dsrouter` without any args it will give you all the options
@@ -83,6 +92,15 @@ alias mlaunch=/usr/local/share/dotnet/packs/Microsoft.iOS.Sdk.net9.0_18.0/18.0.9
 
 #### Simulator
 
+[How to find a simulator to use
+](https://github.com/dotnet/macios/wiki/Profiling#how-to-find-a-simulator-to-use)
+
+```bash
+mlaunch --launchsim=YourApplication.app --device :v2:runtime=com.apple.CoreSimulator.SimRuntime.iOS-18-0,devicetype=com.apple.CoreSimulator.SimDeviceType.iPhone-XS --wait-for-exit --stdout=$(tty) --stderr=$(tty) --argument --connection-mode --argument none '--setenv:DOTNET_DiagnosticPorts=127.0.0.1:9000,nosuspend,listen'
+```
+
+#### Device
+
 * To get the UUID of the device connected to your system
 
 ```bash
@@ -93,21 +111,15 @@ mlaunch --listdev
 mlaunch --launchdev=YourApplication.app --devname=XXXXXXXXX-XXXXXXXXXXXXXX --wait-for-exit --stdout=$(tty) --stderr=$(tty) --argument --connection-mode --argument none '--setenv:DOTNET_DiagnosticPorts=127.0.0.1:9000,nosuspend,listen'
 ```
 
-#### Device
-
 ### Creating the Dump
 
 #### Locate the process id for the dsrouter
 
-```bash
+```shell
 dotnet-gcdump ps
-```
-
-```bash
+========================================================================
 84322  dotnet-dsrouter  /Users/<user>/.dotnet/tools/dotnet-dsrouter 
-```
-
-```bash
+========================================================================
 dotnet-gcdump collect -p 84322
 ```   
 
