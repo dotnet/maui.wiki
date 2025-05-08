@@ -15,7 +15,7 @@ To add this NuGet feed to your Visual Studio, please refer to [the docs](https:/
 Alternatively, you can use the dotnet CLI to [add a source directly](https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-add-source). For example:
 
 ```cmd
-dotnet nuget add source https://dev.azure.com/xamarin/public/_artifacts/feed/maui-nightly -n maui-nightly
+dotnet nuget add source https://pkgs.dev.azure.com/xamarin/public/_packaging/maui-nightly/nuget/v3/index.json -n maui-nightly
 ```
 
 Or do `dotnet new nugetconfig` to create a `NuGet.config` file and add this content:
@@ -25,7 +25,7 @@ Or do `dotnet new nugetconfig` to create a `NuGet.config` file and add this cont
 <configuration>
   <packageSources>
     <clear />
-    <add key="maui-nightly" value="https://dev.azure.com/xamarin/public/_artifacts/feed/maui-nightly" />
+    <add key="maui-nightly" value="https://pkgs.dev.azure.com/xamarin/public/_packaging/maui-nightly/nuget/v3/index.json" />
   </packageSources>
 </configuration>
 ```
