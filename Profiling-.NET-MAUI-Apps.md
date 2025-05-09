@@ -130,21 +130,14 @@ We have a few different useful links & documentation on this subject.
 * [Profiling App Launch](https://github.com/xamarin/xamarin-macios/wiki/Profiling-App-Launch)
 -->
 
-
-
 ### Install Tooling
 
 * [Install .NET Global Tools](https://github.com/dotnet/android/blob/main/Documentation/guides/tracing.md#install-net-global-tools)
 
+> NOTE: You need at least version 9.0.621003 of all the diagnostic tools to use the features described in this guide. Check [dotnet-trace](https://www.nuget.org/packages/dotnet-trace/), [dotnet-dsrouter](https://www.nuget.org/packages/dotnet-dsrouter/), and [dotnet-gcdump](https://www.nuget.org/packages/dotnet-gcdump/) on NuGet for the latest versions.
 ### Running dotnet-dsrouter on the Host
 
-#### If you run `dotnet-dsrouter` without any `args` it will give you all available options.
-
-```bash
-dotnet-dsrouter ios-sim
-```
-
-- Make a note of the PID that is output from running this command.
+#### If you need more options, more flexibility, you can still run `dotnet-dsrouter` separately. Check the doc for the tool.
 
 ### Launching application
 
@@ -164,15 +157,13 @@ mlaunch --launchsim=YourApplication.app --device :v2:runtime=com.apple.CoreSimul
 
 ### Creating the Speed Scope File
 
-#### Locate the process id for the dsrouter
-
-
 ```bash
-dotnet-trace collect -p 38604 --format speedscope
+dotnet-trace collect --dsrouter ios-sim --format speedscope
 ```
 
 The --format argument is optional and it defaults to nettrace. However, nettrace files can be viewed only with Perfview or Visual Studio on Windows, while the speedscope JSON files can be viewed "on" Unix by uploading them to https://speedscope.app/.
 
+* If you need more options, more flexibility, you can still run `dotnet-dsrouter` separately. Check the doc for the tool.
 * [Apple Documentation](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time)
 
 ### Windows
