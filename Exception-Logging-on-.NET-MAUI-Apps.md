@@ -23,8 +23,7 @@ DO listen to both, and log both.
 - `AppDomain.CurrentDomain.FirstChanceException` DO NOT subscribe to those or log this on deployed application. use it for debugging purposes only. This is fired for every exception, at any level, caught or not.
 - `TaskScheduler.UnobservedTaskException` is fired when an exception happens on an asynchronous/await task. This a chance to to `Observe` it, and avoid the escalation to `AppDomain.CurrentDomain.UnhandledException`. Only subscribe to this if you have the intent of acting on some exception, and know that you can recover (handle network errors, etc...). If you don't plan to handle the exception, let it bubble up.
 - [iOS] `ObjCRuntime.Runtime.MarshalManagedException` exceptional exception. Should almost never happen. DO log them, act on it. It might or might not crash the application.
-- [Android] `Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser`. ??
-
+- [Android] `Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser` isn't meant for general consumption.
 
 ## References, additional docs:
 - https://github.com/dotnet/maui/issues/5535
