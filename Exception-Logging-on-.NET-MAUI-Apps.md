@@ -9,7 +9,7 @@ AppDomain.CurrentDomain.UnhandledException event is triggered when an exception 
 As of .NET10, iOS and MacOS should aggregate all those exception through that event, and it's the main point for collection (see https://github.com/dotnet/macios/issues/15252 for tracking the effort)
 
 ### Android
-/
+All should go through `AppDomain.CurrentDomain.UnhandledException`
 
 ### WinUI
 Exceptions on background threads triggers an AppDomain.CurrentDomain.UnhandledException event.
@@ -23,7 +23,7 @@ DO listen to both, and log both.
 - `AppDomain.CurrentDomain.FirstChanceException` DO NOT subscribe to those or log this on deployed application. use it for debugging purposes only. This is fired for every exception, at any level, caught or not.
 - `TaskScheduler.UnobservedTaskException` is fired when an exception happens on an asynchronous/await task. This a chance to to `Observe` it, and avoid the escalation to `AppDomain.CurrentDomain.UnhandledException`. Only subscribe to this if you have the intent of acting on some exception, and know that you can recover (handle network errors, etc...). If you don't plan to handle the exception, let it bubble up.
 - [iOS] `ObjCRuntime.Runtime.MarshalManagedException` exceptional exception. Should almost never happen. DO log them, act on it. It might or might not crash the application.
-- [Android] `Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser`
+- [Android] `Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser`. ??
 
 
 ## References, additional docs:
