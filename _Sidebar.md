@@ -15,7 +15,7 @@ Getting Started
 - [Windows Install](https://docs.microsoft.com/dotnet/maui/get-started/installation)
 - [macOS Install](https://learn.microsoft.com/dotnet/maui/get-started/installation?tabs=vsmac)
 
-Quick Docs
+When something wrong happens
 ========
 - [Profiling .NET MAUI Apps](https://github.com/dotnet/maui/wiki/Profiling-.NET-MAUI-Apps)
 - [Diagnosing Memory Leaks](https://github.com/dotnet/maui/wiki/Memory-Leaks)
