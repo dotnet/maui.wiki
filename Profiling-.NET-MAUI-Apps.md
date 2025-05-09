@@ -122,6 +122,7 @@ We have a few different useful links & documentation on this subject.
 
 * [Android Documentation on Startup](https://developer.android.com/topic/performance/vitals/launch-time)
 * [Xamarin.Android Profiling Overall Startup](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/profiling.md#overall-startup)
+* [Xamarin.Android tracing] https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/tracing.md
 * [maui-profiling repo](https://github.com/jonathanpeppers/maui-profiling): has an example powershell script
 
 ### iOS, Mac, etc.
