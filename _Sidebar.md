@@ -15,11 +15,12 @@ Getting Started
 - [Windows Install](https://docs.microsoft.com/dotnet/maui/get-started/installation)
 - [macOS Install](https://learn.microsoft.com/dotnet/maui/get-started/installation?tabs=vsmac)
 
-When something wrong happens
+When things go wrong
 ========
 - [Profiling .NET MAUI Apps](https://github.com/dotnet/maui/wiki/Profiling-.NET-MAUI-Apps)
 - [Diagnosing Memory Leaks](https://github.com/dotnet/maui/wiki/Memory-Leaks)
 - [Capturing Binary Logs](https://github.com/dotnet/maui/wiki/Capturing-Binary-Logs)
+- [Unhandled Exceptions](https://github.com/dotnet/maui/wiki/Exception-Logging-on-.NET-MAUI-Apps)
 
 Migration
 ========
