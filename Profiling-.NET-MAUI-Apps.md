@@ -140,18 +140,13 @@ We have a few different useful links & documentation on this subject.
 
 #### If you need more options, more flexibility, you can still run `dotnet-dsrouter` separately. Check the doc for the tool.
 
+### Preparing your app
+
+https://github.com/dotnet/maui/wiki/Memory-Leaks#preparing-your-app
+
 ### Launching application
 
-You'll need to locate the most recent version of `mlaunch`
-
-```bash
-cd /usr/local/share/dotnet/packs/
-ls Microsoft.iOS.Sdk.net*
-# alias the most recent version
-alias mlaunch=/usr/local/share/dotnet/packs/Microsoft.iOS.Sdk.net9.0_18.0/18.0.9617/tools/bin/mlaunch
-# use `mlaunch --listsim=simulators.xml` to get a list of all the simulators on your system
-mlaunch --launchsim=YourApplication.app --device :v2:runtime=com.apple.CoreSimulator.SimRuntime.iOS-18-0,devicetype=com.apple.CoreSimulator.SimDeviceType.iPhone-XS --wait-for-exit --stdout=$(tty) --stderr=$(tty) --argument --connection-mode --argument none '--setenv:DOTNET_DiagnosticPorts=127.0.0.1:9000,nosuspend,listen'
-```
+[Locate and alias the most recent version of `mlaunch`](https://github.com/dotnet/macios/wiki/Profiling#mlaunch)
 
 - Use `suspend` if you want to block application startup, so you can actually dotnet-trace startup times of the application. If you aren't tracing startup then `nosuspend` is fine.
 
