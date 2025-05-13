@@ -148,6 +148,15 @@ https://github.com/dotnet/maui/wiki/Memory-Leaks#preparing-your-app
 
 [Locate and alias the most recent version of `mlaunch`](https://github.com/dotnet/macios/wiki/Profiling#mlaunch)
 
+#### Simulator
+
+[How to find a simulator to use
+](https://github.com/dotnet/macios/wiki/Profiling#how-to-find-a-simulator-to-use)
+
+```bash
+mlaunch --launchsim=YourApplication.app --device :v2:runtime=com.apple.CoreSimulator.SimRuntime.iOS-18-0,devicetype=com.apple.CoreSimulator.SimDeviceType.iPhone-XS --wait-for-exit --stdout=$(tty) --stderr=$(tty) --argument --connection-mode --argument none '--setenv:DOTNET_DiagnosticPorts=127.0.0.1:9000,nosuspend,listen'
+```
+
 - Use `suspend` if you want to block application startup, so you can actually dotnet-trace startup times of the application. If you aren't tracing startup then `nosuspend` is fine.
 
 
