@@ -45,12 +45,10 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 
 #### Option 1
 - Install LTS version of nodejs https://nodejs.org
-- To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 - `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
 
 #### Option 2 (HomeBrew)
 - brew install node
-- To install Appium run the following script https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
 - `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
 
 ### Android prerequisites
