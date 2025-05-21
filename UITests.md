@@ -6,7 +6,7 @@ To run the tests on iOS or Catalyst, you'll need a Mac. To run the tests on Wind
 ```
 ├──  Controls
 │    ├── tests
-│    ├── ├── Controls.TestCases.App
+│    ├── ├── Controls.TestCases.HostApp
 │    │   ├── Controls.TestCases.Shared.Tests
 ```
 
@@ -36,7 +36,7 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 - Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
 - Validate you have on your path %USERPROFILE%\AppData\Roaming\npm
     - Note: you may need to restart your machine for this to take effect
-- dotnet pwsh .\eng\scripts\appium-install.ps1
+- `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
     - Ignore "apkanalyzer.bat could NOT be found" error from appium-doctor
 
 ### Mac prerequisites
@@ -46,12 +46,12 @@ https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
 #### Option 1
 - Install LTS version of nodejs https://nodejs.org
 - To install Appium run the following as sudo https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
-- `sudo dotnet pwsh /path/to/scripts/appium-install.ps1`
+- `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
 
 #### Option 2 (HomeBrew)
 - brew install node
 - To install Appium run the following script https://github.com/dotnet/maui/tree/main/eng/scripts/appium-install.ps1
-- `dotnet pwsh /path/to/scripts/appium-install.ps1`
+- `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
 
 ### Android prerequisites
 
