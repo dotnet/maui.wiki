@@ -87,13 +87,13 @@ dotnet cake -script eng/devices/ios.cake --project="/Users/ruimarinho/dotnet/mau
 
 MacCatalyst
 ```
-dotnet cake -script eng/devices/catalyst.cake --target="buildOnly" --project="C:\repos\dotnet\maui\src\Core\tests\DeviceTests\Core.DeviceTests.csproj" --packageid=com.microsoft.maui.core.devicetests --workloads=global
+dotnet cake -script eng/devices/catalyst.cake --target="buildOnly" --project="C:\repos\dotnet\maui\src\Core\tests\DeviceTests\Core.DeviceTests.csproj" --workloads=global
 
-dotnet cake -script eng/devices/catalyst.cake --target="testOnly" --project="C:\repos\dotnet\maui\src\Core\tests\DeviceTests\Core.DeviceTests.csproj" --packageid=com.microsoft.maui.core.devicetests --workloads=global
+dotnet cake -script eng/devices/catalyst.cake --target="testOnly" --project="C:\repos\dotnet\maui\src\Core\tests\DeviceTests\Core.DeviceTests.csproj" --workloads=global
 
-dotnet cake -script eng/devices/catalyst.cake --target="buildOnly" --project="C:\repos\dotnet\maui\src\Controls\tests\DeviceTests\Controls.DeviceTests.csproj" --packageid=com.microsoft.maui.controls.devicetests --workloads=global
+dotnet cake -script eng/devices/catalyst.cake --target="buildOnly" --project="C:\repos\dotnet\maui\src\Controls\tests\DeviceTests\Controls.DeviceTests.csproj" --workloads=global
 
-dotnet cake -script eng/devices/catalyst.cake --target="testOnly" --project="C:\repos\dotnet\maui\src\Controls\tests\DeviceTests\Controls.DeviceTests.csproj" --packageid=com.microsoft.maui.controls.devicetests --workloads=global
+dotnet cake -script eng/devices/catalyst.cake --target="testOnly" --project="C:\repos\dotnet\maui\src\Controls\tests\DeviceTests\Controls.DeviceTests.csproj" --workloads=global
 
 ```
 
