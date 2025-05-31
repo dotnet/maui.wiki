@@ -1,35 +1,73 @@
-## In Flight Branch Management
 
-The process involves approving PRs and merging them into the test flight branch, conducting daily tests, and stabilizing the branch before merging it into the main branch.
+## Overview
+To ensure a smooth development process, .NET MAUI follows a structured branching strategy with **two active branches at all times**:
+- **Current** – The ongoing development branch where new features and fixes are continuously merged.
+- **Candidate** – The stabilization branch that prepares for merging into `main`.
 
-### Introduction:
-We are implementing this process because too many PRs get lost in the shuffle while waiting for CI, and they don't get internally validated from our internal testing until too late. The point of this process is to shift reviewing to be the first step. Once a PR has passed that stage, we can merge it to the test flight branch, where it will have to pass CI and manual testing. Once that has all happened, we then merge it to the main branch. The hope here is that we will get more PRs in, and they will be better tested once they get to the main branch. This also lets us insulate the main branch until the in-flight branch has demonstrated that it isn't flakey.
+This system improves testing reliability and prevents unstable changes from affecting the main branch prematurely.
 
-### Key Points:
-- **PR Review Process**: PRs are approved and merged into the in flight branch even before tests have ran.
-- **Merge Requirements**: Inflight/Candidate Branch has passed CI and internal testing before merging with main
-- **Flakey Tests**: Strategies to manage flakey tests and reduce their impact on our main branch.
 
-### What Branch Should my PR target?
-- For the most part, all PRs should still just target main. We will just handle retargeting your PR and merging it into the inflight/current branch
-- If a PR is fixing something that was only merged into one of the inflight branches, then the PR can target that specific inflight branch. For example, once we have a candidate branch, the goal is to get it green before merging it into main. So, we will merge these PRs into the candidate branch until it is green. 
-  - At this point, Syncfusion is managing most of this process. They will monitor the candidate branch and resolve any issues to ensure it becomes green.
 
-### PR Review process
-- A member of the core team still reviews every single PR
-- Once a PR has been approved, we will retarget it ourselves to the inflight branch and the inflight PR will run all the tests.
+## **Branching Workflow**
+1. **Sync inflight/current with main**  
+   - Regularly **rebase inflight/current on main** to keep it up to date.  
 
-### Process for fixing inflight/current branch
-- Currently we are generating our [nightly feed](https://github.com/dotnet/maui/wiki/Nightly-Builds) from `main` and the `inflight/current` branch. So, the most important thing to fix on `inflight/current` branch are build errors Internal testers also need to use these feeds in order to validate fixes. 
-- If there's no work to be done on the `inflight/candidate` branch than work on fixing in flakey or broken tests on the `inflight/current` branch. 
+2. **Create inflight/candidate from inflight/current**  
+   - When `candidate` is needed for stabilization, it is branched from `current`.  
 
-### Process for fixing inflight/candidate branch
-- If a PR broke "inflight/candidate" branch and it's going to take longer than a few hours to fix just revert the breaking PR and we will fix it on "inflight/candidate"
-- When fixing a flakey test that doesn't exist on main, check to see how it works against main. The main thing we're trying to catch here is if the behavior is going to change from merging "candidate" up to "main". If the behavior isn't going to change then we can defer fixing the issue to the "inflight/current" branch. 
+3. **Continue merging PRs into inflight/current**  
+   - While `candidate` stabilizes, ongoing development continues in `current`.  
 
-### Workflow
-- PRs are still all reviewed by a .NET MAUI Engineer before they are merged into the in-flight branch.
-- Once they are merged into the in-flight branch, this allows the PR to run on CI alongside all the other PRs and for the changes to be validated by internal testing earlier in the process.
-- We will move this branch to an (inflight/candidate) branch after one week, at which point the only PRs that will be accepted into `inflight/candidate` are PRs that are stabilizing the branch.
-- Once that PR/branch has passed all internal testing and is passing CI without being flakey, then we will merge into the main branch.
+4. **Merge inflight/candidate into main**  
+   - Once `candidate` is stable, it gets merged into `main`.  
+
+5. **Delete inflight/candidate**  
+   - After merging, the `candidate` branch is removed.  
+
+6. **Rebase inflight/current on main**  
+   - Ensures `current` reflects all changes from `main`.  
+
+7. **Create new inflight/candidate from inflight/current**  
+   - The cycle repeats for the next set of releases.  
+
+
+
+## **Why Use This Process?**
+Many PRs get lost while waiting for CI, delaying testing and validation. This workflow shifts the review process to the **beginning**, ensuring that:
+- PRs are tested **earlier** in development.
+- The **main branch remains stable** until inflight branches are fully validated.
+- PRs move through the pipeline **more efficiently** with proper CI checks.
+
+
+
+## **PR Targeting**
+- **Most PRs should target `main`**, and the team will handle retargeting to `inflight/current` if necessary.
+- **PRs addressing candidate stability** should target `inflight/candidate` until it is stable and ready to merge into `main`.
+- **Syncfusion** manages much of the monitoring and stabilization efforts for `candidate`.
+
+
+
+## **PR Review Process**
+1. Every PR is reviewed by a core team member before merging.
+2. Approved PRs are retargeted to `inflight/current`, where CI testing runs.
+3. Only stabilization-related PRs are merged into `inflight/candidate`.
+
+
+
+## **Handling Broken or Flakey Tests**
+### **Fixing inflight/current**
+- The **nightly feed** depends on `main` and `inflight/current`, so fixing build errors here is **critical**.  
+- If `inflight/candidate` doesn't require immediate fixes, **prioritize stabilizing `current`** by addressing failing tests.
+
+### **Fixing inflight/candidate**
+- If a PR **breaks `candidate` and takes too long to fix**, **revert it** and resolve the issue separately.  
+- When fixing a flakey test, check how it behaves in `main`. If merging `candidate` into `main` **doesn't change behavior**, defer the fix to `current`.
+
+
+
+## **Development Workflow Summary**
+1. **All PRs are reviewed by a .NET MAUI engineer** before merging into `inflight/current`.
+2. **Merged PRs undergo CI testing** alongside other PRs and internal validation.
+3. **After one week**, `inflight/current` transitions into `inflight/candidate`, where only stabilization PRs are accepted.
+4. **Once `candidate` passes internal testing and CI**, it merges into `main`, ensuring a stable release.
 
