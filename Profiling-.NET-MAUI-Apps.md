@@ -90,6 +90,14 @@ also use `--format speedscope` to open the file in https://speedscope.app/.
 
 ## Controls.Sample.Profiling Sample
 
+First, make sure you enable profiling for android in the `.csproj`
+
+```xml
+<PropertyGroup>
+    <AndroidEnableProfiler>true</AndroidEnableProfiler>
+</PropertyGroup>
+```
+
 To build the profiling app from source, use the local dotnet instance:
 
 ```bash
