@@ -27,13 +27,14 @@ We have seen a large increase in the number of contributions from the community 
 ### Areas of investment:
 
 - Resolving high impact issues
-- Updating platform bindings for Android API 36 and Xcode 17 (as yet unannounced)
-  - Xcode roslyn binding generation (experimental)
+- Updating platform bindings for Android API 36 and Xcode 26
+  - Xcode Roslyn binding generation (experimental)
 - Shell navigation
 - Safe Area layout
 - MediaPicker optimization
 - Hybrid app experiences for [Blazor hybrid](https://github.com/dotnet/maui/issues?q=is%3Aissue%20state%3Aopen%20milestone%3A%22.NET%2010%20Planning%22%20label%3Aarea-blazor%20-label%3At%2Fbug) and [HybridWebView](https://github.com/dotnet/maui/issues?q=is%3Aissue%20state%3Aopen%20milestone%3A%22.NET%2010%20Planning%22%20label%3Aarea-controls-hybridwebview%20-label%3At%2Fbug%20)
 - Aspire integration
+- XAML - global and implicit xmlns
 - XAML source generation (experimental)
 - Native AOT and CoreCLR runtimes for Android (experimental)
 
