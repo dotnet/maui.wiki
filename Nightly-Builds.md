@@ -4,8 +4,13 @@ Starting with .NET 8, it is possible to test out nightly builds, builds from Pul
 
 ## NuGet Feed
 
-[Nightly NuGet Package Feed URL](https://dev.azure.com/xamarin/public/_artifacts/feed/maui-nightly) 
-`"https://pkgs.dev.azure.com/xamarin/public/_packaging/maui-nightly/nuget/v3/index.json"`
+For .net9 nightly (from main branch)
+[Nightly NuGet Package Feed URL](https://dev.azure.com/dnceng/public/_artifacts/feed/dotnet9) 
+`"https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet9/nuget/v3/index.json"`
+
+For .net10 nightly (from net10.0 branch)
+[Nightly NuGet Package Feed URL](https://dev.azure.com/dnceng/public/_artifacts/feed/dotnet10) 
+`"https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet10/nuget/v3/index.json"`
 
 > [!WARNING]
 > The versions on the nightly feed are ordered by version number, not date. Make sure that you check the "Include prereleases" checkbox in your NuGet explorer and select the version that mentions "nightly" in the version.
@@ -15,7 +20,11 @@ To add this NuGet feed to your Visual Studio, please refer to [the docs](https:/
 Alternatively, you can use the dotnet CLI to [add a source directly](https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-add-source). For example:
 
 ```cmd
-dotnet nuget add source https://pkgs.dev.azure.com/xamarin/public/_packaging/maui-nightly/nuget/v3/index.json -n maui-nightly
+dotnet nuget add source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet9/nuget/v3/index.json -n dotnet9
+```
+
+```cmd
+dotnet nuget add source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet10/nuget/v3/index.json -n dotnet10
 ```
 
 Or do `dotnet new nugetconfig` to create a `NuGet.config` file and add this content:
@@ -25,7 +34,8 @@ Or do `dotnet new nugetconfig` to create a `NuGet.config` file and add this cont
 <configuration>
   <packageSources>
     <clear />
-    <add key="maui-nightly" value="https://pkgs.dev.azure.com/xamarin/public/_packaging/maui-nightly/nuget/v3/index.json" />
+    <add key="dotnet9" value="https://pkgs.dev.azure.com/xamarin/public/_packaging/dotnet9/nuget/v3/index.json" />
+    <add key="dotnet10" value="https://pkgs.dev.azure.com/xamarin/public/_packaging/dotnet10/nuget/v3/index.json" />
   </packageSources>
 </configuration>
 ```
