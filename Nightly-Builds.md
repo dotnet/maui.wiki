@@ -5,11 +5,11 @@ Starting with .NET 8, it is possible to test out nightly builds, builds from Pul
 ## NuGet Feed
 
 For .net9 nightly (from main branch)
-[Nightly NuGet Package Feed URL](https://dev.azure.com/dnceng/public/_artifacts/feed/dotnet9) 
+[Nightly NuGet Package Feed URL for net9.0](https://dev.azure.com/dnceng/public/_artifacts/feed/dotnet9) 
 `"https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet9/nuget/v3/index.json"`
 
 For .net10 nightly (from net10.0 branch)
-[Nightly NuGet Package Feed URL](https://dev.azure.com/dnceng/public/_artifacts/feed/dotnet10) 
+[Nightly NuGet Package Feed URL for net10.0](https://dev.azure.com/dnceng/public/_artifacts/feed/dotnet10) 
 `"https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet10/nuget/v3/index.json"`
 
 > [!WARNING]
