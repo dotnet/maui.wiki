@@ -34,8 +34,8 @@ Or do `dotnet new nugetconfig` to create a `NuGet.config` file and add this cont
 <configuration>
   <packageSources>
     <clear />
-    <add key="dotnet9" value="https://pkgs.dev.azure.com/xamarin/public/_packaging/dotnet9/nuget/v3/index.json" />
-    <add key="dotnet10" value="https://pkgs.dev.azure.com/xamarin/public/_packaging/dotnet10/nuget/v3/index.json" />
+    <add key="dotnet9" value="https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet9/nuget/v3/index.json" />
+    <add key="dotnet10" value="https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet10/nuget/v3/index.json" />
   </packageSources>
 </configuration>
 ```
