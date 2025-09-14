@@ -35,6 +35,11 @@ After that, you can [setup that local folder as a NuGet source](https://learn.mi
 
 Then open the NuGet Package Manager, make sure that you have selected your local NuGet feed, and check the Include prerelease box and install .NET MAUI as usual. Make sure that the installed version matches the version in the filenames of the local ***.nupkg** files.
 
+> [!NOTE]
+> The local NuGet version might not be recognized as a newer version than available on other NuGet sources. The local version you are looking for might be lower in the list.
+> 
+> You can also directly edit your csproj file with the version number.
+
 ![NuGet Package Manager](https://github.com/user-attachments/assets/2f7f3e65-f66d-4590-9c1f-395e6e5da77c)
 
 Now you can rebuild your project and test if it's working as intended. Please don't forget to leave your feedback on the issues/PR as that will help us speed up reviews and be more confident that the fix in that pull request is indeed the right one. Thank you!
