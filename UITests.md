@@ -1,220 +1,1124 @@
-## Prerequisites
+# MAUI UI Testing Unified Guide
 
-To run the tests on iOS or Catalyst, you'll need a Mac. To run the tests on Windows, you'll need a Windows machine. Android tests can be run from either platform.
+## Prerequisites and Setup
 
-### Structure
+### Platform Requirements
+To run tests on iOS or Catalyst, you need a Mac. To run tests on Windows, you need a Windows machine. Android tests can be run from either platform.
+
+### Project Structure
+The Controls project contains the following structure:
 ```
-├──  Controls
-│    ├── tests
-│    ├── ├── Controls.TestCases.HostApp
-│    │   ├── Controls.TestCases.Shared.Tests
-```
-
-- *Controls.TestCases.App*: .NET MAUI Sample used for the automated UI tests
-- *Controls.TestCases.Shared.Tests*: .NET MAUI library used to define the UI tests
-
-Each platform has a specific UI tests library project where it is possible to add specific tests per platform.
-
-```
-├──  Controls
-│    ├── tests
-│    │   ├── Controls.TestCases.Android.Tests
-│    │   ├── Controls.TestCases.iOS.Tests
-│    │   ├── Controls.TestCases.Mac.Tests
-│    │   ├── Controls.TestCases.WinUI.Tests
+Controls
+├── tests
+│   ├── Controls.TestCases.HostApp (MAUI Sample app for automated UI tests)
+│   ├── Controls.TestCases.Shared.Tests (MAUI library defining UI tests)
+│   ├── Controls.TestCases.Android.Tests (Android-specific tests)
+│   ├── Controls.TestCases.iOS.Tests (iOS-specific tests)
+│   ├── Controls.TestCases.Mac.Tests (Mac-specific tests)
+│   └── Controls.TestCases.WinUI.Tests (WinUI-specific tests)
 ```
 
-## Writing Tests
-https://github.com/dotnet/maui/blob/main/docs/design/UITesting.md
+Each platform has a specific UI tests library project where platform-specific tests can be added.
 
-## Running Tests
+### Windows Setup
 
-### Windows prerequisites
-- make sure a `dotnet tool restore` on the repo home
-- Make sure Developer Mode is turned on in Windows Settings
-- Install LTS version of nodejs https://nodejs.org
-- Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1 
-- Validate you have on your path %USERPROFILE%\AppData\Roaming\npm
-    - Note: you may need to restart your machine for this to take effect
-- `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
-    - Ignore "apkanalyzer.bat could NOT be found" error from appium-doctor
+1. Run `dotnet tool restore` on the repository home directory
+2. Enable Developer Mode in Windows Settings
+3. Install LTS version of Node.js from https://nodejs.org
+4. Install Windows App Driver from https://github.com/microsoft/WinAppDriver/releases/tag/v1.2.1
+5. Verify `%USERPROFILE%\AppData\Roaming\npm` is in your PATH (may require machine restart)
+6. Run: `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
+   Note: Ignore "apkanalyzer.bat could NOT be found" error from appium-doctor
 
-### Mac prerequisites
+### Mac Setup
 
-- make sure to run `dotnet tool restore` on the repo home
+Run `dotnet tool restore` on the repository home directory, then choose one of the following options:
 
-#### Option 1
-- Install LTS version of nodejs https://nodejs.org
-- `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
+**Option 1: Direct Node.js Installation**
+1. Install LTS version of Node.js from https://nodejs.org
+2. Run: `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
 
-#### Option 2 (HomeBrew)
-- brew install node
-- `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
+**Option 2: Using Homebrew**
+1. Run: `brew install node`
+2. Run: `dotnet build ./src/Provisioning/Provisioning.csproj -t:ProvisionAppium -p:SkipAppiumDoctor="true" -bl:"./artifacts/logs/provision-appium.binlog"`
 
-### Android prerequisites
+### Android Setup
 
-- You will need to setup the `ANDROID_HOME` and `JAVA_HOME` environment variables so that Appium and `android.cake` can find them.
-  - https://developer.android.com/tools/variables
-  - [Development guide](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md) has instructions for setting these variables on a MAC.
+Configure the `ANDROID_HOME` and `JAVA_HOME` environment variables so that Appium and android.cake can find them. Refer to https://developer.android.com/tools/variables for instructions. The Development guide at https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md contains instructions for setting these variables on Mac.
 
-- Ensure that you have the Android API 30 SDK installed, with the emulator image for Play store on x86/x64. By default, the tests use that. See screenshot below. If you want to use another image you can specify the `--device` argument, with something like `--device="android-emulator-64_33"` where the 64 means image x86_x64 and 33 indicates the API level.
+## Key Testing Principles
 
-![image](https://github.com/dotnet/maui/assets/245892/155cfc0e-1cde-4773-a08c-680468b42ed5)
+The following principles form the foundation of MAUI UI testing:
 
-## Running from an IDE
+1. Inherit from _IssuesUITest for issue-specific tests
+2. Use descriptive test and method names
+3. Always include AutomationId on testable elements
+4. Use appropriate wait strategies with WaitForElement
+5. Leverage VerifyScreenshot() for visual validation
+6. Add proper test categories
+7. Write maintainable, readable test code
 
-### Launch the host app
+## File Structure and Organization
 
-Build and run the host app. For Android & iOS, the proper emulator/simulator image is launched.
+**HostApp/Issues/**: Contains the actual issue reproduction page
+**Shared.Tests/Tests/Issues/**: Contains the UI test class
+**Platform.Tests/snapshots/**: Contains expected screenshot results
 
-Android:
-```
-./build.ps1 -Script eng/devices/android.cake --target=uitest-build
-./build.ps1 -Script eng/devices/android.cake --target=uitest-prepare
-```
+## Essential Attributes
 
-iOS:
-```
-./build.ps1 -Script eng/devices/ios.cake --target=uitest-build
-./build.ps1 -Script eng/devices/ios.cake --target=uitest-prepare
-```
-
-Windows: Launch `Controls.TestCases.HostApp` from the IDE
-
-Catalyst: Launch `Controls.TestCases.HostApp` from the IDE
-
-### Running from Visual Studio
-
-- Build the `Controls.AppiumTests.csproj` so the tests show up on the Test Explorer
-- Run the tests
-
-### Running from Visual Studio Code (requires C# Dev Kit with .NET MAUI Extension installed)
-- If you don't have your development environment already setup, please consult the [development guide](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md).
-- For Windows & Catalyst, you'll want to deploy the host app first. Go to the Run and Debug window and select the correct project:
- 
-<img width="418" alt="C# Controls TestCases HostApp" src="https://github.com/user-attachments/assets/9917068f-2908-498c-92c5-8a74726f2973">
-
-However, this will just load the test in the app. To have Appium drive the test, you’ll need to run them in the Testing pane in VS Code. Before that, make sure to build the project where your test is located:
-
-1. Ensure that you are in Explorer.
-2. Expand the Solution Explorer 
-3. Find the project that your test is located in.
-4. Right click and select build.
-
-<img width="585" alt="Pasted Graphic 2" src="https://github.com/user-attachments/assets/4f3883d9-708d-4362-a094-8d3db9d84d47">
-
-Now if you click on the Testing icon, you will see the test that you were working on. Click the play icon to launch your test:
-
-<img width="526" alt="• GestureRecognizerUlTests(Android)" src="https://github.com/user-attachments/assets/dcf93c53-4af7-469b-9959-a93524706fe8">
-
-## Running from the command line (you can replace ./build.ps1 by `dotnet cake`)
-
-Android
-```
-./build.ps1 -Script eng/devices/android.cake --target=uitest-build
-./build.ps1 -Script eng/devices/android.cake --target=uitest
+Every test requires the following attributes:
+```csharp
+[Issue(IssueTracker.Github, issueNumber, "description", PlatformAffected)]
+[Test]
+[Category(UITestCategories.ControlName)]
 ```
 
-iOS
-```
-./build.ps1 -Script eng/devices/ios.cake --target=uitest-build
-./build.ps1 -Script eng/devices/ios.cake --target=uitest
+## Host App Structure
+
+### Required Elements for Host App Pages
+
+Host app pages should inherit from ContentPage or TestContentPage and must include the [Issue] attribute with tracker, number, description, and platform information. Use meaningful AutomationId properties on interactive elements. Keep the UI simple and focused on the specific issue being tested. For TestContentPage implementations, override the Init() method.
+
+### Host App Example
+```csharp
+[Issue(IssueTracker.Github, 12345, "Button click issue", PlatformAffected.All)]
+public class Issue12345 : TestContentPage
+{
+    protected override void Init()
+    {
+        Content = new StackLayout
+        {
+            Children = 
+            {
+                new Button 
+                { 
+                    Text = "Click Me", 
+                    AutomationId = "TestButton"
+                }
+            }
+        };
+    }
+}
 ```
 
-Windows
+## Test Class Structure
+
+### Required Elements for Test Classes
+
+Test classes must inherit from _IssuesUITest and include a constructor with TestDevice parameter passed to the base class. Override the Issue property to provide a descriptive string. Mark test methods with the [Test] attribute and include appropriate [Category] attributes.
+
+### Key Methods
+
+**Constructor**: Pass testDevice to base class
+**Issue property**: Return descriptive string identifying the issue
+**Test methods**: Focus on specific scenarios
+
+### Test Class Example
+```csharp
+public class Issue12345 : _IssuesUITest
+{
+    public Issue12345(TestDevice testDevice) : base(testDevice) { }
+    
+    public override string Issue => "Button click issue";
+    
+    [Test]
+    [Category(UITestCategories.Button)]
+    public void ButtonClickTriggersExpectedBehavior()
+    {
+        App.WaitForElement("TestButton");
+        App.Tap("TestButton");
+        VerifyScreenshot();
+    }
+}
 ```
-./build.ps1 -Script eng/devices/windows.cake --target=uitest-build
-./build.ps1 -Script eng/devices/windows.cake --target=uitest
+
+## Naming Conventions
+
+### File Naming Standards
+
+**Host App**: Issue{IssueNumber}.cs (e.g., Issue12345.cs)
+**Test Class**: Issue{IssueNumber}.cs (same name, different folder)
+**Screenshot**: {TestMethodName}.png
+
+### Class Naming Standards
+
+Both the host app class and test class should use Issue{IssueNumber} format, matching the filename.
+
+### Test Method Naming
+
+Use descriptive, action-based names that clearly indicate what the test validates.
+
+**Good Examples:**
+ButtonClickTriggersNavigation()
+CollectionViewDisplaysItems()
+EntryValidatesEmail()
+ImageRespectsAspectRatio()
+ModalPageShowsCorrectContent()
+
+**Bad Examples:**
+Test1()
+ButtonTest()
+TestIssue()
+DoTest()
+
+### AutomationId Naming
+
+Use clear, descriptive identifiers that indicate the purpose of the element.
+
+**Good Examples:**
+"LoginButton"
+"EmailEntry"
+"ProductList"
+"CloseModalButton"
+"TestImage"
+
+**Bad Examples:**
+"btn1"
+"test"
+"element"
+"item"
+
+### Constants and Variables
+
+Use descriptive names that explain purpose. Avoid abbreviations unless universally understood. Use PascalCase for constants and camelCase for local variables.
+
+```csharp
+const string LoginButtonId = "LoginButton";
+var emailEntryText = "test@example.com";
+var productCollection = App.WaitForElement("ProductList");
 ```
 
-Catalyst
+## Base Class Inheritance
+
+### _IssuesUITest: For Issue Reproduction Tests
+
+Use for GitHub issue reproductions. Provides App instance and common functionality. Handles platform-specific setup automatically.
+
+### TestContentPage: For Host App Pages
+
+Simpler than ContentPage for test scenarios. Override Init() instead of constructor. Better for test isolation.
+
+### ContentPage: For Complex Scenarios
+
+Use when you need full page lifecycle. Provides more control over initialization timing.
+
+### Inheritance Hierarchy
+
+_IssuesUITest handles platform detection, provides App property, manages common setup and teardown, and includes screenshot utilities.
+
+TestContentPage provides simplified page creation with Init() override point, test-focused lifecycle, and better isolation.
+
+### Constructor Pattern
+```csharp
+// Correct pattern: always pass TestDevice to base
+public Issue12345(TestDevice testDevice) : base(testDevice) { }
+
+// Required property override
+public override string Issue => "Descriptive issue title";
+
+// Standard test method pattern
+[Test]
+[Category(UITestCategories.ControlName)]
+public void TestMethodName()
+{
+    // Test implementation
+}
 ```
-./build.ps1 -Script eng/devices/catalyst.cake --target=dotnet-samples --catalyst --verbosity=diagnostic --usenuget=false
-./build.ps1 -Script eng/devices/catalyst.cake --target=uitest --apiversion="10.13" --configuration="Release" --device=mac
+
+## Assertion Strategies
+
+### VerifyScreenshot() - Primary Recommendation
+
+VerifyScreenshot() is the most reliable cross-platform validation method. It catches visual regressions and works effectively for layout, styling, and content validation.
+
+```csharp
+App.WaitForElement("TestElement");
+VerifyScreenshot();
 ```
 
-### Additional Parameters
-
-#### Filter by specific tests
-
-[You can pass any of the filters that are compatible with `dotnet test`](https://learn.microsoft.com/dotnet/core/testing/selective-unit-tests?pivots=mstest)
-```
-dotnet cake eng/devices/android.cake --target=uitest --test-filter="TestCategory=Border"
+### Element Existence Checks
+```csharp
+App.WaitForElement("ElementId"); // Implicit assertion
 ```
 
-## From Xamarin.UITest to .NET MAUI Appium
+### Element State Validation
+```csharp
+var element = App.WaitForElement("Button");
+Assert.IsTrue(element.IsEnabled());
+```
 
-Below you can find an equivalent table between Xamarin.UITest and Appium.
+### Text Content Verification
+```csharp
+var label = App.WaitForElement("StatusLabel");
+var text = label.GetText();
+Assert.AreEqual("Expected Text", text);
+```
 
-| Action | Description |  Xamarin.UITest | Appium (.NET MAUI) | Example |
-|---|---|:---|:---|---|
-| Back | Navigate back. | public void Back (); | public void Back (); | `App.Back();` |
-| BackgroundApp | Send the currently running app for this session to the background. | - | public void BackgroundApp(); | `App.BackgroundApp();` |
-| ForegroundApp | If the application is already running then it will be brought to the foreground. | - | public void ForegroundApp(); | `App.ForegroundApp();` |
-| ClearText | Clears text. | public void ClearText (string marked); | public void ClearText (string marked); | `App.ClearText("AutomationId");` |
-| ClearText | Clears text from a matching element that supports it. | public void ClearText (Func&lt;Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppWebQuery&gt; query); | public void ClearText (IQuery query); |  |
-| DismissKeyboard | Hides keyboard if present | public void DismissKeyboard (); | public void DismissKeyboard (); | `App.DismissKeyboard();` |
-| IsKeyboardShown | Whether or not the soft keyboard is shown. | - | public bool IsKeyboardShown(); | `bool result = App.IsKeyboardShown();` |
-| DimissAlert | Dismisses the alert. | - | public void DimissAlert(); | `App.DimissAlert();` |
-| DoubleTap | Performs two quick tap / touch gestures. | public void DoubleTap (string marked); | public void DoubleTap (string marked); | `App.DoubleTap("AutomationId");` |
-| DoubleTap | Performs two quick tap / touch gestures on the matched element. If multiple elements are matched, the first one will be used. | public void DoubleTap (Func&lt;Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery&gt; query); | public void DoubleTap (IQuery query); |  |
-| DoubleClick | Performs two quick mouse clicks. | - | public void DoubleClick (string marked); | `App.DoubleClick("AutomationId");` |
-| DoubleTapCoordinates | Performs a quick double tap / touch gesture on the given coordinates. | public void DoubleTapCoordinates (float x, float y); | public void DoubleTapCoordinates (float x, float y); | `App.DoubleTapCoordinates(100, 100);` |
-| DragAnDrop | Drags the from element to the to element. | public void DragAndDrop (string from, string to); | public void DragAndDrop (string from, string to); | `App.DragAnDrop("from", "to");` |
-| DragAnDrop | Drags the from element to the to element. | public void DragAndDrop (Func&lt;Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery&gt; from, Func&lt;Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery&gt; to); | public void DragAndDrop (IQuery from, IQuery to); |  |
-| DragCoordinates | Performs a continuous drag gesture between 2 points. | public void DragCoordinates (float fromX, float fromY, float toX, float toY); | public void DragCoordinates (float fromX, float fromY, float toX, float toY); | `App.DragCoordinates(0, 0, 100, 100);` |
-| EnterText | Enters text into the currently focused element. | public void EnterText (string marked, string text); | public void EnterText (string marked, string text); | `App.EnterText("AutomationId", "Text");` |
-| EnterText | Enters text into a matching element that supports it. | public void EnterText (Func&lt;Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppWebQuery&gt; query, string text); | public void EnterText (IQuery query, string text); |  |
-| Flash | Highlights the results of the query by making them flash. | public Xamarin.UITest.Queries.AppResult[] Flash (Func&lt;Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery&gt; query = null); | - | - |
-| IncreaseStepper | Increases the value of a Stepper control. | - | public void IncreaseStepper(string marked); | `App.IncreaseStepper("AutomationId");` |
-| DecreaseStepper | Decreases the value of a Stepper control. | - | public void DecreaseStepper(string marked); | `App.DecreaseStepper("AutomationId");` |
-| Invoke | Invokes a method on the app's main activity for Android and app delegate for iOS. | public object Invoke (string methodName, object[] arguments); | - | - |
-LongPress | Performs a long mouse click on the matched element. | - | public static void LongPress(string element) | `App.LongPress("AutomationId");`
-Lock | Lock the screen. Functionality that's only available on Android and iOS. | - | public void Lock(); | `App.Lock();`
-Unlock | Unlock the screen. Functionality that's only available on Android and iOS. | - | public void Unlock(); | `App.Unlock();`
-Pan | Performs a pan gesture between 2 points. | - | public void Pan(float fromX, float fromY, float toX, float toY) | `App.Pan(0, 0, 100, 100);`
-PincToZoomIn | Performs a pinch gestures on the matched element to zoom the view in. | public void PinchToZoomIn (Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery> query, Nullable<TimeSpan> duration = null); | public void PinchToZoomIn (string marked, Nullable<TimeSpan> duration = null); | `App.PincToZoomIn("AutomationId");`
-PinchToZoomInCoordinates | Performs a pinch gestures to zoom the view in on the given coordinates. | public void PinchToZoomInCoordinates (float x, float y, Nullable<TimeSpan> duration); | public void PinchToZoomInCoordinates (float x, float y, Nullable<TimeSpan> duration); | `App.PinchToZoomInCoordinates(100, 100);`
-PincToZoomOut | Performs a pinch gestures on the matched element to zoom the view out. | public void PinchToZoomOut (Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery> query, Nullable<TimeSpan> duration = null); | public void PinchToZoomOut (string marked, Nullable<TimeSpan> duration = null); | `App.PincToZoomOut("AutomationId");`
-PinchToZoomOutCoordinates | Performs a pinch gestures to zoom the view in on the given coordinates. | public void PinchToZoomOutCoordinates (float x, float y, Nullable<TimeSpan> duration); | public void PinchToZoomOutCoordinates (float x, float y, Nullable<TimeSpan> duration); | `App.PinchToZoomOutCoordinates(100, 100);`
-PressEnter | Presses the enter key in the app. | public void PressEnter (); | public void PressEnter (); | `App.PressEnter();`
-PressVolumeDown | Presses the volume down button on the device. | public void PressVolumeDown (); | public void PressVolumeDown (); | `App.PressVolumeDown();`
-PressVoumeUp | Presses the volume up button on the device. | public void PressVolumeUp (); | public void PressVolumeUp (); | `App.PressVoumeUp();`
-Query | Queries web view objects using the fluent API. Defaults to only return view objects that are visible. | public Xamarin.UITest.Queries.AppWebResult[] Query (Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppWebQuery> query); | - | -
-QueryUntilPresent | Repeatedly executes a query until it returns a non-empty value or the specified retry count is reached. | public static T QueryUntilPresent(Func func, int retryCount = 10, int delayInMs = 2000); | public static T QueryUntilPresent(Func func, int retryCount = 10, int delayInMs = 2000); | `App.QueryUntilPresent(() => App.WaitForElement("success"));`
-QueryUntilNotPresent | Repeatedly executes a query until it returns a null value or the specified retry count is reached. | public static T QueryUntilNotPresent(Func func, int retryCount = 10, int delayInMs = 2000); | public static T QueryUntilNotPresent(Func func, int retryCount = 10, int delayInMs = 2000); |  
-Repl | Starts an interactive REPL (Read-Eval-Print-Loop) for app exploration and pauses test execution until it is closed. | public void Repl (); | - | -
-Screenshot | Takes a screenshot of the app in it's current state. | public System.IO.FileInfo Screenshot (string title); | public System.IO.FileInfo Screenshot (string title); | `App.Screenshot("Sample");`
-StartRecording | Start recording screen. Functionality that's only available on Android, iOS and Windows. | - | public void StartRecording(); | `App.StartRecording();`
-StopRecording | Stop recording screen. Functionality that's only available on Android, iOS and Windows. | - | public void StopRecording(); | `App.StopRecording();`
-SetLightMode | Sets light device's theme. | - | public void SetLightMode(); | `App.SetLightMode();`
-SetDarkMode | Sets dark device's theme. | - | public void SetDarkMode(); | `App.SetDarkMode();`
-ToggleWifi | Switch the state of the wifi service. Functionality that's only available on Android. | - | public void ToggleWifi(); | `App.ToggleWifi();`
-ToggleAirplane | Toggle airplane mode on device. Functionality that's only available on Android. | - | public void ToggleAirplane(); | `App.TogleAirplane();`
-VerifyScreenshot | Takes a screenshot and compare it pixel by pixel with a reference one using the specified name or the test name. | - | public void VerifyScreenshot(string? name = null); | `VerifyScreenshot();`
-ScrollDown | Scrolls down on the first element matching query. | public void ScrollDown (string withinMarked, Xamarin.UITest.ScrollStrategy strategy = Xamarin.UITest.ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); | public void ScrollDown(string marked, ScrollStrategy strategy = ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); | `App.ScrollDown("CollectionView", ScrollStrategy.Gesture, 0.5);`
-ScrollDownTo | Scroll down until an element that matches the toQuery is shown on the screen. | public void ScrollDownTo (Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery> toQuery, Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery> withinQuery = null, Xamarin.UITest.ScrollStrategy strategy = Xamarin.UITest.ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true, Nullable<TimeSpan> timeout = null); | public void ScrollDownTo (IQuery toQuery, string withinMarked, Xamarin.UITest.ScrollStrategy strategy = Xamarin.UITest.ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true, Nullable<TimeSpan> timeout = null); | -
-ScrollTo | Scroll until an element that matches the toMarkedis shown on the screen. | public void ScrollTo (string toMarked, string withinMarked = null, Xamarin.UITest.ScrollStrategy strategy = Xamarin.UITest.ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true, Nullable<TimeSpan> timeout = null); | public static void ScrollTo(string toElementId, bool down = true); | `App.ScrollTo("Item10", true);`
-ScrollUp | Scrolls up on the first element matching query. | public void ScrollUp (Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery> query = null, Xamarin.UITest.ScrollStrategy strategy = Xamarin.UITest.ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); | public static void ScrollUp(string marked, ScrollStrategy strategy = ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); | `App.ScrollUp("CollectionView", ScrollStrategy.Gesture, 0.5);`
-ScrollUpTo | Scroll up until an element that matches the toQuery is shown on the screen. | public void ScrollUpTo (Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery> toQuery, Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery> withinQuery = null, Xamarin.UITest.ScrollStrategy strategy = Xamarin.UITest.ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true, Nullable<TimeSpan> timeout = null); | public void ScrollUpTo (IQuery toQuery, string withinMarked, Xamarin.UITest.ScrollStrategy strategy = Xamarin.UITest.ScrollStrategy.Auto, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true, Nullable<TimeSpan> timeout = null); | -
-SetOrientationLandscape | Changes the device (iOS) or current activity (Android) orientation to landscape mode. | public void SetOrientationLandscape (); | public void SetOrientationLandscape (); | `App.SetOrientationLandscape();`
-SetOrientationPortrait | Changes the device (iOS) or current activity (Android) orientation to portrait mode. | public void SetOrientationPortrait (); | public void SetOrientationPortrait (); | `App.SetOrientationPortrait();`
-SetSliderValue | Sets the value of a slider element that matches marked. | public void SetSliderValue (string marked, double value); | public void SetSliderValue (string marked, double value); | `App.SetSliderValue("AutomationId", 4);`
-Shake | Simulate the device shaking. Functionality that's only available on iOS. | - | public void Shake(); | `App.Shake();`
-SwipeLeftToRight | Performs a left to right swipe gesture on an element matched by 'query'. | public void SwipeLeftToRight (Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppWebQuery> query, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); | - | -
-SwipeLeftToRight | Performs a left to right swipe gesture on the matching element. If multiple elements are matched, the first one will be used. | public void SwipeLeftToRight (string marked, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); | public void SwipeLeftToRight(double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); |  
-SwipeRightToLeft | Performs a right to left swipe gesture on an element matched by 'query'. | public void SwipeRightToLeft (Func<Xamarin.UITest.Queries.AppQuery,Xamarin.UITest.Queries.AppQuery> query, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); | - | -
-SwipeRightToLeft | Performs a right to left swipe gesture on the matching element. If multiple elements are matched, the first one will be used. | public void SwipeRightToLeft (string marked, double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); | public void SwipeRightToLeft(double swipePercentage = 0.67, int swipeSpeed = 500, bool withInertia = true); |  
-Tap | Performs a tap / touch gesture on the matched element. If multiple elements are matched, the first one will be used. | public void Tap (string marked); | public void Tap (string marked); | `App.Tap("AutomationId");`
-TapCoordinates | Performs a tap / touch gesture on the given coordinates. | public void TapCoordinates (float x, float y); | public void TapCoordinates (float x, float y); | `App.TapCoordinates(100, 100);`
-TouchAndHold | Performs a continuous touch gesture on the matched element. If multiple elements are matched, the first one will be used. | public void TouchAndHold (string marked); | public void TouchAndHold (string marked); | `App.TouchAndHold("AutomationId");`
-TouchAndHoldCoordinates | Performs a continuous touch gesture on the given coordinates. | public void TouchAndHoldCoordinates (float x, float y); | public void TouchAndHoldCoordinates (float x, float y); | `App.TouchAndHoldCoordinates(100, 100);`
-WaitFor | Generic wait function that will repeatly call the predicatefunction until it returns true. Throws a TimeoutExceptionif the predicate is not fullfilled within the time limit. | public void WaitFor (Func<bool> predicate, string timeoutMessage = "Timed out waiting...", Nullable<TimeSpan> timeout = null, Nullable<TimeSpan> retryFrequency = null, Nullable<TimeSpan> postTimeout = null); | - | -
-WaitForElement | Wait function that will repeatly query the app until a matching element is found. Throws a TimeoutExceptionif no element is found within the time limit. | public Xamarin.UITest.Queries.AppResult[] WaitForElement (string marked, string timeoutMessage = "Timed out waiting for element...", Nullable<TimeSpan> timeout = null, Nullable<TimeSpan> retryFrequency = null, Nullable<TimeSpan> postTimeout = null); | public IUElement WaitForElement (string marked, string timeoutMessage = "Timed out waiting for element...", Nullable<TimeSpan> timeout = null, Nullable<TimeSpan> retryFrequency = null, Nullable<TimeSpan> postTimeout = null); | `App.WaitForElement("AutomationId");`
-WaitForNoElement | Wait function that will repeatly query the app until a matching element is no longer found. Throws aTimeoutExceptionif the element is visible at the end of the time limit. | public void WaitForNoElement (string marked, string timeoutMessage = "Timed out waiting for no element...", Nullable<TimeSpan> timeout = null, Nullable<TimeSpan> retryFrequency = null, Nullable<TimeSpan> postTimeout = null); | public void WaitForNoElement (string marked, string timeoutMessage = "Timed out waiting for no element...", Nullable<TimeSpan> timeout = null, Nullable<TimeSpan> retryFrequency = null, Nullable<TimeSpan> postTimeout = null); | `App.WaitForNoElement("Selected: Item 1");`
+### Best Practices for Assertions
+
+**Do:**
+* Use `VerifyScreenshot()` as primary validation. 
+* Wait for elements before asserting. 
+* Use descriptive assertion messages. 
+* Test one concept per test method. 
+* Validate both positive and negative cases.
+
+**Don't:**
+* Assert immediately without waiting. 
+* Use `Thread.Sleep()` instead of proper waits. 
+* Test multiple unrelated concepts in one test. 
+* Skip assertions (tests should validate something). 
+* Rely solely on element existence without visual validation.
+
+## Wait Strategies
+
+### WaitForElement - Primary Wait Method
+
+WaitForElement is the most commonly used wait strategy. It repeatedly queries until the element appears or timeout occurs.
+
+```csharp
+App.WaitForElement("ButtonId");
+App.WaitForElement("ButtonId", "Button not found", timeout: TimeSpan.FromSeconds(10));
+```
+
+### WaitForNoElement - Negative Wait
+
+Use when verifying an element has disappeared.
+
+```csharp
+App.WaitForNoElement("LoadingSpinner");
+App.WaitForNoElement("ErrorMessage", timeout: TimeSpan.FromSeconds(5));
+```
+
+### WaitFor - Custom Condition Wait
+
+Use for complex conditions that can't be expressed as simple element queries.
+
+```csharp
+App.WaitFor(() => 
+{
+    var element = App.Query("Counter").FirstOrDefault();
+    return element != null && element.Text == "10";
+}, "Counter did not reach 10");
+```
+
+### QueryUntilPresent - Polling Wait
+
+Repeatedly executes a query until it returns a non-empty value.
+
+```csharp
+App.QueryUntilPresent(() => App.WaitForElement("success"), retryCount: 10, delayInMs: 2000);
+```
+
+### Wait Strategy Best Practices
+
+**Do:**
+Always wait before interacting with elements. Use appropriate timeout values for your scenarios. Add descriptive timeout messages. Use WaitForElement as the default strategy. Chain waits for sequential UI updates.
+
+**Don't:**
+Use `Thread.Sleep()` for timing (it's not reliable). Wait for fixed durations instead of conditions. Ignore timeout exceptions without investigation. Use excessively long timeout values. Wait unnecessarily when elements are already present.
+
+### Common Wait Patterns
+
+**Pattern 1: Wait Before Interaction**
+```csharp
+App.WaitForElement("Button");
+App.Tap("Button");
+```
+
+**Pattern 2: Wait After Action**
+```csharp
+App.Tap("SubmitButton");
+App.WaitForElement("SuccessMessage");
+```
+
+**Pattern 3: Wait for State Change**
+```csharp
+App.Tap("ToggleButton");
+App.WaitFor(() => 
+{
+    var element = App.Query("ToggleButton").FirstOrDefault();
+    return element?.Text == "On";
+});
+```
+
+**Pattern 4: Complex Sequence**
+```csharp
+App.WaitForElement("InitialPage");
+App.Tap("NavigateButton");
+App.WaitForNoElement("InitialPage");
+App.WaitForElement("SecondPage");
+```
+
+## Test Categories
+
+### Available Categories
+
+**UITestCategories.Button**: Button-related tests
+**UITestCategories.CollectionView**: CollectionView tests
+**UITestCategories.Entry**: Entry control tests
+**UITestCategories.Label**: Label control tests
+**UITestCategories.Layout**: Layout-related tests
+**UITestCategories.Navigation**: Navigation tests
+**UITestCategories.Performance**: Performance-focused tests
+**UITestCategories.TabbedPage**: TabbedPage tests
+**UITestCategories.WebView**: WebView tests
+
+### Category Application
+
+Apply categories that match the primary control being tested. For tests involving multiple controls, use the most relevant category. Add multiple categories only when the test explicitly validates multiple control types.
+
+```csharp
+[Test]
+[Category(UITestCategories.Button)]
+[Category(UITestCategories.Navigation)]
+public void ButtonNavigatesToNewPage()
+{
+    // Test implementation
+}
+```
+
+## AutomationId Guidelines
+
+### AutomationId Purpose
+
+AutomationId serves as the primary mechanism for identifying UI elements in tests. It provides a stable, platform-independent way to locate elements. Every interactive element that needs to be tested should have an AutomationId.
+
+### Setting AutomationId
+
+**XAML:**
+```xml
+<Button Text="Click Me" AutomationId="TestButton" />
+<Entry Placeholder="Email" AutomationId="EmailEntry" />
+```
+
+**Code:**
+```csharp
+var button = new Button 
+{ 
+    Text = "Click Me", 
+    AutomationId = "TestButton" 
+};
+```
+
+### AutomationId Best Practices
+
+**Do:**
+* Always set AutomationId on testable elements. 
+* Use descriptive, meaningful identifiers. 
+* Keep IDs consistent across test runs. 
+* Use unique IDs within the same view. 
+* Document complex ID schemes.
+
+**Don't:**
+* Use generic IDs like "button1" or "test". 
+* Reuse the same ID for different elements. 
+* Include spaces or special characters. 
+* Change IDs between test runs. 
+* Rely on Text property for identification.
+
+## Testing Patterns and Anti-Patterns
+
+### Recommended Patterns
+
+**Pattern: Arrange-Act-Assert Structure**
+```csharp
+[Test]
+public void ButtonClickUpdatesLabel()
+{
+    // Arrange
+    App.WaitForElement("TestButton");
+    
+    // Act
+    App.Tap("TestButton");
+    
+    // Assert
+    VerifyScreenshot();
+}
+```
+
+**Pattern: Page Object Helpers**
+```csharp
+private void NavigateToSettings()
+{
+    App.WaitForElement("MenuButton");
+    App.Tap("MenuButton");
+    App.WaitForElement("SettingsOption");
+    App.Tap("SettingsOption");
+}
+
+[Test]
+public void SettingsPageDisplaysCorrectly()
+{
+    NavigateToSettings();
+    VerifyScreenshot();
+}
+```
+
+**Pattern: Data-Driven Tests**
+```csharp
+[TestCase("portrait")]
+[TestCase("landscape")]
+public void LayoutWorksInOrientation(string orientation)
+{
+    if (orientation == "landscape")
+        App.SetOrientationLandscape();
+    else
+        App.SetOrientationPortrait();
+        
+    App.WaitForElement("ContentView");
+    VerifyScreenshot($"Layout_{orientation}");
+}
+```
+
+### Anti-Patterns to Avoid
+
+**Anti-Pattern: Hard-Coded Delays**
+```csharp
+// Bad
+App.Tap("Button");
+Thread.Sleep(2000); // Don't do this
+VerifyScreenshot();
+
+// Good
+App.Tap("Button");
+App.WaitForElement("ResultLabel");
+VerifyScreenshot();
+```
+
+**Anti-Pattern: Testing Multiple Concerns**
+```csharp
+// Bad - tests too many things
+[Test]
+public void TestEverything()
+{
+    App.Tap("Button1");
+    VerifyScreenshot();
+    App.Tap("Button2");
+    VerifyScreenshot();
+    App.EnterText("Entry", "text");
+    VerifyScreenshot();
+}
+
+// Good - focused tests
+[Test]
+public void Button1TriggersExpectedBehavior()
+{
+    App.Tap("Button1");
+    VerifyScreenshot();
+}
+
+[Test]
+public void Button2TriggersExpectedBehavior()
+{
+    App.Tap("Button2");
+    VerifyScreenshot();
+}
+```
+
+**Anti-Pattern: Fragile Element Selection**
+```csharp
+// Bad - relying on text that might change
+App.Tap("Click Me");
+
+// Good - using stable AutomationId
+App.Tap("SubmitButton");
+```
+
+## Performance Guidelines
+
+### Performance Testing Principles
+
+* Focus on UI responsiveness rather than absolute timing. 
+* Test with realistic data volumes. 
+* Measure relative performance between test runs. 
+* Identify performance regressions early.
+
+### Performance Test Example
+```csharp
+[Test]
+[Category(UITestCategories.Performance)]
+public void LargeDataSetLoadsQuickly()
+{
+    App.WaitForElement("LoadDataButton");
+    App.Tap("LoadDataButton");
+    
+    // Verify UI remains responsive
+    App.WaitForElement("DataList", timeout: TimeSpan.FromSeconds(5));
+    VerifyScreenshot();
+}
+```
+
+### Optimization Strategies
+
+* Minimize unnecessary waits. 
+* Reuse app instances when possible. 
+* Keep test data sets reasonable but realistic. 
+* Use categories to separate performance tests. 
+* Profile tests to identify bottlenecks.
+
+## Debugging Guidelines
+
+### Common Issues and Solutions
+
+**Issue: Element Not Found**
+Solution: Verify AutomationId is set correctly. Check if element is actually visible on screen. Increase timeout if element takes time to appear. Use App.Screenshot() to see current state.
+
+**Issue: Test Flakiness**
+Solution: Replace Thread.Sleep with proper waits. Increase timeout values if needed. Verify test isolation (tests don't depend on each other). Check for race conditions in app code.
+
+**Issue: Screenshot Mismatch**
+Solution: Run test locally to update baseline screenshot. Check for platform-specific rendering differences. Verify test runs in consistent environment. Look for animation timing issues.
+
+### Debugging Techniques
+
+Use App.Screenshot("debug") to capture intermediate states. Add Console.WriteLine for test flow visibility. Run tests individually to isolate failures. Check test logs for timeout and exception messages. Verify app is in expected state before assertions.
+
+## Available API Methods
+
+### Core Interaction Methods
+
+**Tap**: Performs a tap or touch gesture on the matched element.
+```csharp
+App.Tap("AutomationId");
+```
+
+**TapCoordinates**: Performs a tap or touch gesture on given coordinates.
+```csharp
+App.TapCoordinates(100, 100);
+```
+
+**EnterText**: Types text into the matched element.
+```csharp
+App.EnterText("EmailEntry", "test@example.com");
+```
+
+**ClearText**: Clears the text from the matched element.
+```csharp
+App.ClearText("EmailEntry");
+```
+
+**DismissKeyboard**: Dismisses the keyboard if it is visible.
+```csharp
+App.DismissKeyboard();
+```
+
+**PressEnter**: Presses the enter key in the app.
+```csharp
+App.PressEnter();
+```
+
+### Wait Methods
+
+**WaitForElement**: Wait repeatedly until a matching element is found. Throws TimeoutException if not found within time limit.
+```csharp
+App.WaitForElement("AutomationId");
+```
+
+**WaitForNoElement**: Wait repeatedly until a matching element is no longer found. Throws TimeoutException if element is still visible at end of time limit.
+```csharp
+App.WaitForNoElement("Selected: Item 1");
+```
+
+**WaitFor**: Generic wait function that repeatedly calls the predicate function until it returns true.
+```csharp
+App.WaitFor(() => condition, "Timed out waiting...");
+```
+
+**QueryUntilPresent**: Repeatedly executes a query until it returns a non-empty value or the specified retry count is reached.
+```csharp
+App.QueryUntilPresent(() => App.WaitForElement("success"), retryCount: 10, delayInMs: 2000);
+```
+
+**QueryUntilNotPresent**: Repeatedly executes a query until it returns a null value or the specified retry count is reached.
+```csharp
+App.QueryUntilNotPresent(() => condition, retryCount: 10, delayInMs: 2000);
+```
+
+### Gesture Methods
+
+**LongPress**: Performs a long mouse click on the matched element.
+```csharp
+App.LongPress("AutomationId");
+```
+
+**TouchAndHold**: Performs a continuous touch gesture on the matched element.
+```csharp
+App.TouchAndHold("AutomationId");
+```
+
+**TouchAndHoldCoordinates**: Performs a continuous touch gesture on given coordinates.
+```csharp
+App.TouchAndHoldCoordinates(100, 100);
+```
+
+**SwipeLeftToRight**: Performs a left to right swipe gesture on the matching element.
+```csharp
+App.SwipeLeftToRight();
+```
+
+**SwipeRightToLeft**: Performs a right to left swipe gesture on the matching element.
+```csharp
+App.SwipeRightToLeft();
+```
+
+**Pan**: Performs a pan gesture between 2 points.
+```csharp
+App.Pan(0, 0, 100, 100);
+```
+
+### Scroll Methods
+
+**ScrollDown**: Scrolls down on the first element matching query.
+```csharp
+App.ScrollDown("CollectionView", ScrollStrategy.Gesture, 0.5);
+```
+
+**ScrollUp**: Scrolls up on the first element matching query.
+```csharp
+App.ScrollUp("CollectionView", ScrollStrategy.Gesture, 0.5);
+```
+
+**ScrollTo**: Scroll until an element that matches the toMarked is shown on the screen.
+```csharp
+App.ScrollTo("Item10", true);
+```
+
+### Pinch and Zoom Methods
+
+**PinchToZoomIn**: Performs a pinch gesture on the matched element to zoom the view in.
+```csharp
+App.PinchToZoomIn("AutomationId");
+```
+
+**PinchToZoomInCoordinates**: Performs a pinch gesture to zoom the view in on given coordinates.
+```csharp
+App.PinchToZoomInCoordinates(100, 100);
+```
+
+**PinchToZoomOut**: Performs a pinch gesture on the matched element to zoom the view out.
+```csharp
+App.PinchToZoomOut("AutomationId");
+```
+
+**PinchToZoomOutCoordinates**: Performs a pinch gesture to zoom the view out on given coordinates.
+```csharp
+App.PinchToZoomOutCoordinates(100, 100);
+```
+
+### Control-Specific Methods
+
+**SetSliderValue**: Sets the value of a slider element that matches marked.
+```csharp
+App.SetSliderValue("AutomationId", 4);
+```
+
+**IncreaseStepper**: Increases the value of a Stepper control.
+```csharp
+App.IncreaseStepper("AutomationId");
+```
+
+**DecreaseStepper**: Decreases the value of a Stepper control.
+```csharp
+App.DecreaseStepper("AutomationId");
+```
+
+### Device Methods
+
+**SetOrientationLandscape**: Changes the device orientation to landscape mode.
+```csharp
+App.SetOrientationLandscape();
+```
+
+**SetOrientationPortrait**: Changes the device orientation to portrait mode.
+```csharp
+App.SetOrientationPortrait();
+```
+
+**Lock**: Lock the screen. Only available on Android and iOS.
+```csharp
+App.Lock();
+```
+
+**Unlock**: Unlock the screen. Only available on Android and iOS.
+```csharp
+App.Unlock();
+```
+
+**PressVolumeDown**: Presses the volume down button on the device.
+```csharp
+App.PressVolumeDown();
+```
+
+**PressVolumeUp**: Presses the volume up button on the device.
+```csharp
+App.PressVolumeUp();
+```
+
+**Shake**: Simulate the device shaking. Only available on iOS.
+```csharp
+App.Shake();
+```
+
+### Theme Methods
+
+**SetLightMode**: Sets light device theme.
+```csharp
+App.SetLightMode();
+```
+
+**SetDarkMode**: Sets dark device theme.
+```csharp
+App.SetDarkMode();
+```
+
+### Recording and Screenshot Methods
+
+**Screenshot**: Takes a screenshot of the app in its current state.
+```csharp
+App.Screenshot("Sample");
+```
+
+**VerifyScreenshot**: Takes a screenshot and compares it pixel by pixel with a reference one using the specified name or the test name.
+```csharp
+VerifyScreenshot();
+```
+
+**StartRecording**: Start recording screen. Only available on Android, iOS, and Windows.
+```csharp
+App.StartRecording();
+```
+
+**StopRecording**: Stop recording screen. Only available on Android, iOS, and Windows.
+```csharp
+App.StopRecording();
+```
+
+### Android-Specific Methods
+
+**ToggleWifi**: Switch the state of the wifi service. Only available on Android.
+```csharp
+App.ToggleWifi();
+```
+
+**ToggleAirplane**: Toggle airplane mode on device. Only available on Android.
+```csharp
+App.ToggleAirplane();
+```
+
+## Basic Test Template
+
+### Simple Host App Page
+```csharp
+using Microsoft.Maui.Controls;
+using Microsoft.Maui.Controls.Xaml;
+
+namespace Microsoft.Maui.TestCases.Tests.Issues;
+
+[Issue(IssueTracker.Github, 12345, "Button click does not work", PlatformAffected.All)]
+public class Issue12345 : TestContentPage
+{
+    protected override void Init()
+    {
+        Content = new StackLayout
+        {
+            Children =
+            {
+                new Label 
+                { 
+                    Text = "Test Label",
+                    AutomationId = "TestLabel"
+                },
+                new Button
+                {
+                    Text = "Click Me",
+                    AutomationId = "TestButton",
+                    Clicked = (s, e) =>
+                    {
+                        ((Label)((StackLayout)Content).Children[0]).Text = "Button Clicked!";
+                    }
+                }
+            }
+        };
+    }
+}
+```
+
+### Simple Test Class
+```csharp
+using NUnit.Framework;
+using UITest.Appium;
+using UITest.Core;
+
+namespace Microsoft.Maui.TestCases.Tests.Issues;
+
+public class Issue12345 : _IssuesUITest
+{
+    public Issue12345(TestDevice testDevice) : base(testDevice) { }
+    
+    public override string Issue => "Button click does not work";
+
+    [Test]
+    [Category(UITestCategories.Button)]
+    public void ButtonClickUpdatesLabel()
+    {
+        App.WaitForElement("TestButton");
+        App.Tap("TestButton");
+        VerifyScreenshot();
+    }
+}
+```
+
+## Complex Test Template
+
+### Advanced Host App with Multiple Features
+```csharp
+using System.Collections.ObjectModel;
+using Microsoft.Maui.Controls;
+
+namespace Microsoft.Maui.TestCases.Tests.Issues;
+
+[Issue(IssueTracker.Github, 54321, "CollectionView selection issues", PlatformAffected.All)]
+public class Issue54321 : ContentPage
+{
+    public ObservableCollection<TestItem> Items { get; set; }
+    
+    public Issue54321()
+    {
+        Items = new ObservableCollection<TestItem>
+        {
+            new TestItem { Name = "Item 1" },
+            new TestItem { Name = "Item 2" },
+            new TestItem { Name = "Item 3" }
+        };
+        
+        var collectionView = new CollectionView
+        {
+            AutomationId = "TestCollectionView",
+            SelectionMode = SelectionMode.Multiple,
+            ItemsSource = Items,
+            ItemTemplate = new DataTemplate(() =>
+            {
+                var grid = new Grid
+                {
+                    ColumnDefinitions = 
+                    {
+                        new ColumnDefinition { Width = GridLength.Star },
+                        new ColumnDefinition { Width = GridLength.Auto }
+                    }
+                };
+                
+                var label = new Label();
+                label.SetBinding(Label.TextProperty, "Name");
+                Grid.SetColumn(label, 0);
+                
+                var button = new Button 
+                { 
+                    Text = "Action",
+                    AutomationId = "ItemActionButton"
+                };
+                Grid.SetColumn(button, 1);
+                
+                grid.Children.Add(label);
+                grid.Children.Add(button);
+                
+                return grid;
+            })
+        };
+        
+        var refreshView = new RefreshView
+        {
+            AutomationId = "RefreshView",
+            Content = collectionView
+        };
+        
+        Content = new StackLayout
+        {
+            Children =
+            {
+                new Label 
+                { 
+                    Text = "Complex Test Scenario",
+                    AutomationId = "HeaderLabel"
+                },
+                new Button
+                {
+                    Text = "Add Item",
+                    AutomationId = "AddItemButton",
+                    Command = new Command(() => 
+                    {
+                        Items.Add(new TestItem { Name = $"Item {Items.Count + 1}" });
+                    })
+                },
+                new Button
+                {
+                    Text = "Clear Selection",
+                    AutomationId = "ClearSelectionButton",
+                    Command = new Command(() => 
+                    {
+                        collectionView.SelectedItems?.Clear();
+                    })
+                },
+                refreshView
+            }
+        };
+    }
+    
+    public class TestItem
+    {
+        public string Name { get; set; }
+        public bool IsSelected { get; set; }
+    }
+}
+```
+
+### Advanced Test Class with Multiple Patterns
+```csharp
+using NUnit.Framework;
+using UITest.Appium;
+using UITest.Core;
+
+namespace Microsoft.Maui.TestCases.Tests.Issues;
+
+public class Issue54321 : _IssuesUITest
+{
+    public Issue54321(TestDevice testDevice) : base(testDevice) { }
+    
+    public override string Issue => "CollectionView with complex interactions";
+
+    [Test]
+    [Category(UITestCategories.CollectionView)]
+    public void CollectionViewDisplaysItemsCorrectly()
+    {
+        App.WaitForElement("TestCollectionView");
+        App.WaitForElement("HeaderLabel");
+        VerifyScreenshot();
+    }
+    
+    [Test]
+    [Category(UITestCategories.CollectionView)]
+    public void AddItemIncreasesCollectionCount()
+    {
+        App.WaitForElement("AddItemButton");
+        App.Tap("AddItemButton");
+        App.Tap("AddItemButton");
+        VerifyScreenshot();
+    }
+    
+    [Test]
+    [Category(UITestCategories.CollectionView)]
+    public void SelectionCanBeCleared()
+    {
+        App.WaitForElement("TestCollectionView");
+        SelectMultipleItems();
+        App.Tap("ClearSelectionButton");
+        VerifyScreenshot();
+    }
+    
+    [Test]
+    [Category(UITestCategories.CollectionView)]
+    public void RefreshViewWorksCorrectly()
+    {
+        App.WaitForElement("RefreshView");
+        App.SwipeDown("RefreshView");
+        App.WaitForElement("TestCollectionView");
+        VerifyScreenshot();
+    }
+    
+    [Test]
+    [Category(UITestCategories.Button)]
+    public void ItemActionButtonsAreClickable()
+    {
+        App.WaitForElement("ItemActionButton");
+        App.Tap("ItemActionButton");
+        VerifyScreenshot();
+    }
+    
+    private void SelectMultipleItems()
+    {
+        App.WaitForElement("TestCollectionView");
+        var testDevice = App.GetTestDevice();
+        
+        if (testDevice == TestDevice.Android)
+        {
+            App.LongPress("Item 1");
+            App.Tap("Item 2");
+        }
+        else
+        {
+            App.Tap("Item 1");
+            App.Tap("Item 2");
+        }
+    }
+    
+    [Test]
+    [Category(UITestCategories.CollectionView)]
+    [TestCase("portrait")]
+    [TestCase("landscape")]
+    public void CollectionViewWorksInBothOrientations(string orientation)
+    {
+        App.WaitForElement("TestCollectionView");
+        
+        if (orientation == "landscape")
+            App.SetOrientationLandscape();
+        else
+            App.SetOrientationPortrait();
+            
+        App.WaitForElement("TestCollectionView");
+        VerifyScreenshot($"CollectionView_{orientation}");
+    }
+    
+    [Test]
+    [Category(UITestCategories.Performance)]
+    public void LargeDataSetPerformance()
+    {
+        App.WaitForElement("AddItemButton");
+        
+        for (int i = 0; i < 20; i++)
+        {
+            App.Tap("AddItemButton");
+        }
+        
+        App.WaitForElement("TestCollectionView");
+        VerifyScreenshot();
+    }
+}
+```
+
+## Advanced Patterns
+
+### Platform-Specific Logic
+Handle platform differences explicitly in tests.
+```csharp
+private void HandlePlatformSpecificBehavior()
+{
+    var testDevice = App.GetTestDevice();
+    
+    switch (testDevice)
+    {
+        case TestDevice.Android:
+            // Android-specific interaction
+            break;
+        case TestDevice.iOS:
+            // iOS-specific interaction
+            break;
+    }
+}
+```
+
+### Custom Screenshot Naming
+Create different expected screenshots per scenario for parameterized tests.
+```csharp
+VerifyScreenshot($"CollectionView_{orientation}");
+```
 
 ## Troubleshooting
 
-### The local appium server has not been started
-- Try starting `appium` from the command line to get a better error message
-`node /usr/local/lib/node_modules/appium/build/lib/main.js`
+### The Local Appium Server Has Not Been Started
+
+Try starting `appium` from the command line to get a better error message:
+```
+node /usr/local/lib/node_modules/appium/build/lib/main.js
+```
+
+This will provide detailed information about what might be preventing Appium from starting correctly.
