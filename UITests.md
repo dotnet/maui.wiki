@@ -313,10 +313,18 @@ App.QueryUntilPresent(() => App.WaitForElement("success"), retryCount: 10, delay
 ### Wait Strategy Best Practices
 
 **Do:**
-Always wait before interacting with elements. Use appropriate timeout values for your scenarios. Add descriptive timeout messages. Use WaitForElement as the default strategy. Chain waits for sequential UI updates.
+* Always wait before interacting with elements. 
+* Use appropriate timeout values for your scenarios. 
+* Add descriptive timeout messages. 
+* Use WaitForElement as the default strategy. 
+* Chain waits for sequential UI updates.
 
 **Don't:**
-Use `Thread.Sleep()` for timing (it's not reliable). Wait for fixed durations instead of conditions. Ignore timeout exceptions without investigation. Use excessively long timeout values. Wait unnecessarily when elements are already present.
+* Use `Thread.Sleep()` for timing (it's not reliable). 
+* Wait for fixed durations instead of conditions. 
+* Ignore timeout exceptions without investigation. 
+* Use excessively long timeout values. 
+* Wait unnecessarily when elements are already present.
 
 ### Common Wait Patterns
 
@@ -354,15 +362,15 @@ App.WaitForElement("SecondPage");
 
 ### Available Categories
 
-**UITestCategories.Button**: Button-related tests
-**UITestCategories.CollectionView**: CollectionView tests
-**UITestCategories.Entry**: Entry control tests
-**UITestCategories.Label**: Label control tests
-**UITestCategories.Layout**: Layout-related tests
-**UITestCategories.Navigation**: Navigation tests
-**UITestCategories.Performance**: Performance-focused tests
-**UITestCategories.TabbedPage**: TabbedPage tests
-**UITestCategories.WebView**: WebView tests
+* **UITestCategories.Button**: Button-related tests
+* **UITestCategories.CollectionView**: CollectionView tests
+* **UITestCategories.Entry**: Entry control tests
+* **UITestCategories.Label**: Label control tests
+* **UITestCategories.Layout**: Layout-related tests
+* **UITestCategories.Navigation**: Navigation tests
+* **UITestCategories.Performance**: Performance-focused tests
+* **UITestCategories.TabbedPage**: TabbedPage tests
+* **UITestCategories.WebView**: WebView tests
 
 ### Category Application
 
