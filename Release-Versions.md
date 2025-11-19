@@ -10,5 +10,5 @@ To see the version of WinAppSDK that we depend on, you can check the NuGet depen
 ### Android Release Information 
 https://github.com/dotnet/android/releases
 
-### iOS Release Information
+### iOS / Mac Catalyst Release Information
 https://github.com/dotnet/macios/releases
