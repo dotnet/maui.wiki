@@ -27,4 +27,4 @@ Do you have questions? Do not worry, we have prepared a complete [FAQ](https://g
 
 ## Feedback
 
-We'd love to hear from you about .NET MAUI, as well as where you'd like to see the platform improve! Please send feedback to [.NET MAUI PM](mailto:mauipm@microsoft.com)s.
+We'd love to hear from you about .NET MAUI, as well as where you'd like to see the platform improve! Please send feedback to [.NET MAUI PMs](mailto:mauipm@microsoft.com).
