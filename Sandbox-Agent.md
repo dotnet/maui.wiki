@@ -6,7 +6,6 @@ The **Sandbox Agent** is a specialized AI assistant for working with the .NET MA
 - **Copilot CLI**: [GitHub Copilot CLI](https://github.com/github/copilot-cli)
 
 ---
-u
 ## What It Does
 
 The Sandbox Agent:
