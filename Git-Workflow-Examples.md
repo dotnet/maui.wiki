@@ -1,6 +1,8 @@
 ## Fixing Merge Conflicts on your PR
 For MAUI pull requests (PRs), we prefer using rebase instead of merge. Rebasing creates a clean, linear commit history by applying your changes on top of the latest changes from the base branch. This approach avoids unnecessary merge commits, making the history easier to read, review, and debug. A clean history also simplifies operations such as bisects and rollbacks, leading to a smoother integration process.
 
+[Using Copilot to Work with Git](https://github.com/dotnet/maui/wiki/Using-Copilot-to-Work-with-Git)
+
 ## 1. Basic Rebase
 
 To rebase your current branch onto another branch (e.g., `main`):
