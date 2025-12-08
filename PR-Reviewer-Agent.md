@@ -129,10 +129,10 @@ review PR #12345 and verify:
 
 ## What the PR Reviewer Does NOT Do
 
-- ❌ **Write comprehensive test suites** - For that, use [UI Test Coding Agent](uitest-coding-agent.md)
+- ❌ **Write comprehensive test suites** - For that, use [UI Test Coding Agent](https://github.com/dotnet/maui/wiki/UI-Test-Coding-Agent)
   - This agent CAN create targeted edge case tests during validation
   - But won't write full test infrastructure or debug test frameworks
-- ❌ **Quick manual testing** - For exploratory testing without deep analysis, use [Sandbox Agent](sandbox-agent.md)
+- ❌ **Quick manual testing** - For exploratory testing without deep analysis, use [Sandbox Agent](https://github.com/dotnet/maui/wiki/Sandbox-Agent)
   - This agent does thorough analysis before testing
   - Sandbox is better for "just try it out" scenarios
 
