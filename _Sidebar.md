@@ -15,6 +15,14 @@ Getting Started
 - [Windows Install](https://docs.microsoft.com/dotnet/maui/get-started/installation)
 - [macOS Install](https://learn.microsoft.com/dotnet/maui/get-started/installation?tabs=vsmac)
 
+Using AI to Work on .NET MAUI
+========
+- [Overview](https://github.com/dotnet/maui/wiki/Using-AI-to-Work-on-.NET-MAUI) - Getting started with AI tools for .NET MAUI development
+- [PR Reviewer Agent](https://github.com/dotnet/maui/wiki/PR-Reviewer-Agent) - Conduct thorough code reviews with hands-on testing validation
+- [Sandbox Agent](https://github.com/dotnet/maui/wiki/Sandbox-Agent) - Test and validate PR functionality with automated deployment
+- [UI Test Coding Agent](https://github.com/dotnet/maui/wiki/UI-Test-Coding-Agent) - Write new UI tests with proper syntax and conventions
+- [Using Copilot to Work with Git](https://github.com/dotnet/maui/wiki/Using-Copilot-to-Work-with-Git) - Let Copilot handle commits, rebasing, squashing, and PR descriptions
+
 When things go wrong
 ========
 - [Profiling .NET MAUI Apps](https://github.com/dotnet/maui/wiki/Profiling-.NET-MAUI-Apps)
