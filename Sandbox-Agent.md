@@ -1,5 +1,3 @@
-# Sandbox Agent
-
 The **Sandbox Agent** is a specialized AI assistant for working with the .NET MAUI Sandbox app to test, validate, and experiment with MAUI features through automated deployment and testing.
 
 ## How to Use This Agent
