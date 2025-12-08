@@ -6,7 +6,7 @@ The **Sandbox Agent** is a specialized AI assistant for working with the .NET MA
 - **Copilot CLI**: [GitHub Copilot CLI](https://github.com/github/copilot-cli)
 
 ---
-
+u
 ## What It Does
 
 The Sandbox Agent:
@@ -29,7 +29,7 @@ Use the Sandbox Agent when:
 - **You want to iteratively fix an issue** - reproduce → fix → test → repeat until solved
 - You're ready to convert a working Sandbox scenario into proper UI tests
 
-**Note**: The Sandbox Agent focuses on *functional testing*, not code review. For reviewing code quality, use the [PR Reviewer](pr-reviewer.md) instead.
+**Note**: The Sandbox Agent focuses on *functional testing*, not code review. For reviewing code quality, use the [PR Reviewer](https://github.com/dotnet/maui/wiki/PR-Reviewer-Agent) instead.
 
 ## Example Prompts
 
