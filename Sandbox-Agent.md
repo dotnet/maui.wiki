@@ -466,3 +466,403 @@ rm -rf CustomAgentLogsTmp/Sandbox/
 ```
 
 Only clean up when you're done with this test cycle and want to start fresh.
+
+# How the Sandbox Agent Uses RunAppiumTest Script to Run Tests
+
+## Overview: The Complete Workflow
+
+The sandbox-agent uses a **multi-step automated workflow** to test MAUI apps. Here's the complete flow:
+
+```mermaid
+flowchart TD
+    A[1. Agent Updates MainPage.xaml] --> B[2. Agent Creates RunWithAppiumTest.cs]
+    B --> C[3. Run BuildAndRunSandbox.ps1]
+    C --> D[4. Script Orchestrates Everything]
+    D --> E[Build & Deploy]
+    D --> F[Start Appium]
+    D --> G[Run Test]
+    D --> H[Capture Logs]
+```
+
+**Detailed Steps:**
+
+1. **Agent Updates MainPage.xaml[.cs]**
+   - Creates test scenario (UI elements, event handlers)
+   - Adds AutomationIds to elements for Appium to find
+
+2. **Agent Creates RunWithAppiumTest.cs**
+   - Copies from template
+   - Updates to match MainPage AutomationIds
+   - Adds test logic (tap buttons, verify labels, etc.)
+   - Saves to: `CustomAgentLogsTmp/Sandbox/RunWithAppiumTest.cs`
+
+3. **User/Agent Runs BuildAndRunSandbox.ps1**
+   ```powershell
+   pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform android
+   ```
+
+4. **BuildAndRunSandbox.ps1 Orchestrates Everything**
+   - Validates prerequisites
+   - Starts device/emulator
+   - Builds and deploys app
+   - Starts Appium server
+   - Runs Appium test
+   - Captures logs
+
+---
+
+## Step-by-Step: How BuildAndRunSandbox.ps1 Works
+
+### Phase 1: Setup & Validation 🔧
+
+**Directory Structure:**
+```
+CustomAgentLogsTmp/Sandbox/
+├── RunWithAppiumTest.cs     # Agent creates this
+├── appium.log               # Created by script
+├── android-device.log       # Created by script
+└── *.png                    # Screenshots from test
+```
+
+**Validation Steps:**
+- ✅ Check if `RunWithAppiumTest.cs` exists
+- ✅ Check if `dotnet` is available
+- ✅ Check if Appium is installed
+
+---
+
+### Phase 2: Device Management 📱
+
+**Android:**
+```powershell
+# 1. Find Android emulators
+adb devices
+
+# 2. Pick first available (or use specified UDID)
+$DeviceUdid = "emulator-5554"
+```
+
+**iOS:**
+```powershell
+# 1. Find iOS simulators
+xcrun simctl list devices
+
+# 2. Boot iPhone Xs if not running
+xcrun simctl boot "AC8BCB28-..."
+
+# 3. Return UDID
+$DeviceUdid = "AC8BCB28-..."
+```
+
+**Result**: `$DeviceUdid` contains the target device
+
+---
+
+### Phase 3: Build & Deploy 🏗️
+
+```powershell
+# Build
+dotnet build Maui.Controls.Sample.Sandbox.csproj `
+    -f net10.0-android `
+    -c Debug
+
+# Deploy - Android
+adb -s $DeviceUdid install bin/Debug/.../*.apk
+
+# Deploy - iOS
+xcrun simctl install $DeviceUdid bin/Debug/.../*.app
+```
+
+**Result**: Sandbox app is installed on device
+
+---
+
+### Phase 4: Appium Server 🔌
+
+```powershell
+# Check if Appium already running
+try {
+    $response = Invoke-WebRequest "http://localhost:4723/status"
+    Write-Host "✅ Already running"
+}
+catch {
+    # Start Appium in background
+    $appiumJob = Start-Job { 
+        appium --log-level info > appium.log 
+    }
+    
+    # Wait up to 30 seconds for it to be ready
+    while ($waited < 30) {
+        try {
+            Invoke-WebRequest "http://localhost:4723/status"
+            break  # Ready!
+        }
+        catch { Start-Sleep 1 }
+    }
+}
+```
+
+**Result**: Appium server running on `http://localhost:4723`
+
+---
+
+### Phase 5: Run Appium Test 🎯 **← KEY PART**
+
+```powershell
+# Set environment variable for test script
+$env:DEVICE_UDID = $DeviceUdid
+
+# Change to Sandbox directory where RunWithAppiumTest.cs lives
+cd CustomAgentLogsTmp/Sandbox/
+
+# Run the C# script using dotnet-script
+$appiumOutput = dotnet run RunWithAppiumTest.cs /p:NoWarn="CA1307;CS0162" 2>&1
+
+# Display output
+$appiumOutput | ForEach-Object { Write-Host $_ }
+
+# Extract PID from output (Android only)
+$pidLine = $appiumOutput | Select-String "SANDBOX_APP_PID=(\d+)"
+if ($pidLine) {
+    $sandboxPid = $pidLine.Matches.Groups[1].Value
+}
+```
+
+---
+
+## What Happens Inside RunWithAppiumTest.cs
+
+### Script Structure
+
+```csharp
+#!/usr/bin/env dotnet run
+#:package Appium.WebDriver@8.0.1  // ← Tells dotnet-script to install Appium
+
+using System;
+using OpenQA.Selenium.Appium;
+using OpenQA.Selenium.Appium.Android;
+
+// ========== 1. READ ENVIRONMENT ==========
+var udid = Environment.GetEnvironmentVariable("DEVICE_UDID");
+string PLATFORM = udid.Contains("-") && udid.Length > 20 ? "ios" : "android";
+
+// ========== 2. CONFIGURE APPIUM ==========
+AppiumOptions options;
+if (PLATFORM == "android") {
+    options = new AppiumOptions();
+    options.PlatformName = "Android";
+    options.AutomationName = "UIAutomator2";
+    options.AddAdditionalAppiumOption("appium:appPackage", "com.microsoft.maui.sandbox");
+    options.AddAdditionalAppiumOption("appium:noReset", true);  // ← CRITICAL for Android
+    options.AddAdditionalAppiumOption(MobileCapabilityType.Udid, udid);
+}
+
+// ========== 3. CONNECT TO APPIUM & LAUNCH APP ==========
+var serverUri = new Uri("http://localhost:4723");
+AndroidDriver driver = new AndroidDriver(serverUri, options);
+
+// ========== 4. GET APP PID (for logcat filtering) ==========
+if (PLATFORM == "android") {
+    var pid = GetAppPidFromAdb();
+    Console.WriteLine($"SANDBOX_APP_PID={pid}");  // ← PowerShell captures this!
+}
+
+// ========== 5. VERIFY APP LAUNCHED ==========
+driver.WaitForElement("InstructionLabel", TimeSpan.FromSeconds(30));
+Console.WriteLine("✅ App launched successfully");
+
+// ========== 6. RUN TEST LOGIC ==========
+// Agent implements custom test logic here
+driver.FindElement(By.Id("NavigateButton")).Click();
+var labelText = driver.FindElement(By.Id("ResultLabel")).Text;
+Console.WriteLine($"Label text: {labelText}");
+
+// ========== 7. EXIT (app stays running) ==========
+// No driver.Quit() - app remains open for manual validation
+```
+
+---
+
+## Key Implementation Details
+
+### Package Management
+
+```csharp
+#!/usr/bin/env dotnet run
+#:package Appium.WebDriver@8.0.1
+```
+
+- Uses `dotnet-script` to run C# as a script
+- `#:package` directive automatically installs NuGet packages
+- No need to create a full .csproj project!
+
+---
+
+### Device Detection
+
+```csharp
+var udid = Environment.GetEnvironmentVariable("DEVICE_UDID");
+string PLATFORM = udid.Contains("-") && udid.Length > 20 ? "ios" : "android";
+```
+
+**How it works:**
+- iOS UDIDs: Long with hyphens (e.g., `AC8BCB28-A72D-4A2D-90E7-E78FF0BA07EE`)
+- Android UDIDs: Short without many hyphens (e.g., `emulator-5554`, `192.168.1.100:5555`)
+
+---
+
+### PID Capture (Android Only)
+
+**Inside RunWithAppiumTest.cs:**
+```csharp
+var pid = GetAppPid();  // adb shell pidof com.microsoft.maui.sandbox
+Console.WriteLine($"SANDBOX_APP_PID={pid}");
+```
+
+**Inside BuildAndRunSandbox.ps1:**
+```powershell
+$pidLine = $appiumOutput | Select-String "SANDBOX_APP_PID=(\d+)"
+$sandboxPid = $pidLine.Matches.Groups[1].Value
+
+# Use PID to filter logcat
+adb -s $DeviceUdid logcat -d --pid=$sandboxPid > android-device.log
+```
+
+**Why this matters:**
+- Without PID: Get ALL logcat output (thousands of lines from all apps)
+- With PID: Get only Sandbox app logs (clean, focused output)
+
+---
+
+### Why `appium:noReset` is CRITICAL for Android
+
+```csharp
+options.AddAdditionalAppiumOption("appium:noReset", true);
+```
+
+| Without `noReset` | With `noReset` |
+|-------------------|----------------|
+| ❌ Appium clears app data | ✅ App data persists |
+| ❌ .NET MAUI Fast Deployment breaks | ✅ Fast Deployment works |
+| ❌ Crash: "No assemblies found" | ✅ App launches successfully |
+
+**Fast Deployment** uses a special directory (`__override__`) to deploy assemblies quickly. When Appium clears app data, this directory is deleted, causing the app to crash immediately.
+
+---
+
+## Phase 6: Log Capture 📝
+
+```powershell
+# Extract PID from Appium output
+$sandboxPid = "12345"  # Extracted from "SANDBOX_APP_PID=12345"
+
+# Dump Android logcat for that specific PID
+if ($Platform -eq "android") {
+    adb -s $DeviceUdid logcat -d --pid=$sandboxPid > android-device.log
+}
+
+# iOS logs captured via xcrun simctl
+if ($Platform -eq "ios") {
+    xcrun simctl spawn booted log stream --predicate 'processImagePath contains "Sandbox"' > ios-device.log
+}
+```
+
+**Result**: All logs saved to `CustomAgentLogsTmp/Sandbox/`
+
+---
+
+## Complete Flow Diagram
+
+```
+BuildAndRunSandbox.ps1
+│
+├─ 1. Validate prerequisites
+│   └─ Check RunWithAppiumTest.cs exists ✅
+│
+├─ 2. Start device
+│   └─ Start-Emulator.ps1 → returns UDID
+│
+├─ 3. Build & deploy app
+│   └─ Build-AndDeploy.ps1 → installs app
+│
+├─ 4. Start Appium server
+│   └─ appium --log-level info > appium.log
+│
+├─ 5. Run Appium test  ← MAIN ACTION
+│   │
+│   └─ dotnet run RunWithAppiumTest.cs
+│       │
+│       ├─ Reads $env:DEVICE_UDID
+│       ├─ Connects to http://localhost:4723
+│       ├─ Launches com.microsoft.maui.sandbox
+│       ├─ Outputs "SANDBOX_APP_PID=12345"
+│       ├─ Waits for UI element
+│       ├─ Runs test logic (tap, verify, etc.)
+│       └─ Exits (app stays running)
+│
+└─ 6. Capture logs
+    ├─ Extract PID from output
+    └─ adb logcat --pid=12345 > android-device.log
+```
+
+---
+
+## Summary Table
+
+| Component | Purpose | Key Details |
+|-----------|---------|-------------|
+| **BuildAndRunSandbox.ps1** | Orchestrates entire workflow | Builds, deploys, starts Appium, runs test, captures logs |
+| **RunWithAppiumTest.cs** | Appium test script | C# script that connects to Appium and tests the app |
+| **dotnet-script** | Script runner | Allows running C# with `#:package` directive for NuGet |
+| **Appium Server** | UI automation | Runs on port 4723, connects to device, controls app |
+| **PID Capture** | Log filtering | Extracts app PID to filter logcat (Android only) |
+| **`appium:noReset`** | Prevents data wipe | Critical for Android Fast Deployment to work |
+
+---
+
+## Key Innovation
+
+**Using `dotnet run` with `#:package` directive allows running C# scripts with NuGet dependencies without creating a full project!**
+
+This makes it easy for agents to:
+1. Generate a single `.cs` file
+2. Run it directly with `dotnet run`
+3. Automatically install dependencies via `#:package`
+
+No need for `.csproj`, `dotnet restore`, or complex project setup! 🎉
+
+---
+
+## Files Involved
+
+| File | Purpose |
+|------|---------|
+| `.github/scripts/BuildAndRunSandbox.ps1` | Main orchestration script |
+| `.github/scripts/templates/RunWithAppiumTest.template.cs` | Template for Appium test |
+| `CustomAgentLogsTmp/Sandbox/RunWithAppiumTest.cs` | Generated Appium test |
+| `CustomAgentLogsTmp/Sandbox/appium.log` | Appium server logs |
+| `CustomAgentLogsTmp/Sandbox/android-device.log` | Android logcat output |
+| `CustomAgentLogsTmp/Sandbox/ios-device.log` | iOS device logs |
+| `CustomAgentLogsTmp/Sandbox/*.png` | Screenshots from test |
+| `src/Controls/samples/Controls.Sample.Sandbox/MainPage.xaml` | Test UI |
+
+---
+
+## Next Steps
+
+Want to run a test? Here's how:
+
+```powershell
+# 1. Create your test scenario in MainPage.xaml
+# 2. Create RunWithAppiumTest.cs in CustomAgentLogsTmp/Sandbox/
+# 3. Run the script
+pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform android
+
+# 4. Check logs
+cat CustomAgentLogsTmp/Sandbox/android-device.log
+```
+
+That's it! 🚀
+
+
+
