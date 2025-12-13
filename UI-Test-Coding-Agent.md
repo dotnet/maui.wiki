@@ -7,6 +7,14 @@ The **UI Test Coding Agent** is a specialized AI assistant for writing new UI te
 
 ---
 
+## Export Your Chat Sessions
+
+If you use **any of our agents or just Copilot in general** to work on an issue, please export your chat session and attach it to your PR.
+
+📎 [How to export a chat session](https://code.visualstudio.com/docs/copilot/chat/chat-sessions#_export-a-chat-session-as-a-json-file)
+
+___
+
 ## What It Does
 
 The UI Test Coding Agent:
