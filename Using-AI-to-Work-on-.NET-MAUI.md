@@ -9,10 +9,13 @@ This guide helps you use GitHub Copilot effectively when working on the .NET MAU
 
 ## Export Your Chat Sessions
 
-If you use **any of our agents or just Copilot in general** to work on an issue, please export your chat session and attach it to your PR.
+If you use **any of our agents or just Copilot in general** to work on an issue:
 
-📎 [How to export a chat session](https://code.visualstudio.com/docs/copilot/chat/chat-sessions#_export-a-chat-session-as-a-json-file)
+1. End with a message summarizing your experience
+2. Export the chat session ([how-to](https://code.visualstudio.com/docs/copilot/chat/chat-sessions#_export-a-chat-session-as-a-json-file))
+3. Attach the JSON to your PR
 
+---
 
 ## Custom Agents
 
