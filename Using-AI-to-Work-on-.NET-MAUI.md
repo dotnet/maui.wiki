@@ -7,6 +7,13 @@ This guide helps you use GitHub Copilot effectively when working on the .NET MAU
 
 ---
 
+## Export Your Chat Sessions
+
+If you use **any of our agents or just Copilot in general** to work on an issue, please export your chat session and attach it to your PR.
+
+📎 [How to export a chat session](https://code.visualstudio.com/docs/copilot/chat/chat-sessions#_export-a-chat-session-as-a-json-file)
+
+
 ## Custom Agents
 
 The .NET MAUI repository includes specialized AI agents designed to help with specific development tasks. These agents are available through GitHub Copilot and provide expert assistance for common workflows.
