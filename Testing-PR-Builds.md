@@ -15,19 +15,19 @@ You can expand the checks by clicking on the little down arrow on the right side
 
 Click on the **maui-pr** name, or the three dots on the right and then View details.
 
-![Expanded Pull Request Checks where the MAUI-public check is highlighted](https://github.com/user-attachments/assets/ed9d0272-2b48-4fc3-af6e-e257a0807cd3)
+<img width="945" height="475" alt="Expanded Pull Request Checks where the maui-pr check is highlighted" src="https://github.com/user-attachments/assets/e8887c3d-e1e1-4153-9578-97340c04ac17" />
 
 This will first take you to a GitHub summaries page for this check. All the way at the bottom you will find a View more details on Azure Pipelines link. You will want to click on that. See the screenshot below.
 
-![GitHub Check Summary page where the Azure Pipelines link is highlighted](https://github.com/user-attachments/assets/13709942-cc2f-4659-9d06-9b77dacd5ae3)
+<img width="1286" height="636" alt="GitHub Checks Summary page where the Azure Pipelines link is highlighted" src="https://github.com/user-attachments/assets/a047db6e-3cc1-4189-ab40-4f897670fe0a" />
 
 On the page that now opens, in the top section find the Related heading. There it says 9 published, 1 consumed (the numbers many vary), which refers to the artifacts that have been published and consumed by this build. The description (_n_ published, _n_ consumed) is clickable, click that link. Please refer to the screenshot below.
 
-![image](https://github.com/user-attachments/assets/8c850b4d-49a6-43f4-8666-adc9e222987e)
+<img width="1284" height="672" alt="Link to the artifacts from a build on Azure DevOps" src="https://github.com/user-attachments/assets/fb162b45-db20-4300-80b0-45575697af20" />
 
 Now you will see a list of artifacts from this build. The testable binaries for this PR build will be in **PackageArtifacts**. Find that one in the list, click the three dots on the right side and then choose Download artifacts.
 
-![Artifacts overview in Azure Pipelines](https://github.com/user-attachments/assets/fc8c2cee-cbe9-4985-9cbb-bb21863cfa8d)
+<img width="1260" height="740" alt="Artifacts overview in Azure Pipelines" src="https://github.com/user-attachments/assets/e5a4742f-f872-468a-8147-cad0d71252e4" />
 
 To install the package, first you have to unzip the downloaded file to a location on your filesystem.
 
