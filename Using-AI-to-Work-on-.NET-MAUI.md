@@ -29,15 +29,23 @@ The .NET MAUI repository includes specialized AI agents designed to help with sp
 
 ### Available Agents
 
-### [PR Reviewer](https://github.com/dotnet/maui/wiki/PR-Reviewer-Agent)
-**Purpose**: Conduct thorough, constructive code reviews of pull requests.
+### [PR Agent](https://github.com/dotnet/maui/wiki/PR-Agent)
+**Purpose**: End-to-end workflow for investigating issues and reviewing/working on PRs.
 
-**When to use**: When you need a comprehensive code review that checks for best practices, test coverage, code quality, and potential issues.
+**When to use**: When you need to fix an issue (with or without an existing PR), review a PR with independent analysis, or continue work on an in-progress fix.
+
+The PR Agent uses a **5-phase workflow**:
+1. **Pre-Flight** - Context gathering from issues/PRs
+2. **Tests** - Create or verify reproduction tests exist
+3. **Gate** - Verify tests catch the issue (mandatory checkpoint)
+4. **Fix** - Explore fix alternatives using `try-fix` skill
+5. **Report** - Create PR or write review report
 
 **Example prompts**:
+- `fix issue #12345`
 - `review PR #12345`
-- `does PR #12345 have adequate test coverage?`
-- `review this PR focusing on thread safety`
+- `work on issue #12345`
+- `continue working on #12345`
 
 ---
 
