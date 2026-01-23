@@ -227,4 +227,3 @@ Some Hot Reload features (especially XAML Hot Reload) expect **F5/Start Debuggin
 - [XAML Hot Reload for .NET MAUI](https://learn.microsoft.com/en-us/dotnet/maui/xaml/hot-reload)
 - [Troubleshoot XAML Hot Reload](https://learn.microsoft.com/en-us/visualstudio/xaml-tools/xaml-hot-reload-troubleshooting?view=visualstudio)
 - [VS Code: Hot Reload settings for C# debugging](https://learn.microsoft.com/en-us/dotnet/core/tutorials/debugging-with-visual-studio-code#hot-reload)
-- [.NET MAUI extension for VS Code (overview)](https://devblogs.microsoft.com/dotnet/dotnet-maui-visual-studio-code/)
