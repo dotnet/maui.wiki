@@ -57,7 +57,7 @@ Visual Studio allows Hot Reload to be disabled at the IDE level.
   - (Optional) **Apply on file save**
   - **Logging verbosity**: set to **Detailed** or **Diagnostic** when troubleshooting
 
-> **Add an image here:** screenshot of **Tools > Options > Debugging > .NET/C++ Hot Reload** showing “Enable Hot Reload” and “Logging verbosity”.
+<img width="1490" height="953" alt="image" src="https://github.com/user-attachments/assets/2d5719b4-32d0-48ed-8b71-eb23fbdc73e5" />
 
 ### 2.2 Apply changes manually (when needed)
 If you suspect auto-apply isn’t happening:
@@ -77,7 +77,7 @@ For MAUI, enable XAML Hot Reload in:
 - **Debug > Options > XAML Hot Reload**
 - Make sure the checkbox is enabled for the platform you’re debugging (Windows / Android / iOS, etc.)
 
-> **Add an image here:** screenshot of **Debug > Options > XAML Hot Reload** showing the platform checkboxes.
+<img width="1487" height="948" alt="image" src="https://github.com/user-attachments/assets/ce7e6cd7-078d-4be5-9d76-bec733aa1968" />
 
 ### 3.2 MAUI-specific XAML Hot Reload requirements/limitations
 For .NET MAUI XAML Hot Reload:
