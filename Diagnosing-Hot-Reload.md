@@ -40,7 +40,7 @@ Before changing anything else, look for the *reason* Hot Reload didn’t apply:
 - **Visual Studio:** `View > Output` then select **Hot Reload** from the dropdown.
 - **VS Code:** `View > Output` then select **C# Hot Reload** (or **C#**) from the dropdown.
 
-<img width="1822" height="484" alt="output-hot-reload" src="https://github.com/user-attachments/assets/6f891712-f612-4fab-92b4-af935ffa329c" />
+<img width="911" height="242" alt="output-hot-reload" src="https://github.com/user-attachments/assets/6f891712-f612-4fab-92b4-af935ffa329c" />
 
 ---
 
@@ -57,7 +57,7 @@ Visual Studio allows Hot Reload to be disabled at the IDE level.
   - (Optional) **Apply on file save**
   - **Logging verbosity**: set to **Detailed** or **Diagnostic** when troubleshooting
 
-<img width="1490" height="953" alt="image" src="https://github.com/user-attachments/assets/2d5719b4-32d0-48ed-8b71-eb23fbdc73e5" />
+<img width="745" height="476" alt="image" src="https://github.com/user-attachments/assets/2d5719b4-32d0-48ed-8b71-eb23fbdc73e5" />
 
 ### 2.2 Apply changes manually (when needed)
 If you suspect auto-apply isn’t happening:
@@ -77,7 +77,7 @@ For MAUI, enable XAML Hot Reload in:
 - **Debug > Options > XAML Hot Reload**
 - Make sure the checkbox is enabled for the platform you’re debugging (Windows / Android / iOS, etc.)
 
-<img width="1487" height="948" alt="image" src="https://github.com/user-attachments/assets/ce7e6cd7-078d-4be5-9d76-bec733aa1968" />
+<img width="743" height="474" alt="image" src="https://github.com/user-attachments/assets/ce7e6cd7-078d-4be5-9d76-bec733aa1968" />
 
 ### 3.2 MAUI-specific XAML Hot Reload requirements/limitations
 For .NET MAUI XAML Hot Reload:
