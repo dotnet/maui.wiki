@@ -234,6 +234,9 @@ Some Hot Reload features (especially XAML Hot Reload) expect **F5/Start Debuggin
 - XAML Hot Reload requires iOS Linker **Don't Link** and a Debug config named `Debug`.
 - Restart debugging after structural changes (new packages/files).
 
+### E. Networking
+Make sure your physical Android or iOS device is on the same network as your development machine. 
+
 ---
 
 ## Official documentation links
