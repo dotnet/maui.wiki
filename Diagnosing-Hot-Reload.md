@@ -25,6 +25,9 @@ It’s common for **one** to work while the other does not—diagnose them separ
 
 ## 1) 5-minute checklist (fixes many “nothing happens” cases)
 
+### 0. Make sure you are using the latest versions.
+- check for updates and when possible use the latest previews, pre-release, and Insiders versions. This is where fixes first appear.
+
 ### 1. Confirm you are in a supported run configuration
 - Use **Debug** configuration (not Release, not a custom configuration).
 - Start the app with **F5 / Start Debugging** for the most reliable Hot Reload experience.
@@ -41,6 +44,11 @@ Before changing anything else, look for the *reason* Hot Reload didn’t apply:
 - **VS Code:** `View > Output` then select **C# Hot Reload** (or **C#**) from the dropdown.
 
 <img width="911" height="242" alt="output-hot-reload" src="https://github.com/user-attachments/assets/6f891712-f612-4fab-92b4-af935ffa329c" />
+
+In VS Code you can also control the level of detail you see in the Output panel by tapping the settings icon in the Output panel header.
+
+<img width="385" height="236" alt="image" src="https://github.com/user-attachments/assets/4621db54-4e66-4b03-9b85-8b0be58d5fc9" />
+
 
 ---
 
@@ -172,8 +180,17 @@ dotnet build -bl:build.binlog -c Debug -f net8.0-android
 ### 6.4 Optional: deeper Roslyn/Edit-and-Continue logs (advanced)
 If you’re comfortable collecting internal diagnostics, you can set an environment variable to emit more detailed Edit-and-Continue logs.
 
-Set before launching the IDE:
-- `Microsoft_CodeAnalysis_EditAndContinue_LogDir=C:\temp\hotreload-enc\`
+Set the following environment variable before launching Visual Studio 2022/2026 or Visual Studio Code.
+
+Windows:
+```
+set Microsoft_CodeAnalysis_EditAndContinue_LogDir=%temp%\HotReloadLog
+```
+
+Mac:
+```
+export Microsoft_CodeAnalysis_EditAndContinue_LogDir=/tmp/HotReloadLog
+```
 
 Then reproduce the problem and include the generated log folder in your zip.
 
