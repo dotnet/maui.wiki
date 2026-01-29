@@ -1,3 +1,5 @@
+> **Note**: This is a comprehensive deep-dive reference. For quick commands, see the [Quick Reference](#common-prompts-quick-reference) section.
+
 GitHub Copilot can help you with git operations, making version control faster and more intuitive. This guide shows you how to use Copilot for common git tasks in the .NET MAUI repository.
 
 ## Quick Start
@@ -37,6 +39,7 @@ commit my changes
 - Creates a descriptive summary of the changes
 
 **Example commit message Copilot generates**:
+
 ```
 fix(CollectionView): prevent crash when removing last item
 
@@ -140,35 +143,6 @@ rebase this branch with main and fix any merge conflicts
 4. Suggests the correct resolution based on context
 5. Applies the fix and continues
 
-**Example conflict Copilot resolves**:
-
-```
-<<<<<<< HEAD (main)
-public void UpdateItems()
-{
-    _adapter.UpdateItems(_items);
-    NotifyDataSetChanged();
-}
-=======
-public void UpdateItems()
-{
-    if (_adapter != null)
-        _adapter.SetItems(_items);
-}
->>>>>>> your-branch
-
-Copilot combines them intelligently:
-
-public void UpdateItems()
-{
-    if (_adapter != null)
-    {
-        _adapter.UpdateItems(_items);
-        NotifyDataSetChanged();
-    }
-}
-```
-
 ---
 
 ## Understanding Changes
@@ -186,12 +160,6 @@ explain my current uncommitted changes
 ```
 summarize all changes in this branch
 ```
-
-**Copilot provides**:
-- File-by-file breakdown
-- Explanation of modifications
-- Impact on other code
-- Why the changes were needed
 
 ### Compare with Main
 
@@ -221,49 +189,12 @@ create a PR description for my changes
 write a pull request description
 ```
 
-**Copilot generates**:
-
-```markdown
-## Summary
-Fixes crash in CollectionView when removing the last item from an adapter with a single element.
-
-## Problem
-CollectionView crashed with IndexOutOfBoundsException when:
-- Adapter contains exactly one item
-- User removes that item
-- Handler tries to notify adapter before checking count
-
-## Solution
-- Added validation in `CollectionViewHandler.OnItemRemoved`
-- Check adapter item count before notifying changes
-- Update adapter state before triggering UI updates
-
-## Testing
-- ✅ Tested on Android API 34 emulator
-- ✅ Tested on iOS 17.5 simulator  
-- ✅ Added UI test `Issue12345.cs` that reproduces the crash
-- ✅ Verified fix works with 0, 1, and multiple items
-
-## Related Issues
-Fixes #12345
-
-## Checklist
-- [x] Code follows .NET MAUI conventions
-- [x] Added/updated tests
-- [x] Ran `dotnet format`
-- [x] Updated PublicAPI.Unshipped.txt (if needed)
-- [x] Tested on multiple platforms
-```
-
-### Customize PR Description
-
-```
-create a PR description focusing on the performance improvements
-```
-
-```
-write a PR description that explains the technical approach in detail
-```
+Copilot generates a complete description with:
+- Summary of changes
+- Problem description
+- Solution approach
+- Testing notes
+- Related issues
 
 ---
 
@@ -500,6 +431,7 @@ Smaller, frequent commits are easier for Copilot to describe accurately than lar
 ### 3. Stage Intentionally
 
 Stage related changes together:
+
 ```bash
 # Good - related changes together
 git add src/Controls/CollectionView/*
@@ -511,6 +443,7 @@ git add .
 ### 4. Reference Issues
 
 Mention issue numbers when committing:
+
 ```
 commit these changes as a fix for issue #12345
 ```
@@ -520,6 +453,7 @@ This helps Copilot include proper issue references in the commit message.
 ### 5. Ask for Explanations
 
 If you're unsure about a git operation:
+
 ```
 what does rebasing do?
 ```
@@ -530,44 +464,6 @@ explain the difference between merge and rebase
 
 ```
 what will happen if I squash these commits?
-```
-
----
-
-## Advanced Workflows
-
-### Interactive Rebase
-
-```
-start an interactive rebase for the last 5 commits
-```
-
-```
-help me clean up my commit history
-```
-
-### Cherry-Pick
-
-```
-cherry-pick commit abc123 to this branch
-```
-
-```
-apply the changes from that commit to my current branch
-```
-
-### Stashing
-
-```
-stash my current changes
-```
-
-```
-apply my stashed changes
-```
-
-```
-list all my stashes
 ```
 
 ---
@@ -604,5 +500,5 @@ amend my last commit message
 
 - [Conventional Commits Specification](https://www.conventionalcommits.org/)
 - [Git Documentation](https://git-scm.com/doc)
-- [.NET MAUI Contributing Guidelines](../../.github/CONTRIBUTING.md)
+- [.NET MAUI Contributing Guidelines](https://github.com/dotnet/maui/blob/main/.github/CONTRIBUTING.md)
 - [GitHub Copilot Documentation](https://docs.github.com/en/copilot)
