@@ -14,9 +14,12 @@ flowchart LR
     subgraph explore ["🤖 EXPLORE"]
         direction TB
         E1[Analyze proposed fix]
-        E2[Query multiple models]
-        E3[Test each alternative]
-        E1 --> E2 --> E3
+        E1 --> E2a[GPT-5.2]
+        E1 --> E2b[Claude Opus]
+        E1 --> E2c[Gemini Pro]
+        E2a --> E3[Test each fix]
+        E2b --> E3
+        E2c --> E3
     end
     
     subgraph synthesize ["📊 SYNTHESIZE"]
