@@ -1,5 +1,3 @@
-# Using AI to Work on .NET MAUI
-
 This guide helps you use GitHub Copilot effectively when working on the .NET MAUI repository.
 
 ## Table of Contents
@@ -29,6 +27,18 @@ The .NET MAUI repository includes specialized AI agents designed to help with sp
 **In VS Code**: [Custom Agents in VS Code](https://code.visualstudio.com/docs/copilot/customization/custom-agents)
 
 **In GitHub Copilot CLI**: [GitHub Copilot CLI](https://github.com/github/copilot-cli)
+
+### Pro Tip: Use Plan Mode for Complex Tasks
+
+For best results with complex tasks like PR reviews, use **plan mode** first:
+
+1. Press `Shift+Tab` to enter plan mode (or use `/plan`)
+2. Ask Copilot to create a detailed plan for your task
+3. Review and refine the plan
+4. Press `Shift+Tab` to exit plan mode
+5. Tell Copilot to proceed with the plan
+
+This gives you control over the approach before any actions are taken.
 
 ### Available Agents
 
