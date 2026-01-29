@@ -58,6 +58,7 @@ please review PR #67890
 ```
 
 ### Phase 1: Pre-Flight
+*Typical time: ~2-5 minutes*
 
 **Context gathering only** - no code analysis, no fix opinions, no running tests.
 
@@ -68,6 +69,7 @@ please review PR #67890
 - Note disagreements and edge cases from comments
 
 ### Phase 2: Tests
+*Typical time: ~5-15 minutes (longer if creating new tests)*
 
 **Ensure reproduction tests exist** - tests must be verified to FAIL.
 
@@ -77,6 +79,7 @@ please review PR #67890
 - Verify tests FAIL (reproduce the bug)
 
 ### Phase 3: Gate ⛔
+*Typical time: ~5-10 minutes*
 
 **Mandatory checkpoint** - must pass before continuing.
 
@@ -87,6 +90,7 @@ please review PR #67890
 **If Gate fails, stop and fix the tests before proceeding.**
 
 ### Phase 4: Fix
+*Typical time: ~10-30 minutes (varies by complexity)*
 
 **Explore independent alternatives** using the `try-fix` skill.
 
@@ -99,6 +103,7 @@ Even when a PR already has a fix, Phase 4 requires running `try-fix` to:
 The PR's fix is already validated by Gate. The `try-fix` skill explores if there's something better.
 
 ### Phase 5: Report
+*Typical time: ~2-5 minutes*
 
 **Deliver the result**:
 
