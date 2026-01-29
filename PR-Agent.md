@@ -1,37 +1,40 @@
 The PR Agent validates fixes through automated testing, explores alternatives using multiple AI models, and synthesizes everything into actionable recommendations.
 
 ```mermaid
-flowchart TD
-    subgraph tests ["🧪 TEST VALIDATION"]
-        A(📋 Read context) --> B{Tests exist?}
-        B -->|No| C(✍️ Write tests)
-        C --> D
-        B -->|Yes| D(✅ Verify tests<br/>catch the bug)
+%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#1e1e2e', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#45475a', 'lineColor': '#6c7086', 'secondaryColor': '#313244', 'tertiaryColor': '#181825'}}}%%
+flowchart LR
+    subgraph validate ["🧪 VALIDATE"]
+        direction TB
+        V1[Read PR context]
+        V2[Find or create tests]
+        V3[Verify tests catch bug]
+        V1 --> V2 --> V3
     end
     
-    subgraph explore ["🤖 MULTI-MODEL EXPLORATION"]
-        E(🔍 Analyze fix) --> F(🧠 GPT-5)
-        E --> G(🧠 Claude)
-        E --> H(🧠 Gemini)
-        F --> I(🧪 Test)
-        G --> I
-        H --> I
+    subgraph explore ["🤖 EXPLORE"]
+        direction TB
+        E1[Analyze proposed fix]
+        E2[Query multiple models]
+        E3[Test each alternative]
+        E1 --> E2 --> E3
     end
     
-    subgraph output ["📊 SYNTHESIS"]
-        J(Compare results) --> K(Build consensus) --> L(📝 Generate review)
+    subgraph synthesize ["📊 SYNTHESIZE"]
+        direction TB
+        S1[Compare all results]
+        S2[Build consensus]
+        S3[Generate review]
+        S1 --> S2 --> S3
     end
     
-    D --> E
-    I --> J
+    validate --> explore --> synthesize
     
-    style tests fill:#1a1a2e,stroke:#4a9eff,color:#fff
-    style explore fill:#1a1a2e,stroke:#a855f7,color:#fff
-    style output fill:#1a1a2e,stroke:#22c55e,color:#fff
-    style L fill:#22c55e,stroke:#16a34a,color:#fff
+    style validate fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+    style explore fill:#1e1e2e,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+    style synthesize fill:#1e1e2e,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
 ```
 
-> **Every fix is tested.** The agent doesn't theorize—it implements each approach, runs the tests, and reports what actually works.
+> **Every fix is tested.** The agent doesn't theorize—it implements each approach, runs tests, and reports what works.
 
 ---
 
