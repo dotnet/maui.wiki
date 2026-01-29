@@ -119,6 +119,6 @@ After completion, the agent reports:
 
 ## Related Skills
 
-- [write-ui-tests](Skills#write-ui-tests) - UI test creation
-- [write-xaml-tests](Skills#write-xaml-tests) - XAML unit test creation
-- [verify-tests-fail-without-fix](Skills#verify-tests-fail-without-fix) - Test verification
+- [write-ui-tests](Agent-Skills#write-ui-tests) - UI test creation
+- [write-xaml-tests](Agent-Skills#write-xaml-tests) - XAML unit test creation
+- [verify-tests-fail-without-fix](Agent-Skills#verify-tests-fail-without-fix) - Test verification
