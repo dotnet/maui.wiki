@@ -1,5 +1,3 @@
-# PR Agent
-
 The PR Agent is a unified 5-phase workflow for investigating GitHub issues and reviewing/working on pull requests. It handles everything from context gathering through test verification, fix exploration, and creating PRs or review reports.
 
 ## Quick Start
@@ -40,23 +38,26 @@ please review PR #67890
 ```
 
 ### Phase 1: Pre-Flight
+
 **Context gathering only** - no code analysis, no fix opinions, no running tests.
 
-- Create state file in `.github/agent-pr-session/pr-XXXXX.md`
+- Create state file in `CustomAgentLogsTmp/PRState/pr-XXXXX.md`
 - Read issue description and comments
 - Document platforms affected
 - Identify files changed (if PR exists)
 - Note disagreements and edge cases from comments
 
 ### Phase 2: Tests
+
 **Ensure reproduction tests exist** - tests must be verified to FAIL.
 
 - Check if tests already exist in PR
-- If not, create them using the `write-tests` skill
+- If not, create them using the `write-ui-tests` or `write-xaml-tests` skill
 - Verify tests compile
 - Verify tests FAIL (reproduce the bug)
 
 ### Phase 3: Gate ⛔
+
 **Mandatory checkpoint** - must pass before continuing.
 
 - For PRs: Verify tests FAIL without fix, PASS with fix
@@ -66,9 +67,11 @@ please review PR #67890
 **If Gate fails, stop and fix the tests before proceeding.**
 
 ### Phase 4: Fix
+
 **Explore independent alternatives** using the `try-fix` skill.
 
 Even when a PR already has a fix, Phase 4 requires running `try-fix` to:
+
 1. Generate independent fix ideas (without looking at PR's solution)
 2. Test alternatives empirically
 3. Compare with PR's fix
@@ -76,6 +79,7 @@ Even when a PR already has a fix, Phase 4 requires running `try-fix` to:
 The PR's fix is already validated by Gate. The `try-fix` skill explores if there's something better.
 
 ### Phase 5: Report
+
 **Deliver the result**:
 
 - **For PRs**: Write review with APPROVE or REQUEST CHANGES
@@ -85,14 +89,16 @@ The PR's fix is already validated by Gate. The `try-fix` skill explores if there
 
 | Skill | Purpose |
 |-------|---------|
-| `write-tests` | Creates UI tests for issues following MAUI conventions |
+| `write-ui-tests` | Creates UI tests for issues following MAUI conventions |
+| `write-xaml-tests` | Creates XAML unit tests for parsing/compilation issues |
 | `verify-tests-fail-without-fix` | Verifies tests catch bugs (auto-detects mode) |
 | `try-fix` | Proposes and tests independent fix approaches |
 | `pr-build-status` | Retrieves Azure DevOps build status for PRs |
 
 ## State Tracking
 
-The agent maintains state in `.github/agent-pr-session/pr-XXXXX.md` files. This allows:
+The agent maintains state in `CustomAgentLogsTmp/PRState/pr-XXXXX.md` files. This allows:
+
 - Resuming interrupted sessions
 - Tracking progress across phases
 - Recording fix attempts and their outcomes
@@ -102,7 +108,7 @@ The agent maintains state in `.github/agent-pr-session/pr-XXXXX.md` files. This 
 | Task | Use Instead |
 |------|-------------|
 | Just run tests manually | `sandbox-agent` |
-| Only write tests without fixing | `uitest-coding-agent` |
+| Only write tests without fixing | `write-tests-agent` |
 | Quick manual validation | `sandbox-agent` |
 
 ## File Locations
@@ -112,15 +118,12 @@ The agent maintains state in `.github/agent-pr-session/pr-XXXXX.md` files. This 
 | `.github/agents/pr.md` | Phases 1-3 (Pre-Flight, Tests, Gate) |
 | `.github/agents/pr/post-gate.md` | Phases 4-5 (Fix, Report) |
 | `.github/skills/try-fix/SKILL.md` | Fix exploration skill |
-| `.github/skills/write-tests/SKILL.md` | Test creation skill |
+| `.github/skills/write-ui-tests/SKILL.md` | UI test creation skill |
+| `.github/skills/write-xaml-tests/SKILL.md` | XAML test creation skill |
 | `.github/skills/verify-tests-fail-without-fix/SKILL.md` | Test verification skill |
 
 ## Related Documentation
 
-- [UI Testing Guide](UITests) - How to write UI tests
+- [UI Testing Guide](https://github.com/dotnet/maui/blob/main/.github/instructions/uitests.instructions.md) - How to write UI tests
+- [XAML Testing Guide](https://github.com/dotnet/maui/blob/main/.github/instructions/xaml-unittests.instructions.md) - How to write XAML unit tests
 - [Contributing Guidelines](https://github.com/dotnet/maui/blob/main/.github/CONTRIBUTING.md)
-- [Development Guide](https://github.com/dotnet/maui/blob/main/.github/DEVELOPMENT.md)
-
----
-
-**Last Updated:** January 2026
