@@ -41,7 +41,7 @@ Use the Sandbox Agent when:
 - **You want to iteratively fix an issue** - reproduce → fix → test → repeat until solved
 - You're ready to convert a working Sandbox scenario into proper UI tests
 
-**Note**: The Sandbox Agent focuses on _functional testing_, not code review. For reviewing code quality, use the [PR Agent](PR-Agent.md) instead.
+**Note**: The Sandbox Agent focuses on _functional testing_, not code review. For reviewing code quality, use the [PR Agent](PR-Agent) instead.
 
 ## Example Prompts
 
