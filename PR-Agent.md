@@ -1,4 +1,39 @@
-The PR Agent is a unified 5-phase workflow for investigating GitHub issues and reviewing/working on pull requests. It handles everything from context gathering through test verification, fix exploration, and creating PRs or review reports.
+The PR Agent validates fixes through automated testing, explores alternatives using multiple AI models, and synthesizes everything into actionable recommendations.
+
+```mermaid
+flowchart TD
+    subgraph tests ["🧪 TEST VALIDATION"]
+        A(📋 Read context) --> B{Tests exist?}
+        B -->|No| C(✍️ Write tests)
+        C --> D
+        B -->|Yes| D(✅ Verify tests<br/>catch the bug)
+    end
+    
+    subgraph explore ["🤖 MULTI-MODEL EXPLORATION"]
+        E(🔍 Analyze fix) --> F(🧠 GPT-5)
+        E --> G(🧠 Claude)
+        E --> H(🧠 Gemini)
+        F --> I(🧪 Test)
+        G --> I
+        H --> I
+    end
+    
+    subgraph output ["📊 SYNTHESIS"]
+        J(Compare results) --> K(Build consensus) --> L(📝 Generate review)
+    end
+    
+    D --> E
+    I --> J
+    
+    style tests fill:#1a1a2e,stroke:#4a9eff,color:#fff
+    style explore fill:#1a1a2e,stroke:#a855f7,color:#fff
+    style output fill:#1a1a2e,stroke:#22c55e,color:#fff
+    style L fill:#22c55e,stroke:#16a34a,color:#fff
+```
+
+> **Every fix is tested.** The agent doesn't theorize—it implements each approach, runs the tests, and reports what actually works.
+
+---
 
 ## Quick Start
 
@@ -45,17 +80,7 @@ please review PR #67890
 | "Review PR #XXXXX" | Review an existing PR with independent analysis |
 | "Continue working on #XXXXX" | Resume from where you left off |
 
-## The 5-Phase Workflow
-
-```
-┌─────────────────────────────────────────┐     ┌─────────────────────────────────────────────┐
-│  Phases 1-3 (pr.md)                     │     │  Phases 4-5 (post-gate.md)                  │
-│                                         │     │                                             │
-│  1. Pre-Flight  →  2. Tests  →  3. Gate │ ──► │  4. Fix  →  5. Report                       │
-│                          ⛔              │     │                                             │
-│                     MUST PASS            │     │  (Only after Gate ✅ PASSED)                │
-└─────────────────────────────────────────┘     └─────────────────────────────────────────────┘
-```
+## Phase Details
 
 ### Phase 1: Pre-Flight
 *Typical time: ~2-5 minutes*
