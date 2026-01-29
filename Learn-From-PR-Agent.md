@@ -1,5 +1,3 @@
-# Learn From PR Agent
-
 The **Learn From PR Agent** extracts lessons from completed PRs and **applies** improvements to the repository.
 
 ## How to Use This Agent
