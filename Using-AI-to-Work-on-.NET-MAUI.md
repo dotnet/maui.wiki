@@ -147,34 +147,34 @@ Skills encapsulate expert knowledge about specific tasks - like writing UI tests
 
 | Skill | Purpose | Example Use |
 |-------|---------|-------------|
-| [write-ui-tests](Skills#write-ui-tests) | Creates UI tests for GitHub issues | `write UI test for issue #12345` |
-| [write-xaml-tests](Skills#write-xaml-tests) | Creates XAML unit tests for parsing/compilation | `write XAML test for binding issue` |
-| [verify-tests-fail-without-fix](Skills#verify-tests-fail-without-fix) | Verifies tests actually catch the bug | Used by agents after test creation |
-| [run-device-tests](Skills#run-device-tests) | Runs device tests locally on iOS/Android/Windows | `run Button tests on iOS` |
+| [write-ui-tests](Agent-Skills#write-ui-tests) | Creates UI tests for GitHub issues | `write UI test for issue #12345` |
+| [write-xaml-tests](Agent-Skills#write-xaml-tests) | Creates XAML unit tests for parsing/compilation | `write XAML test for binding issue` |
+| [verify-tests-fail-without-fix](Agent-Skills#verify-tests-fail-without-fix) | Verifies tests actually catch the bug | Used by agents after test creation |
+| [run-device-tests](Agent-Skills#run-device-tests) | Runs device tests locally on iOS/Android/Windows | `run Button tests on iOS` |
 
 #### 🔧 Fix & Review Skills
 
 | Skill | Purpose | Example Use |
 |-------|---------|-------------|
-| [try-fix](Skills#try-fix) | Attempts ONE alternative fix, tests it, reports results | Used by PR agent in Fix phase |
-| [pr-finalize](Skills#pr-finalize) | Verifies PR title/description match implementation | `finalize PR #12345` |
-| [pr-build-status](Skills#pr-build-status) | Retrieves Azure DevOps build info and Helix logs | `check build status for PR #12345` |
+| [try-fix](Agent-Skills#try-fix) | Attempts ONE alternative fix, tests it, reports results | Used by PR agent in Fix phase |
+| [pr-finalize](Agent-Skills#pr-finalize) | Verifies PR title/description match implementation | `finalize PR #12345` |
+| [pr-build-status](Agent-Skills#pr-build-status) | Retrieves Azure DevOps build info and Helix logs | `check build status for PR #12345` |
 
 #### 📋 Triage & Discovery Skills
 
 | Skill | Purpose | Example Use |
 |-------|---------|-------------|
-| [find-reviewable-pr](Skills#find-reviewable-pr) | Finds PRs that need review, prioritized by importance | `find PRs to review` |
-| [issue-triage](Skills#issue-triage) | Queries and triages open issues one at a time | `triage Android issues` |
-| [learn-from-pr](Skills#learn-from-pr) | Analyzes PRs for lessons learned (analysis only) | `what can we learn from PR #12345?` |
+| [find-reviewable-pr](Agent-Skills#find-reviewable-pr) | Finds PRs that need review, prioritized by importance | `find PRs to review` |
+| [issue-triage](Agent-Skills#issue-triage) | Queries and triages open issues one at a time | `triage Android issues` |
+| [learn-from-pr](Agent-Skills#learn-from-pr) | Analyzes PRs for lessons learned (analysis only) | `what can we learn from PR #12345?` |
 
 #### 📝 Automation Skills
 
 | Skill | Purpose | Example Use |
 |-------|---------|-------------|
-| [ai-summary-comment](Skills#ai-summary-comment) | Posts/updates progress comments on PRs | Used by agents to report status |
+| [ai-summary-comment](Agent-Skills#ai-summary-comment) | Posts/updates progress comments on PRs | Used by agents to report status |
 
-See [Skills Reference](Skills) for detailed documentation on each skill, including scripts, parameters, and examples.
+See [Agent Skills Reference](Agent-Skills) for detailed documentation on each skill, including scripts, parameters, and examples.
 
 ---
 
