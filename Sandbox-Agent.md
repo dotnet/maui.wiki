@@ -12,8 +12,10 @@ The **Sandbox Agent** is a specialized AI assistant for working with the .NET MA
 If you use **any of our agents or just Copilot in general** to work on an issue:
 
 1. End with a message summarizing your experience
-2. Export the chat session ([how-to](https://code.visualstudio.com/docs/copilot/chat/chat-sessions#_export-a-chat-session-as-a-json-file))
-3. Attach the JSON to your PR
+2. Export the chat session:
+   - **Copilot CLI**: Use `/share file` to save as markdown or `/share gist` to create a GitHub gist
+   - **VS Code**: [Export as JSON](https://code.visualstudio.com/docs/copilot/chat/chat-sessions#_export-a-chat-session-as-a-json-file)
+3. Attach the exported session to your PR
 
 ---
 
