@@ -19,9 +19,11 @@ Using AI to Work on .NET MAUI
 ========
 - [Overview](https://github.com/dotnet/maui/wiki/Using-AI-to-Work-on-.NET-MAUI)
 - [PR Agent](https://github.com/dotnet/maui/wiki/PR-Agent)
+- [Write Tests Agent](https://github.com/dotnet/maui/wiki/Write-Tests-Agent)
 - [Sandbox Agent](https://github.com/dotnet/maui/wiki/Sandbox-Agent)
-- [UI Test Coding Agent](https://github.com/dotnet/maui/wiki/UI-Test-Coding-Agent)
-- [Using Copilot to Work with Git](https://github.com/dotnet/maui/wiki/Using-Copilot-to-Work-with-Git)
+- [Learn From PR Agent](https://github.com/dotnet/maui/wiki/Learn-From-PR-Agent)
+- [Skills Reference](https://github.com/dotnet/maui/wiki/Skills)
+- [Using Copilot with Git](https://github.com/dotnet/maui/wiki/Using-Copilot-to-Work-with-Git)
 
 When things go wrong
 ========
