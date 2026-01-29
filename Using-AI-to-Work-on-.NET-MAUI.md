@@ -44,14 +44,14 @@ This gives you control over the approach before any actions are taken.
 
 | Agent | Description | Location |
 |-------|-------------|----------|
-| [PR Agent](PR-Agent.md) | End-to-end workflow for fixing issues and reviewing PRs | `.github/agents/pr.md` |
-| [Write Tests Agent](Write-Tests-Agent.md) | Determines test type and invokes appropriate testing skill | `.github/agents/write-tests-agent.md` |
-| [Sandbox Agent](Sandbox-Agent.md) | Manual testing and PR validation with Sandbox app | `.github/agents/sandbox-agent.md` |
-| [Learn From PR Agent](Learn-From-PR-Agent.md) | Extracts lessons from PRs and applies improvements | `.github/agents/learn-from-pr.md` |
+| [PR Agent](PR-Agent) | End-to-end workflow for fixing issues and reviewing PRs | `.github/agents/pr.md` |
+| [Write Tests Agent](Write-Tests-Agent) | Determines test type and invokes appropriate testing skill | `.github/agents/write-tests-agent.md` |
+| [Sandbox Agent](Sandbox-Agent) | Manual testing and PR validation with Sandbox app | `.github/agents/sandbox-agent.md` |
+| [Learn From PR Agent](Learn-From-PR-Agent) | Extracts lessons from PRs and applies improvements | `.github/agents/learn-from-pr.md` |
 
 ---
 
-### [PR Agent](PR-Agent.md)
+### [PR Agent](PR-Agent)
 
 **Purpose**: End-to-end workflow for investigating issues and reviewing/working on PRs.
 
@@ -73,7 +73,7 @@ The PR Agent uses a **5-phase workflow**:
 
 ---
 
-### [Write Tests Agent](Write-Tests-Agent.md)
+### [Write Tests Agent](Write-Tests-Agent)
 
 **Purpose**: Determines what type of tests are needed and invokes the appropriate skill.
 
@@ -90,7 +90,7 @@ The PR Agent uses a **5-phase workflow**:
 
 ---
 
-### [Sandbox Agent](Sandbox-Agent.md)
+### [Sandbox Agent](Sandbox-Agent)
 
 **Purpose**: Test and validate PR functionality using the Sandbox app with automated deployment and testing.
 
@@ -103,7 +103,7 @@ The PR Agent uses a **5-phase workflow**:
 
 ---
 
-### [Learn From PR Agent](Learn-From-PR-Agent.md)
+### [Learn From PR Agent](Learn-From-PR-Agent)
 
 **Purpose**: Extracts lessons from completed PRs and applies improvements to the repository.
 
@@ -180,7 +180,7 @@ See [Skills Reference](Skills) for detailed documentation on each skill, includi
 
 GitHub Copilot can handle git operations for you - committing changes, squashing commits, rebasing branches, resolving conflicts, and creating PR descriptions.
 
-**See the [Using Copilot with Git Guide](Using-Copilot-to-Work-with-Git.md)** for detailed examples and prompts.
+**See the [Using Copilot with Git Guide](Using-Copilot-to-Work-with-Git)** for detailed examples and prompts.
 
 ---
 
