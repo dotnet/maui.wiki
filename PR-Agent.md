@@ -2,7 +2,27 @@ The PR Agent is a unified 5-phase workflow for investigating GitHub issues and r
 
 ## Quick Start
 
-### Using GitHub Copilot CLI
+### Recommended: Use Plan Mode First
+
+For the best results, start in **plan mode** to create and review a detailed plan before execution:
+
+1. **Enter plan mode**: Press `Shift+Tab` or use `/plan`
+2. **Request a review plan**:
+   ```
+   /plan review PR #12345 - create a detailed plan for the review
+   ```
+3. **Review the plan**: Copilot will create a structured plan. Review the steps and make adjustments.
+4. **Exit plan mode**: Press `Shift+Tab` to switch back to execution mode
+5. **Execute the plan**:
+   ```
+   proceed with the plan
+   ```
+
+This workflow gives you control over the review approach before any actions are taken.
+
+### Direct Invocation (Alternative)
+
+If you prefer to start immediately without planning:
 
 ```bash
 # Start GitHub Copilot CLI
