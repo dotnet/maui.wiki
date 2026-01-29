@@ -2,9 +2,23 @@ This guide helps you use GitHub Copilot effectively when working on the .NET MAU
 
 ## Table of Contents
 
+- [Prerequisites](#prerequisites) - What you need before starting
 - [Custom Agents](#custom-agents) - Specialized agents for specific MAUI tasks
 - [Reusable Skills](#reusable-skills) - Modular capabilities for common workflows
 - [Using Copilot with Git](#using-copilot-with-git) - Let Copilot handle your git operations
+- [Troubleshooting](#troubleshooting) - Common issues and solutions
+
+---
+
+## Prerequisites
+
+Before using the AI agents and skills, ensure you have:
+
+- **GitHub Copilot access** - Active subscription with CLI or VS Code extension
+- **VS Code** - With [GitHub Copilot extension](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) installed
+- **.NET MAUI development environment** - See [Windows Install](https://docs.microsoft.com/dotnet/maui/get-started/installation) or [macOS Install](https://learn.microsoft.com/dotnet/maui/get-started/installation?tabs=vsmac)
+- **Cloned .NET MAUI repository** - `git clone https://github.com/dotnet/maui.git`
+- **For Sandbox testing**: Android emulator and/or iOS simulator configured
 
 ---
 
@@ -220,3 +234,47 @@ All agent and skill definitions live in the `.github/` directory:
 │
 └── copilot-instructions.md    # Main repository instructions
 ```
+
+---
+
+## Troubleshooting
+
+### Agent seems stuck or taking too long
+
+Long-running operations are normal:
+- **PR Agent full workflow**: 25-60 minutes total
+- **Test verification**: 5-15 minutes per platform
+- **Sandbox builds**: 5-10 minutes first build
+
+If truly stuck, check if there's a prompt waiting for input. You can also try: "what's the current status?"
+
+### Tests won't fail (can't reproduce the bug)
+
+- Verify you're testing on the correct platform
+- Check if the reproduction steps from the issue are complete
+- Try asking: "show me the test scenario and what it's checking"
+- If tests pass when they shouldn't, the test scenario may not match the bug
+
+### Build failures
+
+Before running tests or agents:
+1. Build the MSBuild tasks first: `dotnet build Microsoft.Maui.BuildTasks.slnf`
+2. Ensure you have the correct .NET SDK (check `global.json`)
+
+### Gate phase keeps failing
+
+Gate fails when tests don't properly catch the bug. Common causes:
+- Tests pass without the fix (tests don't reproduce the bug)
+- Tests fail with the fix (fix doesn't work)
+- Wrong platform being tested
+
+Ask: "why did Gate fail?" for specific guidance.
+
+### Session times out or gets confused
+
+For long workflows, use **plan mode** to maintain control:
+1. `Shift+Tab` to enter plan mode
+2. Create a plan for your task
+3. Execute in smaller steps
+
+You can also use `/share file` to save progress before continuing.
