@@ -118,33 +118,61 @@ The PR Agent uses a **5-phase workflow**:
 
 ## Reusable Skills
 
-Skills are modular capabilities that can be invoked directly or used by agents. They provide specialized functionality for common workflows.
+Skills are modular capabilities that provide specialized functionality for common workflows. Think of them as **building blocks** that can be used directly or composed by agents to accomplish larger tasks.
+
+### Why Skills?
+
+Skills encapsulate expert knowledge about specific tasks - like writing UI tests, verifying test quality, or exploring fix alternatives. They:
+
+- **Reduce errors** by encoding best practices and conventions
+- **Save time** by automating repetitive workflows
+- **Ensure consistency** across different contributors
+- **Enable agents** to perform complex multi-step operations
 
 ### Skills vs Agents
 
 | Aspect | Skills | Agents |
 |--------|--------|--------|
+| **Scope** | Single-purpose operations | Multi-phase workflows |
+| **State** | Stateless | Track state across phases |
 | **Invoke** | Direct request or by agents | Delegate to agent |
-| **Output** | Analysis, recommendations, actions | Complete workflows with state tracking |
-| **Interaction** | Single-purpose operations | Multi-phase orchestration |
+| **Output** | Specific result (tests, analysis, status) | Complete solution with documentation |
+| **Example** | "Verify these tests fail" | "Fix issue #12345 end-to-end" |
 
-### Available Skills
+### Skill Categories
 
-| Skill | Purpose | Location |
-|-------|---------|----------|
-| [write-ui-tests](Skills.md#write-ui-tests) | Creates UI tests for GitHub issues | `.github/skills/write-ui-tests/` |
-| [write-xaml-tests](Skills.md#write-xaml-tests) | Creates XAML unit tests | `.github/skills/write-xaml-tests/` |
-| [verify-tests-fail-without-fix](Skills.md#verify-tests-fail-without-fix) | Verifies tests catch the bug | `.github/skills/verify-tests-fail-without-fix/` |
-| [try-fix](Skills.md#try-fix) | Attempts alternative fixes | `.github/skills/try-fix/` |
-| [pr-finalize](Skills.md#pr-finalize) | Verifies PR title/description match implementation | `.github/skills/pr-finalize/` |
-| [pr-build-status](Skills.md#pr-build-status) | Retrieves Azure DevOps build info for PRs | `.github/skills/pr-build-status/` |
-| [run-device-tests](Skills.md#run-device-tests) | Runs device tests locally | `.github/skills/run-device-tests/` |
-| [find-reviewable-pr](Skills.md#find-reviewable-pr) | Finds PRs that need review | `.github/skills/find-reviewable-pr/` |
-| [issue-triage](Skills.md#issue-triage) | Queries and triages open issues | `.github/skills/issue-triage/` |
-| [learn-from-pr](Skills.md#learn-from-pr) | Analyzes PRs for lessons learned (analysis only) | `.github/skills/learn-from-pr/` |
-| [ai-summary-comment](Skills.md#ai-summary-comment) | Posts progress comments on PRs | `.github/skills/ai-summary-comment/` |
+#### 🧪 Testing Skills
 
-See [Skills](Skills.md) for detailed documentation on each skill.
+| Skill | Purpose | Example Use |
+|-------|---------|-------------|
+| [write-ui-tests](Skills#write-ui-tests) | Creates UI tests for GitHub issues | `write UI test for issue #12345` |
+| [write-xaml-tests](Skills#write-xaml-tests) | Creates XAML unit tests for parsing/compilation | `write XAML test for binding issue` |
+| [verify-tests-fail-without-fix](Skills#verify-tests-fail-without-fix) | Verifies tests actually catch the bug | Used by agents after test creation |
+| [run-device-tests](Skills#run-device-tests) | Runs device tests locally on iOS/Android/Windows | `run Button tests on iOS` |
+
+#### 🔧 Fix & Review Skills
+
+| Skill | Purpose | Example Use |
+|-------|---------|-------------|
+| [try-fix](Skills#try-fix) | Attempts ONE alternative fix, tests it, reports results | Used by PR agent in Fix phase |
+| [pr-finalize](Skills#pr-finalize) | Verifies PR title/description match implementation | `finalize PR #12345` |
+| [pr-build-status](Skills#pr-build-status) | Retrieves Azure DevOps build info and Helix logs | `check build status for PR #12345` |
+
+#### 📋 Triage & Discovery Skills
+
+| Skill | Purpose | Example Use |
+|-------|---------|-------------|
+| [find-reviewable-pr](Skills#find-reviewable-pr) | Finds PRs that need review, prioritized by importance | `find PRs to review` |
+| [issue-triage](Skills#issue-triage) | Queries and triages open issues one at a time | `triage Android issues` |
+| [learn-from-pr](Skills#learn-from-pr) | Analyzes PRs for lessons learned (analysis only) | `what can we learn from PR #12345?` |
+
+#### 📝 Automation Skills
+
+| Skill | Purpose | Example Use |
+|-------|---------|-------------|
+| [ai-summary-comment](Skills#ai-summary-comment) | Posts/updates progress comments on PRs | Used by agents to report status |
+
+See [Skills Reference](Skills) for detailed documentation on each skill, including scripts, parameters, and examples.
 
 ---
 
