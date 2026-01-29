@@ -1,8 +1,11 @@
+# Using AI to Work on .NET MAUI
+
 This guide helps you use GitHub Copilot effectively when working on the .NET MAUI repository.
 
 ## Table of Contents
 
 - [Custom Agents](#custom-agents) - Specialized agents for specific MAUI tasks
+- [Reusable Skills](#reusable-skills) - Modular capabilities for common workflows
 - [Using Copilot with Git](#using-copilot-with-git) - Let Copilot handle your git operations
 
 ---
@@ -29,12 +32,23 @@ The .NET MAUI repository includes specialized AI agents designed to help with sp
 
 ### Available Agents
 
-### [PR Agent](https://github.com/dotnet/maui/wiki/PR-Agent)
+| Agent | Description | Location |
+|-------|-------------|----------|
+| [PR Agent](PR-Agent.md) | End-to-end workflow for fixing issues and reviewing PRs | `.github/agents/pr.md` |
+| [Write Tests Agent](Write-Tests-Agent.md) | Determines test type and invokes appropriate testing skill | `.github/agents/write-tests-agent.md` |
+| [Sandbox Agent](Sandbox-Agent.md) | Manual testing and PR validation with Sandbox app | `.github/agents/sandbox-agent.md` |
+| [Learn From PR Agent](Learn-From-PR-Agent.md) | Extracts lessons from PRs and applies improvements | `.github/agents/learn-from-pr.md` |
+
+---
+
+### [PR Agent](PR-Agent.md)
+
 **Purpose**: End-to-end workflow for investigating issues and reviewing/working on PRs.
 
 **When to use**: When you need to fix an issue (with or without an existing PR), review a PR with independent analysis, or continue work on an in-progress fix.
 
 The PR Agent uses a **5-phase workflow**:
+
 1. **Pre-Flight** - Context gathering from issues/PRs
 2. **Tests** - Create or verify reproduction tests exist
 3. **Gate** - Verify tests catch the issue (mandatory checkpoint)
@@ -49,19 +63,25 @@ The PR Agent uses a **5-phase workflow**:
 
 ---
 
-### [UI Test Coding Agent](https://github.com/dotnet/maui/wiki/UI-Test-Coding-Agent)
-**Purpose**: Write new UI tests for .NET MAUI with proper syntax, style, and conventions.
+### [Write Tests Agent](Write-Tests-Agent.md)
 
-**When to use**: When creating new UI tests or updating existing ones for the TestCases.HostApp and TestCases.Shared.Tests projects.
+**Purpose**: Determines what type of tests are needed and invokes the appropriate skill.
+
+**When to use**: When creating new tests for issues or PRs.
+
+**Supported test types**:
+- **UI Tests** - via `write-ui-tests` skill (visual bugs, user interactions)
+- **XAML Tests** - via `write-xaml-tests` skill (XAML parsing, compilation, source generation)
 
 **Example prompts**:
-- `write UI test for issue #12345`
-- `create UI test that verifies Button click updates a Label`
-- `write UI test for CollectionView item selection`
+- `write tests for issue #12345`
+- `create tests for this PR`
+- `add test coverage for CollectionView selection`
 
 ---
 
-### [Sandbox Agent](https://github.com/dotnet/maui/wiki/Sandbox-Agent)
+### [Sandbox Agent](Sandbox-Agent.md)
+
 **Purpose**: Test and validate PR functionality using the Sandbox app with automated deployment and testing.
 
 **When to use**: When you want to manually verify a fix works on device/simulator, reproduce an issue, or validate PR functionality.
@@ -73,8 +93,90 @@ The PR Agent uses a **5-phase workflow**:
 
 ---
 
+### [Learn From PR Agent](Learn-From-PR-Agent.md)
+
+**Purpose**: Extracts lessons from completed PRs and applies improvements to the repository.
+
+**When to use**: After complex PRs, when agents struggled to find solutions, or to improve instruction files and skills based on lessons learned.
+
+**Example prompts**:
+- `learn from PR #12345 and apply improvements`
+- `improve repo based on what we learned`
+- `update skills based on PR`
+
+---
+
+## Reusable Skills
+
+Skills are modular capabilities that can be invoked directly or used by agents. They provide specialized functionality for common workflows.
+
+### Skills vs Agents
+
+| Aspect | Skills | Agents |
+|--------|--------|--------|
+| **Invoke** | Direct request or by agents | Delegate to agent |
+| **Output** | Analysis, recommendations, actions | Complete workflows with state tracking |
+| **Interaction** | Single-purpose operations | Multi-phase orchestration |
+
+### Available Skills
+
+| Skill | Purpose | Location |
+|-------|---------|----------|
+| [write-ui-tests](Skills.md#write-ui-tests) | Creates UI tests for GitHub issues | `.github/skills/write-ui-tests/` |
+| [write-xaml-tests](Skills.md#write-xaml-tests) | Creates XAML unit tests | `.github/skills/write-xaml-tests/` |
+| [verify-tests-fail-without-fix](Skills.md#verify-tests-fail-without-fix) | Verifies tests catch the bug | `.github/skills/verify-tests-fail-without-fix/` |
+| [try-fix](Skills.md#try-fix) | Attempts alternative fixes | `.github/skills/try-fix/` |
+| [pr-finalize](Skills.md#pr-finalize) | Verifies PR title/description match implementation | `.github/skills/pr-finalize/` |
+| [pr-build-status](Skills.md#pr-build-status) | Retrieves Azure DevOps build info for PRs | `.github/skills/pr-build-status/` |
+| [run-device-tests](Skills.md#run-device-tests) | Runs device tests locally | `.github/skills/run-device-tests/` |
+| [find-reviewable-pr](Skills.md#find-reviewable-pr) | Finds PRs that need review | `.github/skills/find-reviewable-pr/` |
+| [issue-triage](Skills.md#issue-triage) | Queries and triages open issues | `.github/skills/issue-triage/` |
+| [learn-from-pr](Skills.md#learn-from-pr) | Analyzes PRs for lessons learned (analysis only) | `.github/skills/learn-from-pr/` |
+| [ai-summary-comment](Skills.md#ai-summary-comment) | Posts progress comments on PRs | `.github/skills/ai-summary-comment/` |
+
+See [Skills](Skills.md) for detailed documentation on each skill.
+
+---
+
 ## Using Copilot with Git
 
 GitHub Copilot can handle git operations for you - committing changes, squashing commits, rebasing branches, resolving conflicts, and creating PR descriptions.
 
-**See the [Using Copilot with Git Guide](https://github.com/dotnet/maui/wiki/Using-Copilot-to-Work-with-Git)** for detailed examples and prompts.
+**See the [Using Copilot with Git Guide](Using-Copilot-to-Work-with-Git.md)** for detailed examples and prompts.
+
+---
+
+## Repository Structure
+
+All agent and skill definitions live in the `.github/` directory:
+
+```
+.github/
+├── agents/                    # Custom agent definitions
+│   ├── pr.md                  # PR Agent (Phases 1-3)
+│   ├── pr/post-gate.md        # PR Agent (Phases 4-5)
+│   ├── sandbox-agent.md       # Sandbox testing agent
+│   ├── write-tests-agent.md   # Test writing agent
+│   └── learn-from-pr.md       # Learning agent
+│
+├── skills/                    # Reusable skills
+│   ├── ai-summary-comment/    # PR comment posting
+│   ├── find-reviewable-pr/    # PR discovery
+│   ├── issue-triage/          # Issue triage
+│   ├── learn-from-pr/         # PR analysis
+│   ├── pr-build-status/       # Build status retrieval
+│   ├── pr-finalize/           # PR finalization
+│   ├── run-device-tests/      # Device test execution
+│   ├── try-fix/               # Fix exploration
+│   ├── verify-tests-fail-without-fix/  # Test verification
+│   ├── write-ui-tests/        # UI test creation
+│   └── write-xaml-tests/      # XAML test creation
+│
+├── instructions/              # Context-specific guidance
+│   ├── uitests.instructions.md
+│   ├── xaml-unittests.instructions.md
+│   ├── sandbox.instructions.md
+│   └── ...
+│
+└── copilot-instructions.md    # Main repository instructions
+```
