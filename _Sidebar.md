@@ -22,7 +22,7 @@ Using AI to Work on .NET MAUI
 - [Write Tests Agent](https://github.com/dotnet/maui/wiki/Write-Tests-Agent)
 - [Sandbox Agent](https://github.com/dotnet/maui/wiki/Sandbox-Agent)
 - [Learn From PR Agent](https://github.com/dotnet/maui/wiki/Learn-From-PR-Agent)
-- [Skills Reference](https://github.com/dotnet/maui/wiki/Skills)
+- [Agent Skills](https://github.com/dotnet/maui/wiki/Agent-Skills)
 - [Using Copilot with Git](https://github.com/dotnet/maui/wiki/Using-Copilot-to-Work-with-Git)
 
 When things go wrong
