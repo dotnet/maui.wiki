@@ -5,17 +5,7 @@ The **Sandbox Agent** is a specialized AI assistant for working with the .NET MA
 - **VS Code**: [Custom Agents in VS Code](https://code.visualstudio.com/docs/copilot/customization/custom-agents)
 - **Copilot CLI**: [GitHub Copilot CLI](https://github.com/github/copilot-cli)
 
----
-
-## Export Your Chat Sessions
-
-If you use **any of our agents or just Copilot in general** to work on an issue:
-
-1. End with a message summarizing your experience
-2. Export the chat session:
-   - **Copilot CLI**: Use `/share file` to save as markdown or `/share gist` to create a GitHub gist
-   - **VS Code**: [Export as JSON](https://code.visualstudio.com/docs/copilot/chat/chat-sessions#_export-a-chat-session-as-a-json-file)
-3. Attach the exported session to your PR
+See [Export Your Chat Sessions](Using-AI-to-Work-on-.NET-MAUI#export-your-chat-sessions) after completing your work.
 
 ---
 
@@ -24,7 +14,7 @@ If you use **any of our agents or just Copilot in general** to work on an issue:
 The Sandbox Agent:
 
 - ✅ Sets up test scenarios in the Sandbox app
-- ✅ Deploys to iOS/Android simulators and emulators
+- ✅ Deploys to Android, iOS, MacCatalyst, and Windows
 - ✅ Runs automated Appium tests to reproduce issues
 - ✅ Validates PR fixes work correctly
 - ✅ Reproduces reported issues
@@ -203,19 +193,34 @@ You can override by specifying:
 test PR #12345 on iOS
 ```
 
+## Supported Platforms
+
+| Platform | Command | Notes |
+|----------|---------|-------|
+| Android | `-Platform android` | Requires Android emulator |
+| iOS | `-Platform ios` | Requires iOS simulator (macOS only) |
+| MacCatalyst | `-Platform catalyst` | Runs on macOS host directly |
+| Windows | `-Platform windows` | Runs on Windows host directly |
+
 ## Scripts Used
 
 The Sandbox Agent uses `BuildAndRunSandbox.ps1`:
 
 ```bash
 # Android
-pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform Android
+pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform android
 
 # iOS (auto-detects device)
-pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform iOS
+pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform ios
 
 # iOS with specific device
-pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform iOS -DeviceUdid "YOUR-DEVICE-UDID"
+pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform ios -DeviceUdid "YOUR-DEVICE-UDID"
+
+# MacCatalyst
+pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform catalyst
+
+# Windows
+pwsh .github/scripts/BuildAndRunSandbox.ps1 -Platform windows
 ```
 
 ## File Locations
