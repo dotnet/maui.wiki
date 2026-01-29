@@ -5,17 +5,7 @@ The **Write Tests Agent** is a specialized AI assistant that determines what typ
 - **VS Code**: [Custom Agents in VS Code](https://code.visualstudio.com/docs/copilot/customization/custom-agents)
 - **Copilot CLI**: [GitHub Copilot CLI](https://github.com/github/copilot-cli)
 
----
-
-## Export Your Chat Sessions
-
-If you use **any of our agents or just Copilot in general** to work on an issue:
-
-1. End with a message summarizing your experience
-2. Export the chat session:
-   - **Copilot CLI**: Use `/share file` to save as markdown or `/share gist` to create a GitHub gist
-   - **VS Code**: [Export as JSON](https://code.visualstudio.com/docs/copilot/chat/chat-sessions#_export-a-chat-session-as-a-json-file)
-3. Attach the exported session to your PR
+See [Export Your Chat Sessions](Using-AI-to-Work-on-.NET-MAUI#export-your-chat-sessions) after completing your work.
 
 ---
 
