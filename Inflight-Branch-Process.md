@@ -18,7 +18,9 @@ This system improves testing reliability and prevents unstable changes from affe
 3. **Continue merging PRs into inflight/current**  
    - While `candidate` stabilizes, ongoing development continues in `current`.  
 
-4. **Merge inflight/candidate into main**  
+4. **Merge inflight/candidate into main**
+   - !!! Make sure to do a merge commit, DO NOT SQUASH !!!
+      - If you do accidentally squash commit the inflight/candidate PR, revert the PR, merge that to main, restore the inflight/candidate branch and open a new PR with that which you then merge _without_ squashing.
    - Once `candidate` is stable, it gets merged into `main`.  
 
 5. **Delete inflight/candidate**  
