@@ -3,38 +3,33 @@ The PR Agent validates fixes through automated testing, explores alternatives us
 ```mermaid
 %%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#1e1e2e', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#45475a', 'lineColor': '#6c7086', 'secondaryColor': '#313244', 'tertiaryColor': '#181825'}}}%%
 flowchart LR
-    subgraph validate ["🧪 VALIDATE"]
+    subgraph gate ["🧪 GATE"]
         direction TB
-        V1[Read PR context]
-        V2[Find or create tests]
-        V3[Verify tests catch bug]
-        V1 --> V2 --> V3
+        G1[Verify tests fail without fix]
+        G2[Verify tests pass with fix]
+        G1 --> G2
     end
     
-    subgraph explore ["🤖 EXPLORE"]
+    subgraph review ["🤖 PR REVIEW"]
         direction TB
-        E1[Analyze proposed fix]
-        E1 --> E2a[GPT-5.2]
-        E1 --> E2b[Claude Opus]
-        E1 --> E2c[Gemini Pro]
-        E2a --> E3[Test each fix]
-        E2b --> E3
-        E2c --> E3
+        R1[Pre-Flight: gather context]
+        R2[Try-Fix: 4 models explore alternatives]
+        R3[Report: write recommendation]
+        R1 --> R2 --> R3
     end
     
-    subgraph synthesize ["📊 SYNTHESIZE"]
+    subgraph post ["📊 POST"]
         direction TB
-        S1[Compare all results]
-        S2[Build consensus]
-        S3[Generate review]
-        S1 --> S2 --> S3
+        P1[Post AI summary comment]
+        P2[Apply agent labels]
+        P1 --> P2
     end
     
-    validate --> explore --> synthesize
+    gate --> review --> post
     
-    style validate fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
-    style explore fill:#1e1e2e,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
-    style synthesize fill:#1e1e2e,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style gate fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+    style review fill:#1e1e2e,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+    style post fill:#1e1e2e,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
 ```
 
 > **Every fix is tested.** The agent doesn't theorize—it implements each approach, runs tests, and reports what works.
@@ -69,12 +64,8 @@ If you prefer to start immediately without planning:
 # Start GitHub Copilot CLI
 copilot
 
-# Invoke the PR agent
-/agent pr
-
-# Then ask it to work on an issue or PR
-please fix issue #12345
-please review PR #67890
+# Ask it to review a PR
+please review PR #12345
 ```
 
 ### Trigger Phrases
@@ -86,100 +77,115 @@ please review PR #67890
 | "Review PR #XXXXX" | Review an existing PR with independent analysis |
 | "Continue working on #XXXXX" | Resume from where you left off |
 
-## Phase Details
+---
 
-### Phase 1: Pre-Flight
-*Typical time: ~2-5 minutes*
+## How It Works
 
-**Context gathering only** - no code analysis, no fix opinions, no running tests.
+The pipeline is orchestrated by `Review-PR.ps1`, which runs 4 steps:
 
-- Create state file in `CustomAgentLogsTmp/PRState/pr-XXXXX.md`
-- Read issue description and comments
-- Document platforms affected
-- Identify files changed (if PR exists)
-- Note disagreements and edge cases from comments
+### Step 0: Branch Setup
 
-### Phase 2: Tests
-*Typical time: ~5-15 minutes (longer if creating new tests)*
+Creates a clean review branch from `main` and squash-merges the PR onto it. If there are merge conflicts, the script posts a comment on the PR and exits.
 
-**Ensure reproduction tests exist** - tests must be verified to FAIL.
+### Step 1: Gate
 
-- Check if tests already exist in PR
-- If not, create them using the `write-ui-tests` or `write-xaml-tests` skill
-- Verify tests compile
-- Verify tests FAIL (reproduce the bug)
+Runs `verify-tests-fail.ps1` to confirm tests actually catch the bug:
+- Tests must **fail** without the fix (on the `main` baseline)
+- Tests must **pass** with the fix applied
 
-### Phase 3: Gate ⛔
-*Typical time: ~5-10 minutes*
+If the PR has no tests, the gate can invoke `write-ui-tests` or `write-xaml-tests` to create them. The gate result is passed forward as context.
 
-**Mandatory checkpoint** - must pass before continuing.
+### Step 2: PR Review (3-phase skill)
 
-- For PRs: Verify tests FAIL without fix, PASS with fix
-- For Issues: Confirm tests were verified to fail in Phase 2
-- Uses `verify-tests-fail-without-fix` skill
+Invokes the `pr-review` skill via Copilot CLI, which runs three phases:
 
-**If Gate fails, stop and fix the tests before proceeding.**
+**Pre-Flight** — Reads the linked issue, PR description, comments, and classifies changed files. No code analysis yet — just context gathering.
 
-### Phase 4: Fix
-*Typical time: ~10-30 minutes (varies by complexity)*
+**Try-Fix** — The core of the review. Four AI models explore independent fix ideas **sequentially**, each learning from prior attempts:
 
-**Explore independent alternatives** using the `try-fix` skill.
+| Order | Model |
+|-------|-------|
+| 1 | Claude Opus 4.6 |
+| 2 | Claude Sonnet 4.6 |
+| 3 | GPT-5.3-Codex |
+| 4 | Gemini-3-Pro-Preview |
 
-Even when a PR already has a fix, Phase 4 requires running `try-fix` to:
+Each model:
+1. Generates an independent fix idea (without seeing the PR's solution first)
+2. Implements it
+3. Runs tests to verify
 
-1. Generate independent fix ideas (without looking at PR's solution)
-2. Test alternatives empirically
-3. Compare with PR's fix
+After all 4 attempts, a **cross-pollination** round asks each model if it has new ideas based on all results so far. This repeats until all models say "NO NEW IDEAS" (max 3 rounds).
 
-The PR's fix is already validated by Gate. The `try-fix` skill explores if there's something better.
+The best fix is selected by comparing all passing candidates on simplicity, robustness, and codebase consistency.
 
-### Phase 5: Report
-*Typical time: ~2-5 minutes*
+**Report** — Writes the final review recommendation (APPROVE or REQUEST CHANGES) with a comparison of all fix candidates.
 
-**Deliver the result**:
+### Step 3: Post AI Summary
 
-- **For PRs**: Write review with APPROVE or REQUEST CHANGES
-- **For Issues**: Create a new PR with the fix
+Posts the review as a collapsible comment on the PR, including the gate result, try-fix comparison table, and final recommendation.
+
+### Step 4: Apply Labels
+
+Parses the phase output files and applies `s/agent-*` labels to the PR:
+
+| Label | Meaning |
+|-------|---------|
+| `s/agent-reviewed` | PR was reviewed by agent (always applied) |
+| `s/agent-approved` | Agent recommends approval |
+| `s/agent-changes-requested` | Agent recommends changes |
+| `s/agent-review-incomplete` | Agent couldn't complete all phases |
+| `s/agent-gate-passed` | Tests verified to catch the bug |
+| `s/agent-gate-failed` | Could not verify tests catch the bug |
+| `s/agent-fix-win` | Agent found a better fix than the PR |
+| `s/agent-fix-pr-picked` | PR's fix was the best option |
+| `s/agent-fix-implemented` | (Manual) Maintainer confirms author adopted agent's suggestion |
+
+---
 
 ## Skills Used
 
 | Skill | Purpose |
 |-------|---------|
-| `write-ui-tests` | Creates UI tests for issues following MAUI conventions |
+| `pr-review` | Orchestrates the 3-phase review (Pre-Flight, Try-Fix, Report) |
+| `code-review` | Deep code review with MAUI-specific rules (345 rules across 20 categories) |
+| `try-fix` | Single-model fix attempt — generates, implements, and tests one approach |
+| `verify-tests-fail-without-fix` | Confirms tests catch the bug (fail without fix, pass with fix) |
+| `write-ui-tests` | Creates UI tests if the PR has none |
 | `write-xaml-tests` | Creates XAML unit tests for parsing/compilation issues |
-| `verify-tests-fail-without-fix` | Verifies tests catch bugs (auto-detects mode) |
-| `try-fix` | Proposes and tests independent fix approaches |
-| `pr-build-status` | Retrieves Azure DevOps build status for PRs |
+| `evaluate-pr-tests` | Evaluates test quality, coverage, and appropriateness |
+| `pr-finalize` | Verifies PR title/description match implementation before merge |
 
 ## State Tracking
 
-The agent maintains state in `CustomAgentLogsTmp/PRState/pr-XXXXX.md` files. This allows:
-
-- Resuming interrupted sessions
-- Tracking progress across phases
-- Recording fix attempts and their outcomes
+All phase output is written to `CustomAgentLogsTmp/PRState/{PRNumber}/PRAgent/{phase}/content.md`. This allows resuming interrupted sessions and tracking fix attempts.
 
 ## When NOT to Use
 
 | Task | Use Instead |
 |------|-------------|
-| Just run tests manually | `sandbox-agent` |
-| Only write tests without fixing | `write-tests-agent` |
-| Quick manual validation | `sandbox-agent` |
+| Just run tests manually | [Sandbox Agent](Sandbox-Agent) |
+| Only write tests without fixing | [Write Tests Agent](Write-Tests-Agent) |
+| Quick manual validation | [Sandbox Agent](Sandbox-Agent) |
+| Extract lessons from a completed PR | [Learn From PR Agent](Learn-From-PR-Agent) |
 
 ## File Locations
 
 | File | Purpose |
 |------|---------|
-| `.github/agents/pr.md` | Phases 1-3 (Pre-Flight, Tests, Gate) |
-| `.github/agents/pr/post-gate.md` | Phases 4-5 (Fix, Report) |
+| `.github/scripts/Review-PR.ps1` | Main orchestrator script |
+| `.github/skills/pr-review/SKILL.md` | 3-phase review skill definition |
+| `.github/skills/code-review/SKILL.md` | Deep code review rules |
+| `.github/pr-review/pr-preflight.md` | Pre-Flight phase instructions |
+| `.github/pr-review/pr-gate.md` | Gate phase instructions |
+| `.github/pr-review/pr-report.md` | Report phase instructions |
 | `.github/skills/try-fix/SKILL.md` | Fix exploration skill |
-| `.github/skills/write-ui-tests/SKILL.md` | UI test creation skill |
-| `.github/skills/write-xaml-tests/SKILL.md` | XAML test creation skill |
-| `.github/skills/verify-tests-fail-without-fix/SKILL.md` | Test verification skill |
+| `.github/scripts/shared/Update-AgentLabels.ps1` | Label management |
+| `.github/docs/agent-labels.md` | Label system documentation |
 
 ## Related Documentation
 
-- [UI Testing Guide](https://github.com/dotnet/maui/blob/main/.github/instructions/uitests.instructions.md) - How to write UI tests
-- [XAML Testing Guide](https://github.com/dotnet/maui/blob/main/.github/instructions/xaml-unittests.instructions.md) - How to write XAML unit tests
-- [Contributing Guidelines](https://github.com/dotnet/maui/blob/main/.github/CONTRIBUTING.md)
+- [Agent Skills](Agent-Skills) - All available skills
+- [Write Tests Agent](Write-Tests-Agent) - Test creation agent
+- [Learn From PR Agent](Learn-From-PR-Agent) - Post-PR learning
+- [Sandbox Agent](Sandbox-Agent) - Manual testing agent

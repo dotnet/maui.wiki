@@ -6,7 +6,7 @@ Skills are modular capabilities you can use directly with Copilot. Just ask natu
 
 ### write-ui-tests
 
-Creates automated UI tests for GitHub issues.
+Creates automated UI tests for GitHub issues. Iterates until tests actually **fail**, proving they catch the bug.
 
 **Example prompts:**
 ```
@@ -14,9 +14,6 @@ write UI test for issue #12345
 ```
 ```
 create a UI test that verifies Button click updates a Label
-```
-```
-write UI test for CollectionView item selection bug
 ```
 
 ---
@@ -32,191 +29,189 @@ write XAML test for issue #12345
 ```
 create test for x:Name resolution bug
 ```
-```
-write test for binding compilation issue
-```
 
 ---
 
 ### verify-tests-fail-without-fix
 
-Verifies that tests actually catch the bug (tests should FAIL without the fix).
+Verifies that tests actually catch the bug — tests should FAIL without the fix, PASS with the fix. Auto-detects the test type (UI tests, device tests, unit tests).
 
 **Example prompts:**
 ```
 verify my tests fail without the fix on Android
 ```
 ```
-run full verification on iOS - tests should fail without fix, pass with fix
+run full verification on iOS
 ```
 
 ---
 
 ### run-device-tests
 
-Runs .NET MAUI device tests locally on simulator/emulator.
+Builds and runs .NET MAUI device tests locally on simulator/emulator.
 
 **Example prompts:**
 ```
-run Button tests on iOS
+run device tests for Controls on Android
 ```
 ```
-run CollectionView device tests on Android
-```
-```
-run Core device tests on MacCatalyst
+run device tests for Core on iOS
 ```
 
 ---
 
-## 🔧 Fix & Review Skills
+### run-helix-tests
 
-### try-fix
-
-Explores an alternative fix approach, tests it, and reports results.
+Submits and monitors .NET MAUI unit tests on Helix infrastructure.
 
 **Example prompts:**
 ```
-try a different fix for issue #12345
+run XAML unit tests on Helix
 ```
 ```
-explore an alternative approach to the PR fix
+run Core tests on Helix
 ```
 
-*Note: Usually invoked by the PR agent, but can be used directly.*
+---
+
+### run-integration-tests
+
+Builds, packs, and runs .NET MAUI integration tests locally. Validates templates, samples, and end-to-end scenarios.
+
+**Example prompts:**
+```
+run integration tests
+```
+```
+run template tests on iOS
+```
+
+---
+
+### evaluate-pr-tests
+
+Evaluates test quality, coverage, and appropriateness on PRs that add or modify tests.
+
+**Example prompts:**
+```
+evaluate tests on PR #12345
+```
+```
+are the tests on this PR sufficient?
+```
+
+---
+
+## 🔍 PR Review Skills
+
+### pr-review
+
+End-to-end PR reviewer. Orchestrates 3 phases — Pre-Flight, Try-Fix (4 models), Report. The Gate phase runs separately before this skill via `Review-PR.ps1`.
+
+**Example prompts:**
+```
+review PR #12345
+```
+```
+work on PR #12345
+```
+
+See [PR Agent](PR-Agent) for the full pipeline documentation.
+
+---
+
+### code-review
+
+Deep code review with 345 MAUI-specific review rules distilled from 142 high-discussion PRs. Independence-first assessment — forms opinion from code before reading PR description.
+
+**Example prompts:**
+```
+review code for PR #12345
+```
+```
+code review PR #12345
+```
+
+---
+
+### try-fix
+
+Attempts ONE alternative fix for a bug, tests it empirically, and reports results. Explores a DIFFERENT approach from the PR's existing fix.
+
+**Example prompts:**
+```
+try an alternative fix for issue #12345
+```
 
 ---
 
 ### pr-finalize
 
-Verifies PR title and description match the actual changes.
+Finalizes a PR for merge by verifying title/description match the implementation and performing a light code review.
 
 **Example prompts:**
 ```
-finalize PR #12345
-```
-```
-check if PR description is accurate
-```
-```
-review the commit message for this PR
+finalize PR #12345 for merge
 ```
 
 ---
-
-### pr-build-status
-
-Gets CI build status, failures, and Helix test logs.
-
-**Example prompts:**
-```
-check build status for PR #12345
-```
-```
-why did PR #12345 fail?
-```
-```
-get Helix logs for the failing tests
-```
-
----
-
-## 📋 Triage & Discovery Skills
 
 ### find-reviewable-pr
 
-Finds PRs that need review, prioritized by importance.
+Finds open PRs that are good candidates for review, prioritized by age, CI status, and review state.
 
 **Example prompts:**
 ```
 find PRs to review
 ```
 ```
-show me milestoned PRs that need review
-```
-```
-find Android PRs from partners
-```
-```
-what community PRs are waiting for review?
+what PRs need attention?
 ```
 
 ---
 
-### issue-triage
-
-Helps triage open issues one at a time.
-
-**Example prompts:**
-```
-help me triage issues
-```
-```
-show me old Android issues that need attention
-```
-```
-find issues without milestones
-```
-
----
+## 📚 Learning Skills
 
 ### learn-from-pr
 
-Analyzes a PR to extract lessons learned (what worked, what didn't).
+Analyzes a completed PR to extract lessons learned from agent behavior — what failed, what worked, what to reinforce. Generates actionable recommendations for instruction files, skills, and documentation.
 
 **Example prompts:**
 ```
 what can we learn from PR #12345?
 ```
 ```
-analyze why the agent struggled with PR #12345
+analyze PR #12345 for lessons
 ```
 
-*Note: For applying improvements automatically, use the learn-from-pr **agent** instead.*
+See [Learn From PR Agent](Learn-From-PR-Agent) for the agent that also **applies** the recommendations.
 
 ---
 
-## 📝 Automation Skills
+## 🔧 Infrastructure Skills
 
-### ai-summary-comment
+### issue-triage
 
-Posts progress comments on PRs (usually used by agents automatically).
+Queries and triages open GitHub issues. Initializes a session, loads a batch, and presents issues one at a time for triage decisions.
 
 **Example prompts:**
 ```
-post a summary comment on PR #12345
+let's triage issues
 ```
 ```
-update the AI review comment
+grab me 10 issues to triage
 ```
 
 ---
 
-## Quick Reference
+### azdo-build-investigator
 
-| Skill | What to Say |
-|-------|-------------|
-| write-ui-tests | `write UI test for issue #12345` |
-| write-xaml-tests | `write XAML test for binding bug` |
-| verify-tests-fail-without-fix | `verify my tests fail without the fix` |
-| run-device-tests | `run Button tests on iOS` |
-| try-fix | `try a different fix approach` |
-| pr-finalize | `finalize PR #12345` |
-| pr-build-status | `why did the PR build fail?` |
-| find-reviewable-pr | `find PRs to review` |
-| issue-triage | `help me triage issues` |
-| learn-from-pr | `what can we learn from PR #12345?` |
-| ai-summary-comment | `post summary comment on PR` |
+Investigates Azure DevOps CI failures — build errors, Helix test logs, and binlog analysis.
 
----
-
-## Skill Locations
-
-All skills are in `.github/skills/` if you want to see the implementation details:
-
+**Example prompts:**
 ```
-.github/skills/
-├── skill-name/
-│   ├── SKILL.md           # Full documentation
-│   └── scripts/           # PowerShell scripts
+investigate CI failure on PR #12345
+```
+```
+why did the build fail?
 ```
