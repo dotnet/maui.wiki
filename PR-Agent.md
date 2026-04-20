@@ -5,15 +5,16 @@ The PR Agent validates fixes through automated testing, explores alternatives us
 flowchart LR
     subgraph gate ["🧪 GATE"]
         direction TB
-        G1[Verify tests fail without fix]
-        G2[Verify tests pass with fix]
-        G1 --> G2
+        G1[Detect tests in PR]
+        G2[Verify tests fail without fix]
+        G3[Verify tests pass with fix]
+        G1 --> G2 --> G3
     end
     
     subgraph review ["🤖 PR REVIEW"]
         direction TB
         R1[Pre-Flight: gather context]
-        R2[Try-Fix: 4 models explore alternatives]
+        R2[Try-Fix: 4 models sequentially]
         R3[Report: write recommendation]
         R1 --> R2 --> R3
     end
@@ -54,14 +55,9 @@ For the best results, start in **plan mode** to create and review a detailed pla
    proceed with the plan
    ```
 
-This workflow gives you control over the review approach before any actions are taken.
-
 ### Direct Invocation (Alternative)
 
-If you prefer to start immediately without planning:
-
 ```bash
-# Start GitHub Copilot CLI
 copilot
 
 # Ask it to review a PR
@@ -72,36 +68,47 @@ please review PR #12345
 
 | Phrase | Description |
 |--------|-------------|
-| "Fix issue #XXXXX" | Works whether or not a PR exists |
-| "Work on issue #XXXXX" | Investigate and implement a fix |
 | "Review PR #XXXXX" | Review an existing PR with independent analysis |
-| "Continue working on #XXXXX" | Resume from where you left off |
+| "Work on PR #XXXXX" | Investigate and implement a fix |
+| "Fix issue #XXXXX" | Works whether or not a PR exists |
 
 ---
 
 ## How It Works
 
-The pipeline is orchestrated by `Review-PR.ps1`, which runs 4 steps:
+The pipeline is orchestrated by [`Review-PR.ps1`](https://github.com/dotnet/maui/blob/main/.github/scripts/Review-PR.ps1):
+
+```bash
+.\Review-PR.ps1 -PRNumber 33687
+.\Review-PR.ps1 -PRNumber 33687 -Platform ios
+```
 
 ### Step 0: Branch Setup
 
-Creates a clean review branch from `main` and squash-merges the PR onto it. If there are merge conflicts, the script posts a comment on the PR and exits.
+Creates a review branch from `main` and squash-merges the PR onto it. If there are merge conflicts, posts a comment on the PR and exits.
 
 ### Step 1: Gate
 
-Runs `verify-tests-fail.ps1` to confirm tests actually catch the bug:
-- Tests must **fail** without the fix (on the `main` baseline)
-- Tests must **pass** with the fix applied
+Runs [`verify-tests-fail.ps1`](https://github.com/dotnet/maui/blob/main/.github/skills/verify-tests-fail-without-fix/scripts/verify-tests-fail.ps1) directly (no Copilot agent — pure script):
 
-If the PR has no tests, the gate can invoke `write-ui-tests` or `write-xaml-tests` to create them. The gate result is passed forward as context.
+1. Detects tests in the PR diff via `Detect-TestsInDiff.ps1`
+2. Verifies tests **fail** without the fix (baseline)
+3. Verifies tests **pass** with the fix applied
 
-### Step 2: PR Review (3-phase skill)
+Results:
+- **PASSED** — tests catch the bug ✅
+- **SKIPPED** — no tests detected in PR (recommends `@copilot write tests for this PR`)
+- **FAILED** — tests didn't behave as expected ❌
 
-Invokes the `pr-review` skill via Copilot CLI, which runs three phases:
+The gate result is posted as a PR comment and passed as context to Step 2.
 
-**Pre-Flight** — Reads the linked issue, PR description, comments, and classifies changed files. No code analysis yet — just context gathering.
+### Step 2: PR Review
 
-**Try-Fix** — The core of the review. Four AI models explore independent fix ideas **sequentially**, each learning from prior attempts:
+Invokes Copilot CLI with the prompt "Use a skill to review PR #XXXXX", which triggers the [`pr-review`](https://github.com/dotnet/maui/blob/main/.github/skills/pr-review/SKILL.md) skill. This runs three phases:
+
+**Pre-Flight** — Reads the linked issue, PR description, and comments. Classifies changed files. No code analysis — just context gathering. Output: `pre-flight/content.md`
+
+**Try-Fix (mandatory)** — Four models explore independent fix ideas **sequentially**:
 
 | Order | Model |
 |-------|-------|
@@ -110,82 +117,59 @@ Invokes the `pr-review` skill via Copilot CLI, which runs three phases:
 | 3 | GPT-5.3-Codex |
 | 4 | Gemini-3-Pro-Preview |
 
-Each model:
-1. Generates an independent fix idea (without seeing the PR's solution first)
-2. Implements it
-3. Runs tests to verify
+Each model generates an independent fix (without seeing the PR's solution first), implements it, and runs tests. Between attempts, the baseline is restored via `EstablishBrokenBaseline.ps1 -Restore`.
 
-After all 4 attempts, a **cross-pollination** round asks each model if it has new ideas based on all results so far. This repeats until all models say "NO NEW IDEAS" (max 3 rounds).
+After all 4 attempts, **cross-pollination** rounds ask each model for new ideas based on all results. Repeats until all say "NO NEW IDEAS" (max 3 rounds).
 
-The best fix is selected by comparing all passing candidates on simplicity, robustness, and codebase consistency.
+The best passing fix is selected by comparing simplicity, robustness, and codebase consistency. Output: `try-fix/content.md`
 
-**Report** — Writes the final review recommendation (APPROVE or REQUEST CHANGES) with a comparison of all fix candidates.
+**Report** — Writes the final recommendation (APPROVE or REQUEST CHANGES) with a comparison table of all fix candidates. Output: `report/content.md`
 
 ### Step 3: Post AI Summary
 
-Posts the review as a collapsible comment on the PR, including the gate result, try-fix comparison table, and final recommendation.
+Runs `post-ai-summary-comment.ps1` to post the review as a PR comment combining gate result, try-fix comparison, and recommendation.
 
 ### Step 4: Apply Labels
 
-Parses the phase output files and applies `s/agent-*` labels to the PR:
+Runs `Update-AgentLabels.ps1` to parse the phase output files and apply labels:
 
 | Label | Meaning |
 |-------|---------|
-| `s/agent-reviewed` | PR was reviewed by agent (always applied) |
+| `s/agent-reviewed` | PR was reviewed (always applied) |
 | `s/agent-approved` | Agent recommends approval |
 | `s/agent-changes-requested` | Agent recommends changes |
 | `s/agent-review-incomplete` | Agent couldn't complete all phases |
-| `s/agent-gate-passed` | Tests verified to catch the bug |
+| `s/agent-gate-passed` | Tests catch the bug |
 | `s/agent-gate-failed` | Could not verify tests catch the bug |
-| `s/agent-fix-win` | Agent found a better fix than the PR |
-| `s/agent-fix-pr-picked` | PR's fix was the best option |
-| `s/agent-fix-implemented` | (Manual) Maintainer confirms author adopted agent's suggestion |
+| `s/agent-fix-win` | Agent found a better fix |
+| `s/agent-fix-pr-picked` | PR's fix was best |
+| `s/agent-fix-implemented` | (Manual) Author adopted agent's suggestion |
 
 ---
 
-## Skills Used
+## Output Structure
 
-| Skill | Purpose |
-|-------|---------|
-| `pr-review` | Orchestrates the 3-phase review (Pre-Flight, Try-Fix, Report) |
-| `code-review` | Deep code review with MAUI-specific rules (345 rules across 20 categories) |
-| `try-fix` | Single-model fix attempt — generates, implements, and tests one approach |
-| `verify-tests-fail-without-fix` | Confirms tests catch the bug (fail without fix, pass with fix) |
-| `write-ui-tests` | Creates UI tests if the PR has none |
-| `write-xaml-tests` | Creates XAML unit tests for parsing/compilation issues |
-| `evaluate-pr-tests` | Evaluates test quality, coverage, and appropriateness |
-| `pr-finalize` | Verifies PR title/description match implementation before merge |
+All phase output is written to `CustomAgentLogsTmp/PRState/{PRNumber}/PRAgent/`:
 
-## State Tracking
-
-All phase output is written to `CustomAgentLogsTmp/PRState/{PRNumber}/PRAgent/{phase}/content.md`. This allows resuming interrupted sessions and tracking fix attempts.
+```
+gate/content.md           ← Gate result
+pre-flight/content.md     ← PR context and file classification
+try-fix/content.md        ← Fix comparison table
+  attempt-{N}/            ← Per-model attempt details
+report/content.md         ← Final recommendation
+```
 
 ## When NOT to Use
 
 | Task | Use Instead |
 |------|-------------|
 | Just run tests manually | [Sandbox Agent](Sandbox-Agent) |
-| Only write tests without fixing | [Write Tests Agent](Write-Tests-Agent) |
-| Quick manual validation | [Sandbox Agent](Sandbox-Agent) |
+| Only write tests | [Write Tests Agent](Write-Tests-Agent) |
 | Extract lessons from a completed PR | [Learn From PR Agent](Learn-From-PR-Agent) |
 
-## File Locations
-
-| File | Purpose |
-|------|---------|
-| `.github/scripts/Review-PR.ps1` | Main orchestrator script |
-| `.github/skills/pr-review/SKILL.md` | 3-phase review skill definition |
-| `.github/skills/code-review/SKILL.md` | Deep code review rules |
-| `.github/pr-review/pr-preflight.md` | Pre-Flight phase instructions |
-| `.github/pr-review/pr-gate.md` | Gate phase instructions |
-| `.github/pr-review/pr-report.md` | Report phase instructions |
-| `.github/skills/try-fix/SKILL.md` | Fix exploration skill |
-| `.github/scripts/shared/Update-AgentLabels.ps1` | Label management |
-| `.github/docs/agent-labels.md` | Label system documentation |
-
-## Related Documentation
+## Related
 
 - [Agent Skills](Agent-Skills) - All available skills
-- [Write Tests Agent](Write-Tests-Agent) - Test creation agent
+- [Write Tests Agent](Write-Tests-Agent) - Test creation
 - [Learn From PR Agent](Learn-From-PR-Agent) - Post-PR learning
-- [Sandbox Agent](Sandbox-Agent) - Manual testing agent
+- [Sandbox Agent](Sandbox-Agent) - Manual testing

@@ -6,7 +6,7 @@ Skills are modular capabilities you can use directly with Copilot. Just ask natu
 
 ### write-ui-tests
 
-Creates automated UI tests for GitHub issues. Iterates until tests actually **fail**, proving they catch the bug.
+Creates automated UI tests for GitHub issues. Creates a HostApp page + NUnit test and iterates until tests actually **fail**, proving they catch the bug.
 
 **Example prompts:**
 ```
@@ -76,28 +76,22 @@ run Core tests on Helix
 
 ### run-integration-tests
 
-Builds, packs, and runs .NET MAUI integration tests locally. Validates templates, samples, and end-to-end scenarios.
+Builds, packs, and runs .NET MAUI integration tests locally.
 
 **Example prompts:**
 ```
 run integration tests
-```
-```
-run template tests on iOS
 ```
 
 ---
 
 ### evaluate-pr-tests
 
-Evaluates test quality, coverage, and appropriateness on PRs that add or modify tests.
+Evaluates test quality, coverage, and appropriateness on PRs that add or modify tests. Also available as a gh-aw workflow triggered by the `/evaluate-tests` slash command.
 
 **Example prompts:**
 ```
 evaluate tests on PR #12345
-```
-```
-are the tests on this PR sufficient?
 ```
 
 ---
@@ -106,28 +100,20 @@ are the tests on this PR sufficient?
 
 ### pr-review
 
-End-to-end PR reviewer. Orchestrates 3 phases — Pre-Flight, Try-Fix (4 models), Report. The Gate phase runs separately before this skill via `Review-PR.ps1`.
+End-to-end PR reviewer. Orchestrates 3 phases — Pre-Flight, Try-Fix (4 models sequentially), Report. Used by [`Review-PR.ps1`](https://github.com/dotnet/maui/blob/main/.github/scripts/Review-PR.ps1) in the automated pipeline. See [PR Agent](PR-Agent) for full documentation.
 
 **Example prompts:**
 ```
 review PR #12345
 ```
-```
-work on PR #12345
-```
-
-See [PR Agent](PR-Agent) for the full pipeline documentation.
 
 ---
 
 ### code-review
 
-Deep code review with 345 MAUI-specific review rules distilled from 142 high-discussion PRs. Independence-first assessment — forms opinion from code before reading PR description.
+Standalone deep code review with 345 MAUI-specific review rules distilled from 142 high-discussion PRs. Independence-first — forms opinion from code before reading PR description. **Not currently part of the automated PR pipeline** — used for manual standalone reviews.
 
 **Example prompts:**
-```
-review code for PR #12345
-```
 ```
 code review PR #12345
 ```
@@ -136,7 +122,7 @@ code review PR #12345
 
 ### try-fix
 
-Attempts ONE alternative fix for a bug, tests it empirically, and reports results. Explores a DIFFERENT approach from the PR's existing fix.
+Attempts ONE alternative fix for a bug, tests it empirically, and reports results. Used by `pr-review` to explore independent approaches across multiple models.
 
 **Example prompts:**
 ```
@@ -147,7 +133,7 @@ try an alternative fix for issue #12345
 
 ### pr-finalize
 
-Finalizes a PR for merge by verifying title/description match the implementation and performing a light code review.
+Finalizes a PR for merge — verifies title/description match the implementation and performs a light code review.
 
 **Example prompts:**
 ```
@@ -164,9 +150,6 @@ Finds open PRs that are good candidates for review, prioritized by age, CI statu
 ```
 find PRs to review
 ```
-```
-what PRs need attention?
-```
 
 ---
 
@@ -174,17 +157,12 @@ what PRs need attention?
 
 ### learn-from-pr
 
-Analyzes a completed PR to extract lessons learned from agent behavior — what failed, what worked, what to reinforce. Generates actionable recommendations for instruction files, skills, and documentation.
+Analyzes a completed PR to extract lessons learned — what failed, what worked, what to reinforce. Generates recommendations for instruction files, skills, and documentation. See [Learn From PR Agent](Learn-From-PR-Agent) for the agent that also **applies** the recommendations.
 
 **Example prompts:**
 ```
 what can we learn from PR #12345?
 ```
-```
-analyze PR #12345 for lessons
-```
-
-See [Learn From PR Agent](Learn-From-PR-Agent) for the agent that also **applies** the recommendations.
 
 ---
 
@@ -192,7 +170,7 @@ See [Learn From PR Agent](Learn-From-PR-Agent) for the agent that also **applies
 
 ### issue-triage
 
-Queries and triages open GitHub issues. Initializes a session, loads a batch, and presents issues one at a time for triage decisions.
+Queries and triages open GitHub issues. Loads a batch and presents issues one at a time for triage decisions with milestone suggestions.
 
 **Example prompts:**
 ```
@@ -211,7 +189,4 @@ Investigates Azure DevOps CI failures — build errors, Helix test logs, and bin
 **Example prompts:**
 ```
 investigate CI failure on PR #12345
-```
-```
-why did the build fail?
 ```
