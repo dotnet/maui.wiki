@@ -143,9 +143,9 @@ Invokes Copilot CLI with the prompt "Use a skill to review PR #XXXXX", which tri
 | Order | Model |
 |-------|-------|
 | 1 | Claude Opus 4.6 |
-| 2 | Claude Sonnet 4.6 |
+| 2 | Claude Opus 4.7 |
 | 3 | GPT-5.3-Codex |
-| 4 | Gemini-3-Pro-Preview |
+| 4 | GPT-5.5 |
 
 Each model generates an independent fix — the question is always _"how would you solve this from scratch?"_ — implements it, and runs tests. Models receive code-review hints and reference material for smarter context, and only review the PR's fix to ensure their approach is genuinely different — not to anchor on it. Between attempts, the baseline is restored via `EstablishBrokenBaseline.ps1 -Restore`.
 

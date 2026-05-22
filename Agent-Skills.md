@@ -190,3 +190,46 @@ Investigates Azure DevOps CI failures — build errors, Helix test logs, and bin
 ```
 investigate CI failure on PR #12345
 ```
+
+---
+
+### find-regression-risk
+
+Mechanical regression-risk detector that compares removed lines in a PR against additions from recent bug-fix PRs. Labels risks as `REVERT`, `OVERLAP`, or `CLEAN`.
+
+**Example prompts:**
+```
+check PR #12345 for regression risks
+```
+
+> **Note**: Primarily used by the automated review pipeline. Outputs JSON/markdown artifacts.
+
+---
+
+### agentic-labeler
+
+Auto-labels issues and PRs with `area-*` and `platform/*` labels based on technical content, file paths, and platform conventions. Strictly scoped — applies **only** area and platform labels, nothing else.
+
+**Example prompts:**
+```
+label issue #12345
+```
+
+> **Note**: Also runs as an automated [gh-aw workflow](https://github.com/dotnet/maui/blob/main/.github/workflows/agentic-labeler.md).
+
+---
+
+### dependency-flow
+
+MAUI-specific dependency flow rules, channel conventions, and feed lookup workflows. Wraps the `maestro-cli` skill with MAUI-specific guardrails including channel naming rules, safety deny-lists, and input validation.
+
+**Example prompts:**
+```
+feeds for .NET MAUI 10.0
+```
+```
+what channels is MAUI on?
+```
+```
+promote build to public feed
+```

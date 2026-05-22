@@ -114,7 +114,7 @@ Present a summary of what was applied and what was skipped.
 
 | File | Purpose |
 |------|---------|
-| `.github/agents/learn-from-pr.md` | Agent definition |
+| `.github/agents/learn-from-pr.agent.md` | Agent definition |
 | `.github/skills/learn-from-pr/SKILL.md` | Analysis-only skill |
 
 ## Example

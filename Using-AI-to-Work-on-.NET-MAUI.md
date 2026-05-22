@@ -5,6 +5,8 @@ This guide helps you use GitHub Copilot effectively when working on the .NET MAU
 - [Prerequisites](#prerequisites) - What you need before starting
 - [Custom Agents](#custom-agents) - Specialized agents for specific MAUI tasks
 - [Reusable Skills](#reusable-skills) - Modular capabilities for common workflows
+- [Automated Workflows](#automated-workflows) - GitHub Agentic Workflows that run automatically
+- [Instruction Files](#instruction-files) - Context-specific coding guidance
 - [Using Copilot with Git](#using-copilot-with-git) - Let Copilot handle your git operations
 - [Troubleshooting](#troubleshooting) - Common issues and solutions
 
@@ -60,26 +62,27 @@ This gives you control over the approach before any actions are taken.
 
 | Agent | Description | Location |
 |-------|-------------|----------|
-| [PR Agent](PR-Agent) | End-to-end workflow for fixing issues and reviewing PRs | `.github/agents/pr.md` |
-| [Write Tests Agent](Write-Tests-Agent) | Determines test type and invokes appropriate testing skill | `.github/agents/write-tests-agent.md` |
-| [Sandbox Agent](Sandbox-Agent) | Manual testing and PR validation with Sandbox app | `.github/agents/sandbox-agent.md` |
-| [Learn From PR Agent](Learn-From-PR-Agent) | Extracts lessons from PRs and applies improvements | `.github/agents/learn-from-pr.md` |
+| [PR Review Workflow](PR-Agent) | End-to-end workflow for fixing issues and reviewing PRs | `.github/skills/pr-review/SKILL.md` + `Review-PR.ps1` |
+| [Write Tests Agent](Write-Tests-Agent) | Determines test type and invokes appropriate testing skill | `.github/agents/write-tests-agent.agent.md` |
+| [Sandbox Agent](Sandbox-Agent) | Manual testing and PR validation with Sandbox app | `.github/agents/sandbox-agent.agent.md` |
+| [Learn From PR Agent](Learn-From-PR-Agent) | Extracts lessons from PRs and applies improvements | `.github/agents/learn-from-pr.agent.md` |
+| [Agentic Workflows Agent](#agentic-workflows-agent) | Dispatcher for creating, updating, and debugging gh-aw workflows | `.github/agents/agentic-workflows.agent.md` |
+| [MAUI Expert Reviewer](#maui-expert-reviewer) | Deep 30-dimension code review for the automated pipeline | `.github/agents/maui-expert-reviewer.md` |
 
 ---
 
-### [PR Agent](PR-Agent)
+### [PR Review Workflow](PR-Agent)
 
-**Purpose**: End-to-end workflow for investigating issues and reviewing/working on PRs.
+**Purpose**: End-to-end workflow for investigating issues and reviewing/working on PRs. Orchestrated by [`Review-PR.ps1`](https://github.com/dotnet/maui/blob/main/.github/scripts/Review-PR.ps1) and the [`pr-review`](https://github.com/dotnet/maui/blob/main/.github/skills/pr-review/SKILL.md) skill.
 
 **When to use**: When you need to fix an issue (with or without an existing PR), review a PR with independent analysis, or continue work on an in-progress fix.
 
-The PR Agent uses a **5-phase workflow**:
+The workflow runs these steps:
 
-1. **Pre-Flight** - Context gathering from issues/PRs
-2. **Tests** - Create or verify reproduction tests exist
-3. **Gate** - Verify tests catch the issue (mandatory checkpoint)
-4. **Fix** - Explore fix alternatives using `try-fix` skill
-5. **Report** - Create PR or write review report
+1. **Gate** - Verify tests catch the issue (script-only, no AI)
+2. **Pre-Flight** - Context gathering from issues/PRs
+3. **Try-Fix** - 4 AI models explore independent fix alternatives
+4. **Report** - Expert hardening and final recommendation
 
 **Example prompts**:
 - `fix issue #12345`
@@ -132,6 +135,34 @@ The PR Agent uses a **5-phase workflow**:
 
 ---
 
+### Agentic Workflows Agent
+
+**Purpose**: Dispatcher for GitHub Agentic Workflows — helps create, update, debug, upgrade, and report on gh-aw workflows.
+
+**When to use**: When you need to work with the automated workflow infrastructure (`.github/workflows/*.md` files and their generated `.lock.yml` files).
+
+**Example prompts**:
+- `create a new agentic workflow`
+- `debug the agentic-labeler workflow`
+- `upgrade all workflows to latest gh-aw version`
+
+> **Note**: This agent has `disable-model-invocation: true` — it routes to specific prompt templates rather than generating solutions itself.
+
+---
+
+### MAUI Expert Reviewer
+
+**Purpose**: Deep PR reviewer that evaluates code across 30 dimensions covering layout, handlers, platform specifics, performance, API design, CollectionView, navigation, XAML, accessibility, and regression patterns.
+
+**When to use**: Primarily used internally by the `code-review` skill and the automated PR review pipeline. Can also be invoked directly for thorough per-dimension analysis.
+
+**Capabilities**:
+- Runs per-dimension sub-agent evaluation in parallel
+- Writes inline findings as structured JSON
+- Covers MAUI-specific patterns that general code review misses
+
+---
+
 ## Reusable Skills
 
 Skills are modular capabilities that provide specialized functionality for common workflows. Think of them as **building blocks** that can be used directly or composed by agents to accomplish larger tasks.
@@ -165,30 +196,67 @@ Skills encapsulate expert knowledge about specific tasks - like writing UI tests
 | [write-xaml-tests](Agent-Skills#write-xaml-tests) | Creates XAML unit tests for parsing/compilation | `write XAML test for binding issue` |
 | [verify-tests-fail-without-fix](Agent-Skills#verify-tests-fail-without-fix) | Verifies tests actually catch the bug | Used by agents after test creation |
 | [run-device-tests](Agent-Skills#run-device-tests) | Runs device tests locally on iOS/Android/Windows | `run Button tests on iOS` |
+| [run-helix-tests](Agent-Skills#run-helix-tests) | Submits and monitors unit tests on Helix infrastructure | `run XAML unit tests on Helix` |
+| [run-integration-tests](Agent-Skills#run-integration-tests) | Builds, packs, and runs integration tests locally | `run integration tests` |
+| [evaluate-pr-tests](Agent-Skills#evaluate-pr-tests) | Evaluates test quality, coverage, and appropriateness | `evaluate tests on PR #12345` |
 
-#### 🔧 Fix & Review Skills
+#### 🔍 PR Review Skills
 
 | Skill | Purpose | Example Use |
 |-------|---------|-------------|
-| [try-fix](Agent-Skills#try-fix) | Attempts ONE alternative fix, tests it, reports results | Used by PR agent in Fix phase |
+| [pr-review](Agent-Skills#pr-review) | End-to-end PR reviewer (Pre-Flight → Try-Fix → Report) | `review PR #12345` |
+| [code-review](Agent-Skills#code-review) | Standalone deep code review with MAUI-specific rules | `code review PR #12345` |
+| [try-fix](Agent-Skills#try-fix) | Attempts ONE alternative fix, tests it, reports results | Used by `pr-review` in Try-Fix phase |
 | [pr-finalize](Agent-Skills#pr-finalize) | Verifies PR title/description match implementation | `finalize PR #12345` |
-| [pr-build-status](Agent-Skills#pr-build-status) | Retrieves Azure DevOps build info and Helix logs | `check build status for PR #12345` |
+| [find-reviewable-pr](Agent-Skills#find-reviewable-pr) | Finds PRs that need review, prioritized by importance | `find PRs to review` |
 
 #### 📋 Triage & Discovery Skills
 
 | Skill | Purpose | Example Use |
 |-------|---------|-------------|
-| [find-reviewable-pr](Agent-Skills#find-reviewable-pr) | Finds PRs that need review, prioritized by importance | `find PRs to review` |
 | [issue-triage](Agent-Skills#issue-triage) | Queries and triages open issues one at a time | `triage Android issues` |
 | [learn-from-pr](Agent-Skills#learn-from-pr) | Analyzes PRs for lessons learned (analysis only) | `what can we learn from PR #12345?` |
+| [find-regression-risk](Agent-Skills#find-regression-risk) | Detects regression risks by comparing PR changes to recent bug fixes | Used by automated pipeline |
 
-#### 📝 Automation Skills
+#### 🔧 CI & Infrastructure Skills
 
 | Skill | Purpose | Example Use |
 |-------|---------|-------------|
-| [ai-summary-comment](Agent-Skills#ai-summary-comment) | Posts/updates progress comments on PRs | Used by agents to report status |
+| [azdo-build-investigator](Agent-Skills#azdo-build-investigator) | Investigates Azure DevOps CI failures, Helix logs, binlogs | `investigate CI failure on PR #12345` |
+| [agentic-labeler](Agent-Skills#agentic-labeler) | Auto-labels issues/PRs with `area-*` and `platform/*` labels | Used by automated workflow |
+| [dependency-flow](Agent-Skills#dependency-flow) | MAUI dependency flow, channel conventions, and feed lookups | `feeds for .NET MAUI 10.0` |
 
 See [Agent Skills Reference](Agent-Skills) for detailed documentation on each skill, including scripts, parameters, and examples.
+
+---
+
+## Automated Workflows
+
+The repository uses [GitHub Agentic Workflows](https://github.com/github/gh-aw) (`gh-aw`) to automate routine tasks. Each workflow has a source `.md` file and a generated `.lock.yml` file — **always edit the `.md` file and run `gh aw compile`** to regenerate the lock file.
+
+| Workflow | Source | Purpose |
+|----------|--------|---------|
+| Agentic Labeler | `.github/workflows/agentic-labeler.md` | Auto-labels issues and PRs with `area-*` and `platform/*` labels based on content |
+| Evaluate Tests | `.github/workflows/copilot-evaluate-tests.md` | Evaluates test quality and coverage on PRs that add or modify tests (triggered by `/evaluate-tests` slash command) |
+| Daily Repo Status | `.github/workflows/daily-repo-status.md` | Generates daily repo activity summaries and insights |
+
+> ⚠️ **Never edit `.lock.yml` files directly.** Edit the `.md` source, then run `gh aw compile` and commit both files together.
+
+---
+
+## Instruction Files
+
+Instruction files provide context-specific coding guidance that Copilot automatically uses when working with matching file patterns. They're located in `.github/instructions/` and cover:
+
+| Category | Files | Topics |
+|----------|-------|--------|
+| **Handlers** | `handler-patterns`, `collectionview-*` (4 files) | Mapper rules, lifecycle, null-safety, platform-specific CollectionView guidance |
+| **Platform** | `android`, `safe-area-ios`, `threading-async` | Android coding rules, iOS safe area behavior, threading/async patterns |
+| **Testing** | `uitests`, `xaml-unittests`, `helix-device-tests`, `integration-tests`, `sandbox` | Test authoring guidelines per test type |
+| **Performance** | `performance-hotpaths`, `layout-system` | Hot-path optimization, layout measure/arrange contract |
+| **API** | `public-api`, `templates` | PublicAPI.Unshipped.txt management, template editing rules |
+
+These files are automatically loaded based on glob patterns matching the files you're editing. See `.github/copilot-instructions.md` for the full pattern-to-file mapping.
 
 ---
 
@@ -206,33 +274,60 @@ All agent and skill definitions live in the `.github/` directory:
 
 ```
 .github/
-├── agents/                    # Custom agent definitions
-│   ├── pr.md                  # PR Agent (Phases 1-3)
-│   ├── pr/post-gate.md        # PR Agent (Phases 4-5)
-│   ├── sandbox-agent.md       # Sandbox testing agent
-│   ├── write-tests-agent.md   # Test writing agent
-│   └── learn-from-pr.md       # Learning agent
+├── agents/                              # Custom agent definitions
+│   ├── agentic-workflows.agent.md       # Agentic Workflows dispatcher
+│   ├── write-tests-agent.agent.md       # Test writing agent
+│   ├── sandbox-agent.agent.md           # Sandbox testing agent
+│   ├── learn-from-pr.agent.md           # Learning agent
+│   └── maui-expert-reviewer.md          # 30-dimension PR reviewer
 │
-├── skills/                    # Reusable skills
-│   ├── ai-summary-comment/    # PR comment posting
-│   ├── find-reviewable-pr/    # PR discovery
-│   ├── issue-triage/          # Issue triage
-│   ├── learn-from-pr/         # PR analysis
-│   ├── pr-build-status/       # Build status retrieval
-│   ├── pr-finalize/           # PR finalization
-│   ├── run-device-tests/      # Device test execution
-│   ├── try-fix/               # Fix exploration
-│   ├── verify-tests-fail-without-fix/  # Test verification
-│   ├── write-ui-tests/        # UI test creation
-│   └── write-xaml-tests/      # XAML test creation
+├── skills/                              # Reusable skills
+│   ├── agentic-labeler/                 # Auto-labeling
+│   ├── azdo-build-investigator/         # CI failure investigation
+│   ├── code-review/                     # Deep code review
+│   ├── dependency-flow/                 # Dependency flow & feeds
+│   ├── evaluate-pr-tests/               # Test quality evaluation
+│   ├── find-regression-risk/            # Regression risk detection
+│   ├── find-reviewable-pr/              # PR discovery
+│   ├── issue-triage/                    # Issue triage
+│   ├── learn-from-pr/                   # PR analysis
+│   ├── pr-finalize/                     # PR finalization
+│   ├── pr-review/                       # End-to-end PR review orchestrator
+│   ├── run-device-tests/                # Device test execution
+│   ├── run-helix-tests/                 # Helix test submission
+│   ├── run-integration-tests/           # Integration test execution
+│   ├── try-fix/                         # Fix exploration
+│   ├── verify-tests-fail-without-fix/   # Test verification
+│   ├── write-ui-tests/                  # UI test creation
+│   └── write-xaml-tests/                # XAML test creation
 │
-├── instructions/              # Context-specific guidance
+├── instructions/                        # Context-specific coding guidance
 │   ├── uitests.instructions.md
 │   ├── xaml-unittests.instructions.md
 │   ├── sandbox.instructions.md
-│   └── ...
+│   ├── handler-patterns.instructions.md
+│   └── ... (17 files total)
 │
-└── copilot-instructions.md    # Main repository instructions
+├── pr-review/                           # PR review phase instructions
+│   ├── pr-preflight.md                  # Pre-flight context gathering
+│   ├── pr-gate.md                       # Gate verification rules
+│   └── pr-report.md                     # Report generation
+│
+├── scripts/                             # Orchestration scripts
+│   ├── Review-PR.ps1                    # PR review pipeline orchestrator
+│   ├── BuildAndRunHostApp.ps1           # UI test host app builder
+│   ├── BuildAndRunSandbox.ps1           # Sandbox app builder
+│   ├── Find-RegressionRisks.ps1         # Regression risk detector
+│   ├── EstablishBrokenBaseline.ps1      # Baseline management for try-fix
+│   ├── post-ai-summary-comment.ps1      # Posts AI review summary to PR
+│   └── shared/                          # Shared utilities
+│
+├── workflows/                           # GitHub Agentic Workflows (gh-aw)
+│   ├── agentic-labeler.md               # Auto-labeling workflow
+│   ├── copilot-evaluate-tests.md        # Test evaluation workflow
+│   └── daily-repo-status.md             # Daily status report
+│
+└── copilot-instructions.md              # Main repository instructions
 ```
 
 ---
