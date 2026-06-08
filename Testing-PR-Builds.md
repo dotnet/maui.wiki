@@ -4,6 +4,52 @@ The below instructions are also available in [video format](https://youtu.be/B2F
 
 That said, testing pull request builds is a great way to help other developers test and review their features before they are added to .NET MAUI, or if you just need the fix from the PR before it's released by the team.
 
+## Recommended: use the PR artifact helper script
+
+The easiest way to test a .NET MAUI PR build is to run the helper script from a separate test branch in your MAUI app repository.
+
+> [!WARNING]
+> PR builds may contain untested or unreviewed code. Do not use these packages in production. Review the PR first, test only in a safe local project or branch, and report your results on the PR.
+
+### macOS/Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dotnet/maui/main/eng/scripts/get-maui-pr.sh | bash -s -- <PR_NUMBER>
+```
+
+### Windows PowerShell
+
+```powershell
+iex "& { $(irm https://raw.githubusercontent.com/dotnet/maui/main/eng/scripts/get-maui-pr.ps1) } <PR_NUMBER>"
+```
+
+You can also pass the project path explicitly:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dotnet/maui/main/eng/scripts/get-maui-pr.sh | bash -s -- <PR_NUMBER> ./MyApp/MyApp.csproj
+```
+
+```powershell
+iex "& { $(irm https://raw.githubusercontent.com/dotnet/maui/main/eng/scripts/get-maui-pr.ps1) } <PR_NUMBER> -ProjectPath ./MyApp/MyApp.csproj"
+```
+
+The script downloads the PR's **PackageArtifacts**, adds a local NuGet source, updates `Microsoft.Maui.Controls` to the PR build version, and prints restore/test/revert instructions.
+
+After it completes, run:
+
+```bash
+dotnet restore
+dotnet build
+```
+
+Then test the scenario you care about and leave feedback on the PR.
+
+You might also see this same helper script posted directly in PR comments, for example in [dotnet/maui#35800](https://github.com/dotnet/maui/pull/35800#issuecomment-4646401619). Those commands are equivalent to the helper script commands above.
+
+## Manual fallback: download PackageArtifacts from Azure Pipelines
+
+If the helper script does not work for your environment, you can download the artifacts manually.
+
 To find the packages for the latest successful build of a PR you are interested in, at the bottom of the PR listing there will be a Checks block as shown in the screenshot below.
 
 > [!NOTE]
