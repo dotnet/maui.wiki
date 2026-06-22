@@ -15,7 +15,9 @@ For .NET 11 nightly (next release, in preview — from the `net11.0` branch)
 `"https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet11/nuget/v3/index.json"`
 
 > [!WARNING]
-> The versions on the nightly feed are ordered by version number, not date. Make sure that you check the "Include prereleases" checkbox in your NuGet explorer and select the version that mentions "nightly" in the version.
+> The versions on this feed are ordered by version number, **not by date** — the newest build is not necessarily at the top of the list. Check the "Include prereleases" checkbox in your NuGet explorer, then pick by build family:
+> - **.NET 10 (`dotnet10`):** use the `*-ci.inflight.*` builds — these come from the in-flight branch and carry the latest "shipping next" bits that dogfooders validate against. (The `*-ci.main.*` builds are ordinary `main`-branch CI.)
+> - **.NET 11 (`dotnet11`):** use the `*-preview.N.*` builds.
 
 To add this NuGet feed to your Visual Studio, please refer to [the docs](https://learn.microsoft.com/azure/devops/artifacts/nuget/consume?view=azure-devops&tabs=windows#set-up-visual-studio).
 
