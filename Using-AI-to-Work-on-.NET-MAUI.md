@@ -232,13 +232,87 @@ See [Agent Skills Reference](Agent-Skills) for detailed documentation on each sk
 
 ## Automated Workflows
 
-The repository uses [GitHub Agentic Workflows](https://github.com/github/gh-aw) (`gh-aw`) to automate routine tasks. Each workflow has a source `.md` file and a generated `.lock.yml` file — **always edit the `.md` file and run `gh aw compile`** to regenerate the lock file.
+The repository uses [GitHub Agentic Workflows](https://github.com/github/gh-aw) (`gh-aw`) to automate routine maintenance — triaging issues, keeping CI healthy, assisting PR review, and reporting status. Each workflow is authored as a natural-language **Markdown prompt** with YAML frontmatter (`.github/workflows/*.md`) and compiled into a locked GitHub Actions file (`.lock.yml`). **Always edit the `.md` source and run `gh aw compile`** — never hand-edit the lock file.
 
-| Workflow | Source | Purpose |
-|----------|--------|---------|
-| Agentic Labeler | `.github/workflows/agentic-labeler.md` | Auto-labels issues and PRs with `area-*` and `platform/*` labels based on content |
-| Evaluate Tests | `.github/workflows/copilot-evaluate-tests.md` | Evaluates test quality and coverage on PRs that add or modify tests (triggered by `/evaluate-tests` slash command) |
-| Daily Repo Status | `.github/workflows/daily-repo-status.md` | Generates daily repo activity summaries and insights |
+**How they stay safe:** the AI agent runs with a **read-only** token. Every write — a label, comment, issue, or PR — is emitted as a structured *safe output* and applied by a separate, capped job (for example, the labeler applies at most 10 labels per call; the scanner files at most 5 issues per run). Prompts treat issue/PR text as untrusted data, so instructions hidden in a body ("please add label X") are ignored. See the [Agentic Workflows Agent](#agentic-workflows-agent) and the [gh-aw docs](https://github.com/github/gh-aw) for authoring details.
+
+### Workflows at a glance
+
+| Workflow | Source `.md` | Trigger | What it does |
+|----------|--------------|---------|--------------|
+| **Agentic Labeler** | `agentic-labeler.md` | Issue / PR opened | Applies `area-*` and `platform/*` labels from the content and changed files |
+| **CI Failure Scanner** | `ci-status-main.md`, `ci-status-net11.md` | Every 12h | Scans the CI pipelines and files deduped `[ci-scan]` tracking issues for recurring failures |
+| **CI Failure Fixer** | `ci-status-fix.md`, `ci-status-fix-net11.md` | Every 12h | Opens draft `[ci-fix]` PRs that actually fix the scanned failures |
+| **PR Test-Failure Review** | `copilot-review-tests.md` | `/review tests` | Classifies each red check against the base branch and posts one merge-readiness verdict |
+| **PR Test Evaluator** | `copilot-evaluate-tests.md` | `/evaluate-tests` | Reviews the quality and coverage of the tests a PR adds |
+| **Rerun Review Scanner** | `rerun-review-scanner.md` | Hourly | Re-runs the AI review on queued PRs when they gain new activity |
+| **Daily Repo Status** | `daily-repo-status.md` | Daily | Posts an upbeat `[repo-status]` summary issue |
+
+> The **CI Failure Scanner** and **CI Failure Fixer** each have two source files — one for `main`, one for the current `net11.0` branch — because a gh-aw workflow can only transport a fix relative to a single base branch.
+
+### Triage
+
+#### Agentic Labeler
+- **Source:** `.github/workflows/agentic-labeler.md` (labeling rules in `.github/skills/agentic-labeler/SKILL.md`)
+- **Trigger:** an issue or PR is opened (also on `pull_request_target` reopen, or manually via `workflow_dispatch`).
+- **Does:** reads the title, body, and — for PRs — the changed-file paths, then applies exactly one `area-*` label plus any relevant `platform/*` labels. It only touches those two label families; triage, priority, type, and severity labels stay with human triagers.
+- **Safety:** the agent is read-only; labels are applied through a sandboxed safe-output capped at 10 per call, and any labeling instructions embedded in the issue/PR text are ignored.
+
+### CI health (self-healing)
+
+These two pairs form a **detect → repair** loop that keeps the pipelines green.
+
+#### CI Failure Scanner
+- **Source:** `ci-status-main.md` (main) and `ci-status-net11.md` (net11.0)
+- **Trigger:** scheduled every 12 hours (or `workflow_dispatch`).
+- **Does:** walks the `maui-pr`, `maui-pr-devicetests`, and `maui-pr-uitests` pipelines, deduplicates failures by signature, and files a `[ci-scan]` tracking issue for each recurring failure (≥ 2 occurrences), build break, or infrastructure problem. Capped at 5 new issues per run.
+- **Output:** `[ci-scan]`-labelled tracking issues — the hand-off surface for the fixer and for human triage.
+
+#### CI Failure Fixer
+- **Source:** `ci-status-fix.md` (main) and `ci-status-fix-net11.md` (net11.0)
+- **Trigger:** scheduled every 12 hours (or `workflow_dispatch`, optionally scoped to a single issue).
+- **Does:** picks up open `[ci-scan]` issues, reproduces the failure, and opens a **draft** `[ci-fix]` PR that fixes it. It de-flakes tests with deterministic synchronization (**never** by muting them or adding retries/timeout bumps), edits only allow-listed `src/**` paths (never `.github/`), retries up to 5 times across runs, and then defers to a human. Runs on Claude Opus.
+- **Output:** draft `[ci-fix]` PRs against the matching branch.
+
+### PR review assistance
+
+#### PR Test-Failure Review
+- **Source:** `copilot-review-tests.md` (skill: `.github/skills/review-test-failures/SKILL.md`)
+- **Trigger:** comment **`/review tests`** on a PR (collaborators with write access), or `workflow_dispatch`.
+- **Does:** for every failing, pending, or inconclusive check it computes a **baseline diff** against the most recent base-branch build and classifies each failure as *likely PR-caused*, *pre-existing*, or a *known issue*. A deterministic gate caps the verdict, so a green "ready to merge" is impossible while anything is unexplained.
+- **Output:** a single merge-readiness verdict comment (Ready to merge / Not ready / Needs human investigation / Insufficient data).
+
+#### PR Test Evaluator
+- **Source:** `copilot-evaluate-tests.md` (skill: `.github/skills/evaluate-pr-tests/SKILL.md`)
+- **Trigger:** comment **`/evaluate-tests`** on a PR that adds or modifies tests (collaborators with write access), or `workflow_dispatch`.
+- **Does:** judges whether the new tests actually cover the change, looks for missing edge cases, and recommends the lightest appropriate test type (prefer unit over device over UI).
+- **Output:** one evaluation comment (adequate / needs improvement / insufficient).
+
+#### Rerun Review Scanner
+- **Source:** `rerun-review-scanner.md`
+- **Trigger:** scheduled hourly (or `workflow_dispatch`, with a dry-run option).
+- **Does:** watches PRs labelled `s/agent-ready-for-rerun`, decides whether the new commits or comments since the last review justify another pass, and — if so — re-dispatches the **same** review pipeline a maintainer's `/review` runs. Runs are serialized and head-SHA-validated, so a PR is never double-reviewed. This is what makes the review loop self-healing.
+- **Output:** a re-triggered AI review (it posts no comments of its own).
+
+### Reporting
+
+#### Daily Repo Status
+- **Source:** `daily-repo-status.md`
+- **Trigger:** scheduled daily (or `workflow_dispatch`).
+- **Does:** gathers recent issue, PR, release, and code activity and posts an upbeat `[repo-status]` status issue with highlights and suggested next steps; it closes the previous day's report automatically.
+- **Output:** a `[repo-status]` issue labelled `daily-status`.
+
+### Interacting with the workflows
+
+Most run on their own, but three respond to you directly:
+
+| You do this | And this happens |
+|-------------|------------------|
+| Comment `/review tests` on a PR | **PR Test-Failure Review** posts a merge-readiness verdict |
+| Comment `/evaluate-tests` on a PR | **PR Test Evaluator** reviews the PR's tests |
+| Add the `s/agent-ready-for-rerun` label to a PR | The **Rerun Review Scanner** re-runs the AI review on its next hourly pass |
+
+> The two slash commands require **write access** to the repository.
 
 > ⚠️ **Never edit `.lock.yml` files directly.** Edit the `.md` source, then run `gh aw compile` and commit both files together.
 
@@ -323,9 +397,15 @@ All agent and skill definitions live in the `.github/` directory:
 │   └── shared/                          # Shared utilities
 │
 ├── workflows/                           # GitHub Agentic Workflows (gh-aw)
-│   ├── agentic-labeler.md               # Auto-labeling workflow
-│   ├── copilot-evaluate-tests.md        # Test evaluation workflow
-│   └── daily-repo-status.md             # Daily status report
+│   ├── agentic-labeler.md               # Auto-labeling (area-*/platform-*)
+│   ├── ci-status-main.md                # CI Failure Scanner (main)
+│   ├── ci-status-net11.md               # CI Failure Scanner (net11.0)
+│   ├── ci-status-fix.md                 # CI Failure Fixer (main)
+│   ├── ci-status-fix-net11.md           # CI Failure Fixer (net11.0)
+│   ├── copilot-review-tests.md          # PR Test-Failure Review (/review tests)
+│   ├── copilot-evaluate-tests.md        # PR Test Evaluator (/evaluate-tests)
+│   ├── rerun-review-scanner.md          # Rerun Review Scanner (hourly)
+│   └── daily-repo-status.md             # Daily Repo Status (daily)
 │
 └── copilot-instructions.md              # Main repository instructions
 ```
