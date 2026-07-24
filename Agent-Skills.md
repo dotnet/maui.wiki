@@ -233,3 +233,24 @@ what channels is MAUI on?
 ```
 promote build to public feed
 ```
+
+---
+
+### release-readiness
+
+Runs deterministic .NET MAUI servicing-release and preview readiness surveys. It discovers active release lanes, identifies the commits and source PRs actually shipping with revert detection, classifies regressions and backports, and emits JSON plus Markdown. The skill is report-only and does not cut, merge, tag, or push release refs.
+
+Use the `release-readiness-agent` instead when you want a synthesized Ready, Conditionally Ready, or Not Ready verdict or a roll-up across active releases.
+
+**Example prompts:**
+```
+release readiness for SR8
+```
+```
+how does net11 preview6 look?
+```
+```
+give me the raw release-readiness JSON for SR8
+```
+
+**Public trackers:** [Search `[Release Readiness]` issues](https://github.com/dotnet/maui/issues?q=repo%3Adotnet%2Fmaui%20is%3Aissue%20in%3Atitle%20%22%5BRelease%20Readiness%5D%20.NET%22)

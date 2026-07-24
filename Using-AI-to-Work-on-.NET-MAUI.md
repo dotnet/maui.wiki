@@ -66,6 +66,7 @@ This gives you control over the approach before any actions are taken.
 | [Write Tests Agent](Write-Tests-Agent) | Determines test type and invokes appropriate testing skill | `.github/agents/write-tests-agent.agent.md` |
 | [Sandbox Agent](Sandbox-Agent) | Manual testing and PR validation with Sandbox app | `.github/agents/sandbox-agent.agent.md` |
 | [Learn From PR Agent](Learn-From-PR-Agent) | Extracts lessons from PRs and applies improvements | `.github/agents/learn-from-pr.agent.md` |
+| [Release Readiness Agent](#release-readiness-agent) | Synthesizes ship-readiness verdicts for servicing releases and previews | `.github/agents/release-readiness-agent.agent.md` |
 | [Agentic Workflows Agent](#agentic-workflows-agent) | Dispatcher for creating, updating, and debugging gh-aw workflows | `.github/agents/agentic-workflows.agent.md` |
 | [MAUI Expert Reviewer](#maui-expert-reviewer) | Deep 30-dimension code review for the automated pipeline | `.github/agents/maui-expert-reviewer.md` |
 
@@ -132,6 +133,26 @@ The workflow runs these steps:
 - `learn from PR #12345 and apply improvements`
 - `improve repo based on what we learned`
 - `update skills based on PR`
+
+---
+
+### Release Readiness Agent
+
+**Purpose**: Produces an evidence-backed Ready, Conditionally Ready, or Not Ready verdict for .NET MAUI servicing-release and preview branches.
+
+**When to use**: When you need a release-captain summary for one release or a roll-up across active releases.
+
+**Capabilities**:
+- Routes servicing-release, preview, candidate, in-flight, shipped, and cross-release questions
+- Runs the deterministic `release-readiness` skill and explains its results
+- Reports recommended next actions without cutting, merging, tagging, or pushing release refs
+
+**Example prompts**:
+- `is SR8 ready to ship?`
+- `how does net11 preview6 look?`
+- `what needs attention across active releases?`
+
+For reproducible JSON or Markdown generated from repository evidence, invoke the `release-readiness` skill directly.
 
 ---
 
@@ -225,6 +246,7 @@ Skills encapsulate expert knowledge about specific tasks - like writing UI tests
 | [azdo-build-investigator](Agent-Skills#azdo-build-investigator) | Investigates Azure DevOps CI failures, Helix logs, binlogs | `investigate CI failure on PR #12345` |
 | [agentic-labeler](Agent-Skills#agentic-labeler) | Auto-labels issues/PRs with `area-*` and `platform/*` labels | Used by automated workflow |
 | [dependency-flow](Agent-Skills#dependency-flow) | MAUI dependency flow, channel conventions, and feed lookups | `feeds for .NET MAUI 10.0` |
+| [release-readiness](Agent-Skills#release-readiness) | Deterministic servicing-release and preview readiness surveys | `release readiness for SR8` |
 
 See [Agent Skills Reference](Agent-Skills) for detailed documentation on each skill, including scripts, parameters, and examples.
 
@@ -232,23 +254,26 @@ See [Agent Skills Reference](Agent-Skills) for detailed documentation on each sk
 
 ## Automated Workflows
 
-The repository uses [GitHub Agentic Workflows](https://github.com/github/gh-aw) (`gh-aw`) to automate routine maintenance — triaging issues, keeping CI healthy, assisting PR review, and reporting status. Each workflow is authored as a natural-language **Markdown prompt** with YAML frontmatter (`.github/workflows/*.md`) and compiled into a locked GitHub Actions file (`.lock.yml`). **Always edit the `.md` source and run `gh aw compile`** — never hand-edit the lock file.
+The repository uses [GitHub Agentic Workflows](https://github.com/github/gh-aw) (`gh-aw`) to automate routine maintenance — triaging issues, keeping CI healthy, assisting PR review, and reporting status. Most workflows below are authored as natural-language **Markdown prompts** with YAML frontmatter (`.github/workflows/*.md`) and compiled into locked GitHub Actions files (`.lock.yml`). **Always edit a gh-aw `.md` source and run `gh aw compile`** — never hand-edit its lock file. Release readiness is separate, ordinary GitHub Actions automation defined in `release-readiness.yml`.
 
-**How they stay safe:** the AI agent runs with a **read-only** token. Every write — a label, comment, issue, or PR — is emitted as a structured *safe output* and applied by a separate, capped job (for example, the labeler applies at most 10 labels per call; the scanner files at most 5 issues per run). Prompts treat issue/PR text as untrusted data, so instructions hidden in a body ("please add label X") are ignored. See the [Agentic Workflows Agent](#agentic-workflows-agent) and the [gh-aw docs](https://github.com/github/gh-aw) for authoring details.
+**How the gh-aw workflows stay safe:** the AI agent runs with a **read-only** token. Every write — a label, comment, issue, or PR — is emitted as a structured *safe output* and applied by a separate, capped job (for example, the labeler applies at most 10 labels per call; the scanner files at most 5 issues per run). Prompts treat issue/PR text as untrusted data, so instructions hidden in a body ("please add label X") are ignored. See the [Agentic Workflows Agent](#agentic-workflows-agent) and the [gh-aw docs](https://github.com/github/gh-aw) for authoring details.
 
 ### Workflows at a glance
 
-| Workflow | Source `.md` | Trigger | What it does |
+| Workflow | Source | Trigger | What it does |
 |----------|--------------|---------|--------------|
 | **Agentic Labeler** | `agentic-labeler.md` | Issue / PR opened | Applies `area-*` and `platform/*` labels from the content and changed files |
 | **CI Failure Scanner** | `ci-status-main.md`, `ci-status-net11.md` | Every 12h | Scans the CI pipelines and files deduped `[ci-scan]` tracking issues for recurring failures |
 | **CI Failure Fixer** | `ci-status-fix.md`, `ci-status-fix-net11.md` | Every 12h | Opens draft `[ci-fix]` PRs that actually fix the scanned failures |
+| **Release Readiness** | `release-readiness.yml` | Five times daily + selected repository events | Maintains `[Release Readiness]` tracker issues for active servicing releases and previews |
 | **PR Test-Failure Review** | `copilot-review-tests.md` | `/review tests` | Classifies each red check against the base branch and posts one merge-readiness verdict |
 | **PR Test Evaluator** | `copilot-evaluate-tests.md` | `/evaluate-tests` | Reviews the quality and coverage of the tests a PR adds |
 | **Rerun Review Scanner** | `rerun-review-scanner.md` | Hourly | Re-runs the AI review on queued PRs when they gain new activity |
 | **Daily Repo Status** | `daily-repo-status.md` | Daily | Posts an upbeat `[repo-status]` summary issue |
 
 > The **CI Failure Scanner** and **CI Failure Fixer** each have two source files — one for `main`, one for the current `net11.0` branch — because a gh-aw workflow can only transport a fix relative to a single base branch.
+
+> **Release Readiness** is not a gh-aw prompt workflow. Its YAML workflow orchestrates deterministic PowerShell surveys and tracker-issue updates.
 
 ### Triage
 
@@ -260,19 +285,31 @@ The repository uses [GitHub Agentic Workflows](https://github.com/github/gh-aw) 
 
 ### CI health (self-healing)
 
-These two pairs form a **detect → repair** loop that keeps the pipelines green.
+These two pairs form a **detect → repair → watch** loop that keeps the pipelines green.
 
 #### CI Failure Scanner
 - **Source:** `ci-status-main.md` (main) and `ci-status-net11.md` (net11.0)
 - **Trigger:** scheduled every 12 hours (or `workflow_dispatch`).
 - **Does:** walks the `maui-pr`, `maui-pr-devicetests`, and `maui-pr-uitests` pipelines, deduplicates failures by signature, and files a `[ci-scan]` tracking issue for each recurring failure (≥ 2 occurrences), build break, or infrastructure problem. Capped at 5 new issues per run.
-- **Output:** `[ci-scan]`-labelled tracking issues — the hand-off surface for the fixer and for human triage.
+- **Output:** `[ci-scan]` / `[ci-scan-net11]` tracking issues — the hand-off surface for the fixer and for human triage. [Search public scanner issues](https://github.com/dotnet/maui/issues?q=repo%3Adotnet%2Fmaui%20is%3Aissue%20author%3Agithub-actions%5Bbot%5D%20in%3Atitle%20%22%5Bci-scan%22).
 
 #### CI Failure Fixer
 - **Source:** `ci-status-fix.md` (main) and `ci-status-fix-net11.md` (net11.0)
 - **Trigger:** scheduled every 12 hours (or `workflow_dispatch`, optionally scoped to a single issue).
-- **Does:** picks up open `[ci-scan]` issues, reproduces the failure, and opens a **draft** `[ci-fix]` PR that fixes it. It de-flakes tests with deterministic synchronization (**never** by muting them or adding retries/timeout bumps), edits only allow-listed `src/**` paths (never `.github/`), retries up to 5 times across runs, and then defers to a human. Runs on Claude Opus.
-- **Output:** draft `[ci-fix]` PRs against the matching branch.
+- **Does:** verifies an open scanner issue against current target-branch CI and opens at most one **draft** `[ci-fix]` / `[ci-fix-net11]` PR for that issue. Later runs watch and update the same PR, with a fixed ceiling of 10 distinct attempts. It de-flakes tests with deterministic synchronization (**never** by muting tests or masking failures with retries or timeout increases) and edits only configured `src/**` paths plus legitimate `PublicAPI.Unshipped.txt` additions.
+- **Operator gate:** a maintainer still triggers CI with `/azp run`. The fixer evaluates results for the PR's current head commit, does not spend an attempt on unrelated infrastructure flakes, and marks the PR ready plus adds `p/0` only after the target test or required whole-build gate is green.
+- **Safety:** the fixer never approves or merges. Closing its PR unmerged is a stop signal; it does not open a replacement for the same issue.
+- **Output:** draft `[ci-fix]` PRs against the matching branch. [Search public fixer PRs](https://github.com/dotnet/maui/pulls?q=repo%3Adotnet%2Fmaui%20is%3Apr%20author%3Agithub-actions%5Bbot%5D%20label%3Aagentic-workflows%20in%3Atitle%20%22%5Bci-fix%22).
+
+### Release readiness
+
+#### Release Readiness Tracker
+- **Source:** `.github/workflows/release-readiness.yml` and `.github/skills/release-readiness/scripts/`
+- **Trigger:** every three hours from 08:30 through 20:30 UTC daily, plus scoped refreshes for selected push, issue, and milestone events.
+- **Does:** discovers active servicing-release and preview lanes, computes the commits and source PRs actually shipping with revert detection, classifies regressions and backports, and emits deterministic JSON and Markdown reports.
+- **Human input:** each tracker preserves its **Release Captain Notes** block. Those notes override the generated verdict.
+- **Output:** one idempotently maintained `[Release Readiness]` issue per canonical release. The workflow and agent are report-only with respect to release operations. [Search public release-readiness trackers](https://github.com/dotnet/maui/issues?q=repo%3Adotnet%2Fmaui%20is%3Aissue%20in%3Atitle%20%22%5BRelease%20Readiness%5D%20.NET%22).
+- **Use directly:** invoke the `release-readiness` skill for reproducible JSON or Markdown, or the `release-readiness-agent` for an evidence-backed verdict and cross-release roll-up.
 
 ### PR review assistance
 
@@ -353,7 +390,8 @@ All agent and skill definitions live in the `.github/` directory:
 │   ├── write-tests-agent.agent.md       # Test writing agent
 │   ├── sandbox-agent.agent.md           # Sandbox testing agent
 │   ├── learn-from-pr.agent.md           # Learning agent
-│   └── maui-expert-reviewer.md          # 30-dimension PR reviewer
+│   ├── release-readiness-agent.agent.md  # Release readiness verdicts
+│   └── maui-expert-reviewer.md           # 30-dimension PR reviewer
 │
 ├── skills/                              # Reusable skills
 │   ├── agentic-labeler/                 # Auto-labeling
@@ -367,6 +405,7 @@ All agent and skill definitions live in the `.github/` directory:
 │   ├── learn-from-pr/                   # PR analysis
 │   ├── pr-finalize/                     # PR finalization
 │   ├── pr-review/                       # End-to-end PR review orchestrator
+│   ├── release-readiness/               # SR/Preview readiness surveys
 │   ├── run-device-tests/                # Device test execution
 │   ├── run-helix-tests/                 # Helix test submission
 │   ├── run-integration-tests/           # Integration test execution
@@ -404,6 +443,7 @@ All agent and skill definitions live in the `.github/` directory:
 │   ├── ci-status-fix-net11.md           # CI Failure Fixer (net11.0)
 │   ├── copilot-review-tests.md          # PR Test-Failure Review (/review tests)
 │   ├── copilot-evaluate-tests.md        # PR Test Evaluator (/evaluate-tests)
+│   ├── release-readiness.yml             # Release tracker automation
 │   ├── rerun-review-scanner.md          # Rerun Review Scanner (hourly)
 │   └── daily-repo-status.md             # Daily Repo Status (daily)
 │
