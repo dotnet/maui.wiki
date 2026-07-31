@@ -75,7 +75,7 @@ When no platform is supplied, the trigger maps PR labels as follows:
 | PR label | Review platform |
 | --- | --- |
 | `platform/iOS` | `ios` |
-| `platform/macOS` | `catalyst` |
+| `platform/macOS` or `platform/maccatalyst` | `catalyst` |
 | `platform/android` | `android` |
 | `platform/windows` | `windows` |
 
@@ -242,10 +242,12 @@ This is a representative list, not the canonical label inventory:
 | `s/agent-fix-pr-picked` | The PR-based candidate was selected. |
 | `s/agent-ready-for-rerun` | Queue marker consumed by the hourly rerun scanner. |
 
-The script currently attempts to use `s/agent-gate-skipped` for `SKIPPED` and
-`INCONCLUSIVE` gates, but that label is not present in the live repository label
-set. It should not be treated as an operational signal until the implementation
-and repository configuration agree.
+A `SKIPPED` or `INCONCLUSIVE` gate applies **no** gate signal label:
+[`Update-AgentLabels.ps1`](https://github.com/dotnet/maui/blob/main/.github/scripts/shared/Update-AgentLabels.ps1)
+maps only `PASSED` to `s/agent-gate-passed` and `FAILED` to `s/agent-gate-failed`,
+and treats `SKIPPED`, inconclusive, or empty as no gate label. There is no
+`s/agent-gate-skipped` label — the absence of a gate label is itself the signal
+that the gate did not produce a `PASSED`/`FAILED` verdict.
 
 For current definitions, see
 [`Update-AgentLabels.ps1`](https://github.com/dotnet/maui/blob/main/.github/scripts/shared/Update-AgentLabels.ps1)
