@@ -31,6 +31,24 @@ UI tests when applicable.
 The commands require `write`, `maintain`, or `admin` repository permission.
 Community contributors can ask a maintainer to run the appropriate command.
 
+### Options
+
+`/review` accepts an optional platform and an optional pipeline branch. Both a
+positional platform and explicit flags are supported:
+
+| Option | Forms | Purpose |
+| --- | --- | --- |
+| Platform | `/review <platform>`, `-p <platform>`, `--platform <platform>` (also `-p=<platform>`) | Selects the review platform: `android`, `ios`, `catalyst`, or `windows`. When omitted, the platform is inferred from `platform/*` labels, defaulting to `android`. |
+| Pipeline branch | `-b <branch>`, `--branch <branch>` (also `-b=<branch>`) | Runs the pipeline scripts from `<branch>` instead of the default `main`. Used to exercise in-development reviewer changes. Malformed refs (path traversal, empty) fall back to `main`. |
+
+The options can be combined in any order, for example:
+
+```text
+/review windows
+/review -p ios
+/review -b my-reviewer-branch -p windows
+```
+
 `/review tests` is a separate workflow. It classifies current test failures and
 posts a `Test Failure Review`; it does not approve, request changes, apply review
 labels, trigger a full review, or change the PR.
