@@ -38,8 +38,8 @@ positional platform and explicit flags are supported:
 
 | Option | Forms | Purpose |
 | --- | --- | --- |
-| Platform | `/review <platform>`, `-p <platform>`, `--platform <platform>` (also `-p=<platform>`) | Selects the review platform: `android`, `ios`, `catalyst`, or `windows`. When omitted, the platform is inferred from `platform/*` labels, defaulting to `android`. |
-| Pipeline branch | `-b <branch>`, `--branch <branch>` (also `-b=<branch>`) | Runs the pipeline scripts from `<branch>` instead of the default `main`. Used to exercise in-development reviewer changes. Malformed refs (path traversal, empty) fall back to `main`. |
+| Platform | `/review <platform>`, `-p <platform>`, `--platform <platform>`, `-p=<platform>`, or `--platform=<platform>` | Selects the review platform: `android`, `ios`, `catalyst`, or `windows`. When omitted, the platform is inferred from `platform/*` labels, defaulting to `android`. |
+| Pipeline branch | `-b <branch>`, `--branch <branch>`, `-b=<branch>`, or `--branch=<branch>` | Runs the pipeline scripts from `<branch>` instead of the default `main`. Used to exercise in-development reviewer changes. Malformed refs (path traversal, empty) fall back to `main`. |
 
 The options can be combined in any order, for example:
 
@@ -260,12 +260,17 @@ This is a representative list, not the canonical label inventory:
 | `s/agent-fix-pr-picked` | The PR-based candidate was selected. |
 | `s/agent-ready-for-rerun` | Queue marker consumed by the hourly rerun scanner. |
 
-A `SKIPPED` or `INCONCLUSIVE` gate applies **no** gate signal label:
+Gate labels currently have two implementation paths.
+[`Review-PR.ps1`](https://github.com/dotnet/maui/blob/main/.github/scripts/Review-PR.ps1)
+directly attempts to apply `s/agent-gate-skipped` for `SKIPPED` and
+`INCONCLUSIVE`, but that label is not present in the live repository label set,
+so the attempt fails. The shared
 [`Update-AgentLabels.ps1`](https://github.com/dotnet/maui/blob/main/.github/scripts/shared/Update-AgentLabels.ps1)
-maps only `PASSED` to `s/agent-gate-passed` and `FAILED` to `s/agent-gate-failed`,
-and treats `SKIPPED`, inconclusive, or empty as no gate label. There is no
-`s/agent-gate-skipped` label — the absence of a gate label is itself the signal
-that the gate did not produce a `PASSED`/`FAILED` verdict.
+helper maps only `PASSED` to `s/agent-gate-passed` and `FAILED` to
+`s/agent-gate-failed`; skipped, inconclusive, or empty results produce no gate
+signal label there. Until the two paths and repository labels are reconciled,
+do not treat the absence of a gate label as a specific verdict; use the gate
+result in the AI Summary instead.
 
 For current definitions, see
 [`Update-AgentLabels.ps1`](https://github.com/dotnet/maui/blob/main/.github/scripts/shared/Update-AgentLabels.ps1)
