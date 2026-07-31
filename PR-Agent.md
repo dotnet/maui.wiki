@@ -14,8 +14,8 @@ UI tests when applicable.
 > Production behavior follows the executable workflows and scripts when prose
 > documentation differs.
 >
-> Last verified on **2026-07-30** against
-> [`dotnet/maui@8935253`](https://github.com/dotnet/maui/tree/8935253083b24930f9a6f153f72b5ac196d1ae59).
+> Last verified on **2026-07-31** against
+> [`dotnet/maui@fc1536c`](https://github.com/dotnet/maui/tree/fc1536c2bf01e507bc5b789521c426d95b0b269d).
 
 ## Quick command reference
 
@@ -211,6 +211,20 @@ while the direct skill's
 [`pr-preflight.md`](https://github.com/dotnet/maui/blob/main/.github/pr-review/pr-preflight.md)
 also requires deep code review. Production performs explicit expert evaluation
 later in the review even when the earlier code-review artifact is absent.
+
+### Interface boundaries
+
+Both the deployed workflow and the local script are GitHub-specific.
+`Review-PR.ps1` requires a `-PRNumber`, uses the `gh` CLI, and fetches
+`pull/<number>/head`. Review output is spread across per-phase Markdown, JSON
+artifacts such as `winner.json` and `inline-findings.json`, plain-text verdict
+files, and trusted Azure DevOps output variables. GitHub-specific posting
+scripts consume those outputs and publish reviews directly to `dotnet/maui`.
+
+Although `winner.json` has its own schema version, the current public
+implementation does not define a single versioned, source-neutral review
+contract or support a non-GitHub review surface. Treat the combined artifact
+names and layout as implementation details that can change without notice.
 
 ## Common labels
 
