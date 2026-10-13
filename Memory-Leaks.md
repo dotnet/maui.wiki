@@ -57,10 +57,10 @@ these files on non-Windows platforms.
 
 ### Preparing your app
 
-$(_BundlerDebug) must be set to true if you are building for release so that it will include the Mono diagnostic component in the application. This component is the `libmono-component-diagnostics_tracing.so` native library.
+$(EnableDiagnostics) must be set to true if you are building for release so that it will include the Mono diagnostic component in the application. This component is the `libmono-component-diagnostics_tracing.a` native library.
 
 ```sh
-$ dotnet build  -t:Run -f net9.0-ios -c Release -p:_BundlerDebug=true
+$ dotnet build -t:Run -f net10.0-ios -c Release -p:EnableDiagnostics=true
 ```
 
 ### Running dotnet-dsrouter on the Host
